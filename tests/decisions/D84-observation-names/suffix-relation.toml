@@ -1,0 +1,4 @@
+entry = "main.pudding"
+flags = ["--world", "suffix-relation.json"]
+exit = 3
+note = "D84: neither an import alias nor the end of an ID is a key."

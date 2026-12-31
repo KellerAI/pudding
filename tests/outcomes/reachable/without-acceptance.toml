@@ -1,0 +1,8 @@
+exit = 1
+entry = "promised.pudding"
+flags = ["--without", "Lamp.switch#accepts[1]"]
+note = "Derived by hand from the decisions, before any run. Withdrawing the acceptance takes the proof away, so it is a premise."
+
+[[claim]]
+id = "Lamp.lit"
+verdict = "Unsupported"

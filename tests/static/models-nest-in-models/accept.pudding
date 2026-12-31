@@ -1,0 +1,3 @@
+model Outer:
+    model Inner:
+        pass

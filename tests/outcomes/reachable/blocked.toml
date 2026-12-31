@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the decisions, before any run. D77: what the outside may not invoke is no route."
+
+[[claim]]
+id = "Lamp.lit"
+verdict = "Unsupported"

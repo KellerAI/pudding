@@ -1,0 +1,14 @@
+exit = 1
+note = "D52: clearFlag and release in one operation of an undeclared action. The departure starts from a flagged agent at the last commit, though the guard of release was right about its own entry."
+
+[[claim]]
+id = "Agent.containment"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Agent.licensed"
+verdict = "Violated"
+
+[[claim]]
+id = "Agent.release.awaiting"
+verdict = "Satisfied"

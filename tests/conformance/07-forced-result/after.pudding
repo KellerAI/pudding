@@ -1,0 +1,7 @@
+entity Job:
+    pass
+
+entity Desk:
+    action pick() returns Job:
+        accepts if true
+        changes nothing

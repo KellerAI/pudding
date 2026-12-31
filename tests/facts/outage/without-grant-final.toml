@@ -1,0 +1,10 @@
+exit = 0
+note = "Without the grant nobody can enter powerLoss at all. check_environment (no, yes)."
+
+[[claim]]
+id = "Server.kept"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Server.noRecovery"
+verdict = "Satisfied"

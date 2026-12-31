@@ -1,0 +1,4 @@
+entry = "each-latch.pudding"
+command = ["witness", "reach", "Latch.closedNow"]
+exit = 0
+note = "Q7/D19: depth zero counts, or one close step. Either witness is acceptable."

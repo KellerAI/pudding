@@ -1,0 +1,67 @@
+{
+  "models": 299,
+  "valid": 288,
+  "oracle_complete": 238,
+  "oracle_incomplete": 50,
+  "oracle_no_answer": 0,
+  "seconds": 14,
+  "pd_ms": {
+    "p50": 89,
+    "p95": 494,
+    "max": 2065
+  },
+  "oracle_ms": {
+    "p50": 8,
+    "p95": 434,
+    "max": 1286
+  },
+  "agreement": {
+    "Satisfied / holds": 45,
+    "Satisfied / holds (incomplete)": 34,
+    "Unsupported / holds": 13,
+    "Unsupported / no_witness": 1,
+    "Violated / counterexample": 202
+  },
+  "limitations": {
+    "L-conflict / holds": 10,
+    "L-induction / holds": 3,
+    "L-steps / no_witness": 1
+  },
+  "findings": {},
+  "finding_seeds": {},
+  "details": [],
+  "slowest": [
+    {
+      "seed": 58,
+      "pd_ms": 2065
+    },
+    {
+      "seed": 63,
+      "pd_ms": 1240
+    },
+    {
+      "seed": 68,
+      "pd_ms": 1209
+    },
+    {
+      "seed": 66,
+      "pd_ms": 1154
+    },
+    {
+      "seed": 74,
+      "pd_ms": 1082
+    },
+    {
+      "seed": 61,
+      "pd_ms": 1010
+    },
+    {
+      "seed": 212,
+      "pd_ms": 936
+    },
+    {
+      "seed": 56,
+      "pd_ms": 914
+    }
+  ]
+}

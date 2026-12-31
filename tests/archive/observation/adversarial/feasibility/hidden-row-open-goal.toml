@@ -1,0 +1,2 @@
+exit = 1
+note = "The goal that p1 is false is not established. ask would be stuck without it, but only because of an input that was not shown to come about: ask is not reported as stuck."

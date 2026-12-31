@@ -1,0 +1,25 @@
+{
+  "id": "unrelated-method-gains-proof",
+  "severity": "medium",
+  "fault": "pd",
+  "status": "fixed: Satisfied with and without the method",
+  "origin": "meta: unrelated-method on seed 500220",
+  "diagnosis": "`sometime (x = x)` holds at the first boundary of x, but is Unsupported (L-bound) as long as T1 has no declared method. A method that changes nothing makes it Satisfied.",
+  "command": "pd check model.pudding --json",
+  "pd_3c56feb": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility passed; c16 Unsupported",
+    "stderr": ""
+  },
+  "pd_d166223": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility passed; c16 Unsupported",
+    "stderr": ""
+  },
+  "pd_5c546a9": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility passed; c16 Unsupported",
+    "stderr": ""
+  },
+  "oracle_exit": 0
+}

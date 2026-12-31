@@ -1,0 +1,6 @@
+exit = 0
+note = "pudding_next.migration: guards force the order prepare then switch then retire and nothing else. The only order that keeps service throughout."
+
+[[claim]]
+id = "Route.continuity"
+verdict = "Satisfied"

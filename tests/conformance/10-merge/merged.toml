@@ -1,0 +1,6 @@
+exit = 1
+note = "Conformance row 10: the merged view is a separate obligation. Two individually unique replicas can name different workers."
+
+[[claim]]
+id = "Task.mergedUnique"
+verdict = "Violated"

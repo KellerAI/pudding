@@ -1,0 +1,25 @@
+# Answer 3. `at` with the attribute delegates that write and opens that gate alone. `at self`
+# addresses the container and delegates nothing. A foreign issuer delegates in no form.
+#: ask stage=4 Robot.go | writes | Lamp.bright = always
+#: ask stage=4 Robot.go | writes | Lamp.warm = always
+#: ask stage=4 Robot.go | writes | Lamp.dim = never
+#: ask stage=4 Robot.go | writes | Safe.open = never
+#: ask stage=4 Robot.go | writes | Lamp.hot = never
+#: rules stage=4 Lamp#permits[3] ineffective-grant, Robot#permits[1] ineffective-grant
+entity Robot:
+    permits self writes Lamp.~hot() at Lamp.~hot
+    action go():
+        pass
+
+entity Lamp:
+    attribute ~bright(self) := opaque "Bright"
+    guarded attribute ~warm(self) := opaque "Warm"
+    attribute ~dim(self) := opaque "Dim"
+    attribute ~hot(self) := opaque "Hot"
+    permits Robot writes self.~bright() at self.~bright
+    permits Robot writes self.~warm() at self.~warm
+    permits Robot writes self.~dim() at self
+
+private entity Safe:
+    private attribute ~open(self) := opaque "Open"
+    permits Robot writes self.~open() at self.~open

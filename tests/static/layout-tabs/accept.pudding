@@ -1,0 +1,2 @@
+entity Door:  # a	tab
+    attribute ~open(self) := opaque "a	tab"

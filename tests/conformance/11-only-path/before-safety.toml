@@ -1,0 +1,7 @@
+entry = "with-close.pudding"
+exit = 0
+note = "Conformance row 11: the safety goal holds with the closing path present."
+
+[[claim]]
+id = "Latch.neverJammed"
+verdict = "Satisfied"

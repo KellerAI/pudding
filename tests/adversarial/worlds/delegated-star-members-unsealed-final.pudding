@@ -1,0 +1,15 @@
+entity Clerk:
+    closed action *:
+        action m():
+            changes nothing
+closed entity *(Clerk):
+    entity SubClerk(Clerk):
+        pass
+final entity Job:
+    attribute ~bad(self) := opaque "Bad"
+    permits Clerk.* invokes self.spoil
+    ensures ~s := !self.~bad() if (first or new(self))
+    requires ~g := !self.~bad()
+    closed action *:
+        private action spoil():
+            changes only self.~bad()

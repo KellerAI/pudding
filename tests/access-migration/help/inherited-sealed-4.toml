@@ -1,0 +1,7 @@
+entry = "inherited-sealed.pudding"
+exit = 1
+note = "D80: reactivate could change the inherited fact, but the inventory lists suspend alone. Nobody can lift the suspension, and a suspended account is a start."
+
+[[claim]]
+id = "PremiumAccount.reactivate"
+verdict = "Conflicted"

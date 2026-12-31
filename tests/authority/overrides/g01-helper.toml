@@ -1,0 +1,6 @@
+exit = 1
+note = "G01. A call is another matter, also on the same object: the way to mark on a Safe leads through Bank, and bump is declared outside (access 26)."
+
+[[claim]]
+id = "Bank.Safe.bump"
+verdict = "Conflicted"

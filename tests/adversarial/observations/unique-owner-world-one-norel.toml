@@ -1,0 +1,15 @@
+exit = 1
+entry = "unique-owner.pudding"
+flags = ["--world", "one-norel.json"]
+
+[[claim]]
+id = "Job.owned"
+verdict = "Unsupported"
+
+[[claim]]
+id = "Job.some1"
+verdict = "Unsupported"
+
+[[claim]]
+id = "Job.few"
+verdict = "Unsupported"

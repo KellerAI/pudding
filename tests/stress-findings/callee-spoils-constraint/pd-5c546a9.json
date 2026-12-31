@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "command": "check",
+  "source": {
+    "entry": "model.pudding",
+    "root": null,
+    "claim": null,
+    "files": [
+      {
+        "path": "model.pudding",
+        "sha256": "e5a36b4d80181b895b019430cf6e32727c7194cf271de9cfe5d3e751f36c2716"
+      }
+    ],
+    "selections": [],
+    "observations": null,
+    "without": [],
+    "open_inventories": false
+  },
+  "diagnostics": [],
+  "checks": {
+    "link": {
+      "status": "passed",
+      "detail": null
+    },
+    "consistency": {
+      "status": "passed",
+      "detail": "a start exists, for example with no objects"
+    },
+    "feasibility": {
+      "status": "inconclusive",
+      "detail": "T0.m8: a call may, through further calls, change something after which it cannot finish, as far as the contracts tell (L-bound)"
+    },
+    "dependencies": null,
+    "goals": 0,
+    "stuck": [],
+    "no_success": [],
+    "not_applicable": []
+  },
+  "claims": [
+    {
+      "id": "T1.safe",
+      "kind": "constraint",
+      "verdict": null,
+      "statement": "ensures !self.~p3()",
+      "judgments": [],
+      "supports": [],
+      "assumptions_relied_on": [],
+      "unestablished": [],
+      "vacuity": null,
+      "limitation": null,
+      "counterexample": null,
+      "span": {
+        "file": "model.pudding",
+        "line": 3,
+        "column": 5,
+        "end_line": 3,
+        "end_column": 33
+      },
+      "open_inventories": null
+    }
+  ],
+  "assumptions": [],
+  "inventories": [],
+  "evidence": {
+    "items": [],
+    "gaps": [
+      {
+        "id": "T1.safe",
+        "required": false,
+        "detail": "no evidence supplied"
+      },
+      {
+        "id": "T0.m5#changes[1]",
+        "required": false,
+        "detail": "no evidence supplied"
+      },
+      {
+        "id": "T0.m8#invokes[1]",
+        "required": false,
+        "detail": "no evidence supplied"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "T1.safe",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T0.m5#changes[1]",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T0.m8#invokes[1]",
+        "status": "missing",
+        "detail": "no check is attached"
+      }
+    ]
+  },
+  "solver": {
+    "name": "z3",
+    "version": "4.13.3 - 64 bit",
+    "seed": null,
+    "scope": 3,
+    "depth": null,
+    "steps": null,
+    "timeout_ms": 10000
+  },
+  "acceptance": {
+    "accepted": false,
+    "mode": {
+      "no_assumptions": false,
+      "require_evidence": false,
+      "offline": false
+    },
+    "reasons": [
+      "feasibility is inconclusive"
+    ]
+  },
+  "exit": 1
+}

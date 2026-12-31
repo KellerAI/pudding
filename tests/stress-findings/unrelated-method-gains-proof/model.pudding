@@ -1,0 +1,3 @@
+entity T1:
+    pass
+requires ~c16 := for all T1(x15): (reachable (x15 = x15))

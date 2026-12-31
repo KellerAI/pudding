@@ -1,0 +1,7 @@
+flags = ["--world", "swapped-files.json"]
+exit = 0
+note = "check_semantics.py, query \"same time wrong file\" (sat). A join on agent and time finds a spurious approval in the observed rows."
+
+[[claim]]
+id = "Agent.byTime"
+verdict = "Satisfied"

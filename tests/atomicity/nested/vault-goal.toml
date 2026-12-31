@@ -1,0 +1,10 @@
+exit = 1
+note = "D51: deposit starts and ends locked and runs inspect in between. The goal fails at a nested return. Hand-derived in check_nested_return.py."
+
+[[claim]]
+id = "Vault.inspect#requires[1]"
+verdict = "Violated"
+
+[[claim]]
+id = "Vault.deposit"
+verdict = "Unsupported"

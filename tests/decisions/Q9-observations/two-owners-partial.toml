@@ -1,0 +1,8 @@
+entry = "jobs.pudding"
+flags = ["--world", "two-owners-partial.json"]
+exit = 1
+note = "Q9/D21: two observed owners refute uniqueness even under partial coverage. Every completion keeps both edges."
+
+[[claim]]
+id = "Job.oneOwner"
+verdict = "Violated"

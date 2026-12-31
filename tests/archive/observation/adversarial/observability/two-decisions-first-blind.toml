@@ -1,0 +1,2 @@
+exit = 1
+note = "The flag has to be raised before the call and the result chosen after it. This is feasible: raise the flag, ask, pass the answer on. The tool lets a method act only after its last call, so feasibility is inconclusive (L-bound)."

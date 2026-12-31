@@ -1,0 +1,6 @@
+target/
+*.smt2.tmp
+.pudding-receipts/
+.pd/
+__pycache__/
+.DS_Store

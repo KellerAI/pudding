@@ -1,0 +1,14 @@
+entity Lamp:
+    attribute ~lit(self) := opaque "Lit"
+
+    ensures ~atMostTwo :=
+        for all Lamp(b):
+            for all Lamp(c):
+                (self = b or b = c or self = c) if (self.~lit() and b.~lit() and c.~lit())
+
+    action light():
+        accepts if true
+        changes only self.~lit()
+        ensures self.~lit()
+
+closes entity *(Lamp)

@@ -1,0 +1,16 @@
+entity File:
+    attribute ~streamOpen(self) := opaque "Stream is open"
+
+effect WriteAttempt(actor: Agent, file: File)
+
+entity Agent:
+    attribute ~hasOpenWriter(self, f: File) := opaque "Writer held"
+    attribute ~approved(self, f: File) := opaque "Current approval"
+
+    state ~Writing(self, f: File) where self.~hasOpenWriter(f):
+        requires self.~approved(f)
+        ensures f.~streamOpen()
+
+requires authorizedWrites :=
+    for all event e of WriteAttempt(a, f):
+        (a.~Writing(f) and a.~approved(f)) before e

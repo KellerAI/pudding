@@ -1,0 +1,21 @@
+closed enum D: Yes, No
+entity Job:
+    attribute ~ok(self) := opaque "Ok"
+    closed action *:
+        action a() returns D:
+            accepts if true
+            changes nothing
+            returns some d: D where d = D.Yes if self.~ok()
+            returns some d: D where d = D.No if !self.~ok()
+        action m(j: Job):
+            accepts if !(d = D.No)
+            changes nothing
+            binds d: invokes j.a()
+            rejects if d = D.No
+            requires j.~ok()
+        action n(j: Job):
+            accepts if !(d = D.No)
+            changes only j.~ok()
+            binds d: invokes j.a()
+            rejects if d = D.No
+            requires old(j.~ok())

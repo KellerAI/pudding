@@ -1,0 +1,10 @@
+exit = 0
+goals = 2
+
+[[claim]]
+id = "Job.outer#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Job.outer#requires[2]"
+verdict = "Satisfied"

@@ -1,0 +1,16 @@
+entry = "tokens.pudding"
+flags = ["--world", "tokens-unresolved.json"]
+exit = 1
+note = "pudding_states.representation: \"unresolved second token is also invisible\" (sat); \"validate before projecting\" (unsat). The projection looks like one owner; only the per-token checks see the second row."
+
+[[claim]]
+id = "Audit.projected"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Audit.oneToken"
+verdict = "Violated"
+
+[[claim]]
+id = "Token.resolved"
+verdict = "Violated"

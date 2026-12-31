@@ -1,0 +1,10 @@
+entity Agent:
+    attribute ~flagged(self) := opaque "Active flag"
+
+    state ~Quarantined(self):
+        pass
+
+    action flag():
+        changes only self.~flagged(), self.~Quarantined()
+        ensures self.~flagged()
+        ensures self.~Quarantined()

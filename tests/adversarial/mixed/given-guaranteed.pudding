@@ -1,0 +1,8 @@
+entity Peer:
+    attribute ~ok(self) := opaque "Ok"
+    ensures ~k := self.~ok()
+entity A:
+    attribute ~p(self, x: Peer) := opaque "P"
+    ensures ~u := for some unique Peer(x): self.~p(x)
+    given ~peer: some unique Peer(x) where self.~p(x)
+    requires ~g := self.~peer.~ok()

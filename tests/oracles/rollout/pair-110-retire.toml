@@ -1,0 +1,8 @@
+entry = "step-retire.pudding"
+flags = ["--start", "start-110.json"]
+exit = 0
+note = "pudding_next.migration: one of the 13 enabled pairs. From new/routed/old = 110, retire preserves availability."
+
+[[claim]]
+id = "Route.continuity"
+verdict = "Satisfied"

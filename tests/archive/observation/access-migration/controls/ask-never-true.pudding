@@ -1,0 +1,12 @@
+# Group B. As adversarial/feasibility/hidden-answer-never-true, asked from another entity.
+closed enum Lamp: On, Off
+entity T0:
+    private attribute ~p1(self) := opaque "Observed"
+    ensures ~c8 := !self.~p1() if first
+    closes action *
+closes entity *(T0)
+entity Asker:
+    action ask(x: T0) returns Lamp:
+        changes nothing
+        ensures (result = Lamp.On) = x.~p1()
+blocks * creates T0

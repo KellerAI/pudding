@@ -1,0 +1,13 @@
+entity Job:
+    attribute ~ok(self) := opaque "Ok"
+    closed action *:
+        action inner() returns Job:
+            changes nothing
+            rejects if !self.~ok()
+            ensures result = self
+        action outer(j: Job) returns Job:
+            changes nothing
+            binds x: invokes fallible j.inner()
+            ensures result = x
+            requires j.~ok()
+            requires result = j

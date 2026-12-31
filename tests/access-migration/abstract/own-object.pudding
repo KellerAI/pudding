@@ -1,0 +1,7 @@
+entity Task:
+    attribute ~seen(self) := opaque "Seen"
+guarded abstract entity Sub(Task):
+    permits * invokes self
+    attribute ~inner(self) := opaque "Inner"
+    abstract action hold():
+        rejects if self.~seen()

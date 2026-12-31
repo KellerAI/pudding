@@ -1,0 +1,18 @@
+entity Blob:
+    attribute personal(self) := opaque "Contains personal data"
+
+private effect DatabaseStorage(b: Blob):
+    permits Sink.persist generates self
+
+entity Sink:
+    method persist(b: Blob):
+        generates only DatabaseStorage(b)
+        generates DatabaseStorage(b)
+
+entity Assistant:
+    method reply(b: Blob, sink: Sink):
+        generates only DatabaseStorage(b)
+        invokes sink.persist(b)
+
+    requires noPII :=
+        never (for some Blob(b): b.personal() and generated DatabaseStorage(b))

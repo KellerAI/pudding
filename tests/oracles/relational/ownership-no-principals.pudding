@@ -1,0 +1,8 @@
+entity Principal:
+    pass
+
+entity Job:
+    attribute ~ownerIs(self, p: Principal) := opaque "Current assignment"
+    ensures ~owned := for some unique Principal(p): self.~ownerIs(p)
+
+requires ~stranded := some Job and !some Principal

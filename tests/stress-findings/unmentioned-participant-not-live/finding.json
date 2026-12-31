@@ -1,0 +1,9 @@
+{
+  "id": "unmentioned-participant-not-live",
+  "severity": "critical",
+  "fault": "pd",
+  "status": "fixed: Unsupported (L-bound)",
+  "origin": "diff: seed 201221, reduced by hand",
+  "diagnosis": "An object that has p2 keeps it, so for this self no boundary is reached at which nobody has p2, and the claim is false. pd was Satisfied: Reel::boundary and Film::truth (crates/pudding-verify/src/behavior.rs) asked only whether participants that the formula mentions are live, and the start without objects counted as a boundary of self. In the other direction `always` and `never` could be Violated by such a boundary. The interpreter made the same mistake (oracle-ignores-unmentioned-self), so the two agreed until it was corrected. pd.json is the output before the fix, oracle.json that of the corrected interpreter.",
+  "command": "pd check model.pudding --json"
+}

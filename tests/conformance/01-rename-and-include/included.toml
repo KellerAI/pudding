@@ -1,0 +1,4 @@
+root = "Production"
+exit = 2
+error_contains = "`services.Access` has no say over"
+note = "Conformance row 1 with D41: the included grant is active, and Access has no say over it, because it controls neither end and composes neither. composed/included has the valid form."

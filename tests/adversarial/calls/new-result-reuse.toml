@@ -1,0 +1,18 @@
+exit = 1
+goals = 4
+
+[[claim]]
+id = "Job.make#requires[1]"
+verdict = "Violated"
+
+[[claim]]
+id = "Job.make2#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Job.make3#requires[1]"
+verdict = "Violated"
+
+[[claim]]
+id = "Job.make4#requires[1]"
+verdict = "Satisfied"

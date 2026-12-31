@@ -1,0 +1,4 @@
+stage = 2
+entry = "grants.pudding"
+exit = 1
+note = "D44: a grant that depends on the state is judged where the guard is evaluated."

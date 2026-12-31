@@ -1,0 +1,17 @@
+entity Job:
+    attribute ~ok(self) := opaque "Ok"
+    closed action *:
+        action a():
+            changes nothing
+            rejects if !self.~ok()
+        action b():
+            changes nothing
+            rejects if self.~ok()
+        action both(j: Job):
+            changes nothing
+            invokes fallible j.a() otherwise j.b()
+        action never1(j: Job):
+            changes nothing
+            invokes fallible j.a()
+            invokes fallible j.b()
+            requires false

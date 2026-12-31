@@ -1,0 +1,10 @@
+exit = 1
+goals = 2
+
+[[claim]]
+id = "Job.g"
+verdict = "Violated"
+
+[[claim]]
+id = "Job.h"
+verdict = "Violated"

@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "`Clerk` has no say over"
+note = "spec, Access and authority: reject unrelated third-party prohibitions. Rejected side, with the reason of D41."

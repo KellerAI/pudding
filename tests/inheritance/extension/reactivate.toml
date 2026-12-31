@@ -1,0 +1,6 @@
+exit = 1
+note = "The extension example of the specification without its accepts clauses. The list of the parent names suspend, so a new action of the child may not change the fact."
+
+[[claim]]
+id = "PremiumAccount.reactivate"
+verdict = "Conflicted"

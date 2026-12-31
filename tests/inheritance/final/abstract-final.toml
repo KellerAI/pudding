@@ -1,0 +1,3 @@
+exit = 2
+note = "Only a concrete entity can be final."
+error_contains = "only a concrete entity can be `final`"

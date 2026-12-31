@@ -1,0 +1,14 @@
+entity Vault:
+    attribute ~open(self) := opaque "Door is open"
+    attribute ~logged(self) := opaque "Audit logging enabled"
+
+    ensures ~start := (!self.~open() and self.~logged()) if (first or new(self))
+    requires ~shut := !self.~open()
+    requires ~audited := self.~logged()
+
+    closed * changes Vault.~logged():
+        Vault.secure changes Vault.~logged()
+
+    action secure():
+        changes only self.~open(), self.~logged()
+        ensures !self.~open() and self.~logged()

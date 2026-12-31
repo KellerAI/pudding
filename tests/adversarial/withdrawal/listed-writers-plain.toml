@@ -1,0 +1,7 @@
+exit = 0
+entry = "listed-writers.pudding"
+flags = []
+
+[[claim]]
+id = "A.g"
+verdict = "Satisfied"

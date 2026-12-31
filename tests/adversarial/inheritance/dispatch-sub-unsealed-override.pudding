@@ -1,0 +1,12 @@
+entity Base:
+    attribute ~x(self) := opaque "X"
+    action m():
+        accepts if true
+        changes nothing
+entity User:
+    closed action *:
+        action go(b: Base):
+            accepts if true
+            invokes b.m()
+            changes nothing
+            requires b.~x() = old(b.~x())

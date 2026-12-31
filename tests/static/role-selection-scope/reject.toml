@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "implementation"
+note = "spec, Context and disambiguation: a demand for an implementation belongs to a file or model; role uses may appear in entities. Rejected side. Before D78 the line was `selects implementation Store = Disk`; `uses Disk as Store`, which replaced it, is allowed in an entity."

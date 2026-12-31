@@ -1,0 +1,1 @@
+{"entities":{"Door":{"instances":["d1","d2"],"coverage":"complete"}},"relations":{"Door.shut":{"true":[["d1"]],"coverage":"complete"}}}

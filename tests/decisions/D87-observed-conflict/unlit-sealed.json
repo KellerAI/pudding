@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "Lamp": {
+      "instances": [
+        "a"
+      ],
+      "coverage": "partial"
+    },
+    "Box": {
+      "instances": [
+        "b"
+      ],
+      "coverage": "partial"
+    }
+  },
+  "relations": {
+    "Lamp.lit": {
+      "true": [],
+      "false": [
+        [
+          "a"
+        ]
+      ],
+      "coverage": "partial"
+    },
+    "Box.fastened": {
+      "true": [
+        [
+          "b"
+        ]
+      ],
+      "false": [],
+      "coverage": "partial"
+    }
+  },
+  "observed_at": "2026-12-30T00:00:00Z",
+  "provenance": "test corpus"
+}

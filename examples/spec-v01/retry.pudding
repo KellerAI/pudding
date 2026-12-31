@@ -1,0 +1,15 @@
+entity Job:
+    attribute forRequest(self, r: Request) := opaque "Accepted work"
+
+entity Request:
+    requires ~atMostOne :=
+        for all Job(a):
+            for all Job(b):
+                a = b if (a.forRequest(self) and b.forRequest(self))
+
+entity Dispatch:
+    action submit(r: Request) returns Job:
+        accepts if true
+        changes only new(result)
+        ensures for all Job(j): j.forRequest(r) = (j = result)
+        ensures (for all Request(s): result.forRequest(s) = (s = r)) if new(result)

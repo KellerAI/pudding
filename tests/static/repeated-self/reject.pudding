@@ -1,0 +1,2 @@
+entity Job:
+    attribute same(self, self) := opaque "Same"

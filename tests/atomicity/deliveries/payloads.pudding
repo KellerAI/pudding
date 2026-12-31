@@ -1,0 +1,19 @@
+# D53. The delivery is of one blob. Another one asks for its own.
+
+entity Blob:
+    pass
+
+private effect DatabaseStorage(b: Blob):
+    permits Sink.persist generates self
+
+entity Sink:
+    action persist(b: Blob):
+        accepts if true
+        generates DatabaseStorage(b)
+
+entity Assistant:
+    action reply(b: Blob, other: Blob, sink: Sink):
+        accepts if true
+        invokes sink.persist(b)
+        requires generated DatabaseStorage(b)
+        requires generated DatabaseStorage(other)

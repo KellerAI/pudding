@@ -1,0 +1,8 @@
+exit = 0
+flags = ["--steps", "4"]
+entry = "L-bound.pudding"
+note = "The same with four steps."
+
+[[claim]]
+id = "finishes"
+verdict = "Satisfied"

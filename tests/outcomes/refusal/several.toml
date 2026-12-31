@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the decisions, before any run. D82: clauses of one direction are alternatives. Together these two cover every box, and the box that is neither has no success."
+
+[[claim]]
+id = "Box.put"
+verdict = "Conflicted"

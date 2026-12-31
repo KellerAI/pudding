@@ -1,0 +1,21 @@
+entity Lamp:
+    attribute ~on(self) := opaque "Lit"
+
+    closes action *
+
+    action blink():
+        accepts if !self.~on()
+        rejects if self.~on()
+        changes nothing
+        invokes self.light()
+        invokes self.dim()
+
+    private action light():
+        accepts if true
+        changes only self.~on()
+        ensures self.~on()
+
+    private action dim():
+        accepts if true
+        changes only self.~on()
+        ensures !self.~on()

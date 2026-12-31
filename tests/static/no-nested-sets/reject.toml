@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "Set"
+note = "spec, Closed values and participants, and Q17f: no nested sets. Rejected side."

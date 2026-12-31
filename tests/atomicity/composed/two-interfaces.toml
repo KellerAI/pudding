@@ -1,0 +1,6 @@
+exit = 1
+note = "D57: two interfaces with frames of their own do not keep one caller from using both in one transaction."
+
+[[claim]]
+id = "Server.oneAtATime"
+verdict = "Violated"

@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the decisions, before any run. The control: `close` owes a success only to a door that is ready, and refuses the others. That a success needs a ready door must not count as a proof that it is ready."
+
+[[claim]]
+id = "Door.shuts"
+verdict = "Unsupported"

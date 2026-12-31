@@ -1,0 +1,6 @@
+exit = 1
+note = "Access 23. Drill and Saw inherit one declaration and share it. It still does not run beneath itself."
+
+[[claim]]
+id = "Tool.alone"
+verdict = "Unsupported"

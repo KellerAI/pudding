@@ -1,0 +1,23 @@
+# Group B. As adversarial/steps/transition-two-writes-net, with the caller of the private helper in another entity.
+entity A:
+    attribute ~x(self) := opaque "X"
+    permits B.m invokes self.on
+    requires ~h := !leaves(self.~x())
+    closed action *:
+        private action off():
+            accepts if true
+            changes only self.~x()
+            ensures !self.~x()
+        private action on():
+            accepts if true
+            changes only self.~x()
+            ensures self.~x()
+entity B:
+    closed action *:
+        action m(a: A):
+            accepts if true
+            changes only a.~x()
+            invokes a.off()
+            ensures a.~x()
+closes entity *(A)
+closes entity *(B)

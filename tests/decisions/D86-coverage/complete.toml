@@ -1,0 +1,8 @@
+entry = "jobs.pudding"
+flags = ["--world", "complete.json"]
+exit = 0
+note = "D86: both exports complete, one owned job."
+
+[[claim]]
+id = "Job.oneOwner"
+verdict = "Satisfied"

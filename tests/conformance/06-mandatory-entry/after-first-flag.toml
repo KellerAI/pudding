@@ -1,0 +1,4 @@
+entry = "after.pudding"
+command = ["witness", "reach", "Agent.firstFlag"]
+exit = 0
+note = "Conformance row 6: first flagging remains possible under the stricter promise."

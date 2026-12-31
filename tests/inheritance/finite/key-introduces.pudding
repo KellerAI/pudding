@@ -1,0 +1,13 @@
+entity Key:
+    state ~Lost(self):
+        blocks Desk creates Key
+
+entity Desk:
+    action issue(prior: Key) returns Key:
+        rejects if for some Key(k): k.~Lost()
+        never invokes *
+        changes only new(result)
+        ensures new(result)
+        ensures result.~Lost()
+
+closes entity *(Key)

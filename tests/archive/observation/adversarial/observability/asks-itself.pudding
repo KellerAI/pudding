@@ -1,0 +1,16 @@
+closed enum Answer: Yes, No
+
+entity Map:
+    private attribute ~blocked(self) := opaque "Blocked"
+    closes action *
+
+entity Clerk:
+    closes action *
+
+    action decide(m: Map) returns Answer:
+        changes nothing
+        invokes only Clerk.decide
+        ensures (result = Answer.Yes) = m.~blocked()
+
+closes entity *(Map)
+closes entity *(Clerk)

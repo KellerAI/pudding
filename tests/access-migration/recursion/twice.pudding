@@ -1,0 +1,24 @@
+# D61. A call after the first has returned is no recursion: blink succeeds with two runs of flip.
+guarded effect Blink(l: Lamp)
+
+entity Lamp:
+    attribute ~lit(self) := opaque "Lamp state"
+    permits self.blink generates Blink(self)
+
+    closed action *:
+        private action flip() returns Lamp:
+            accepts if true
+            changes only self.~lit()
+            ensures self.~lit() = !old(self.~lit())
+            returns some x: Lamp where x = self
+        action blink():
+            accepts if true
+            invokes only Lamp.flip
+            binds a: invokes self.flip()
+            binds b: invokes a.flip()
+            changes only self.~lit()
+            ensures self.~lit() = old(self.~lit())
+            generates Blink(b)
+closes entity *(Lamp)
+
+requires ~quiet := for all Lamp(l): never generated Blink(l)

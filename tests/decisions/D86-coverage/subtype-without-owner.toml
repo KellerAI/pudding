@@ -1,0 +1,8 @@
+entry = "batch.pudding"
+flags = ["--world", "subtype-without-owner.json"]
+exit = 1
+note = "D86: a complete relation has no row for the batch job."
+
+[[claim]]
+id = "Job.oneOwner"
+verdict = "Violated"

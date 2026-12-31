@@ -1,0 +1,2 @@
+exit = 0
+note = "check_access_followups.py, 22. The case is chosen on entry and stays chosen when the action changes what it tests."

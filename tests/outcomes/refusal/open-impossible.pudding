@@ -1,0 +1,10 @@
+entity Box:
+    attribute ~on(self) := opaque "On"
+    attribute ~off(self) := opaque "Off"
+
+    action put():
+        changes only self.~on()
+        ensures self.~on()
+        ensures !self.~on()
+
+closes entity *(Box)

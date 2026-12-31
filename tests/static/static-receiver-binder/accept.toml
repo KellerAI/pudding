@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Context and disambiguation: for all self is the static receiver binder. Well-formed side."

@@ -1,0 +1,20 @@
+# D51. The return of a helper is not a return of its caller: deposit answers for its own exit only, and so does
+# inspect. The helper leaves the vault open, deposit closes it.
+entity Vault:
+    attribute ~locked(self) := opaque "Vault is locked"
+    ensures ~secure := self.~locked()
+
+    closed action *:
+        private action open():
+            accepts if true
+            changes only self.~locked()
+            requires self.~locked()
+
+        action deposit():
+            accepts if true
+            changes only self.~locked()
+            invokes self.open()
+            ensures self.~locked()
+            requires self.~locked()
+
+closes entity *(Vault)

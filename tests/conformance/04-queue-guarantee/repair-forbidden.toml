@@ -1,0 +1,6 @@
+exit = 1
+note = "Conformance row 4: the frame protects the very flag push must clear, so acceptance is impossible on an empty queue."
+
+[[claim]]
+id = "Queue.push"
+verdict = "Conflicted"

@@ -1,0 +1,6 @@
+exit = 0
+note = "check_semantics.py, query \"queue base violation\" (unsat). No admitted start violates the goal; with both updates sound the claim is proved."
+
+[[claim]]
+id = "Queue.consistent"
+verdict = "Satisfied"

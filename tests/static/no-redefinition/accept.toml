@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Types and refinement: concrete and opaque predicates cannot be redefined. Well-formed side."

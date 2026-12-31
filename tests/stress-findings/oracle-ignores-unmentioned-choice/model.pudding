@@ -1,0 +1,4 @@
+entity T1:
+    attribute ~p3(self) := opaque "Observed"
+    ensures ~c11 := for all T1(x10): !x10.~p3()
+requires ~c14 := for all T1(x12): (always (for some T1(x13): !x13.~p3()))

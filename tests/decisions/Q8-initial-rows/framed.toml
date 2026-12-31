@@ -1,0 +1,6 @@
+exit = 0
+note = "Q8/D20: under changes only new(result) an existing worker cannot gain a stored mutable edge to the new job."
+
+[[claim]]
+id = "Office.open#requires[1]"
+verdict = "Satisfied"

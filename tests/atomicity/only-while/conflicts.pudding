@@ -1,0 +1,51 @@
+# D54. A bound requires no occurrence, but with a promise that needs a prohibited one nothing is left. An entry
+# where the desk is closed and stays so is enough.
+private effect Sent():
+    permits Desk.contradicts generates self
+    permits Desk.fits generates self
+    permits Desk.toggles generates self
+    permits Desk.ring generates self
+
+entity Desk:
+    attribute ~open(self) := opaque "Desk is open"
+
+    closed action *:
+        action contradicts():
+            accepts if true
+            changes only self.~open()
+            generates Sent() while !self.~open()
+            generates Sent() only while self.~open()
+
+        action fits():
+            accepts if !self.~open()
+            changes only self.~open()
+            rejects if self.~open()
+            generates Sent() while self.~open()
+            generates Sent() only while self.~open()
+            ensures !self.~open()
+
+        action toggles():
+            accepts if !self.~open()
+            changes only self.~open()
+            rejects if self.~open()
+            generates Sent()
+            generates Sent() only while self.~open()
+            ensures !self.~open()
+
+        action ring():
+            accepts if true
+            generates Sent()
+
+        action calls():
+            accepts if true
+            changes nothing
+            invokes self.ring()
+            invokes self.ring() only while self.~open()
+
+        action delegates():
+            accepts if true
+            changes nothing
+            invokes self.ring()
+            generates Sent() only while self.~open()
+
+closes entity *(Desk)

@@ -1,0 +1,3 @@
+command = ["witness", "reach", "Agent.retains"]
+exit = 0
+note = "check_semantics.py, query \"clear and retain independent hold\" (sat). Clearing the flag can keep independent quarantine."

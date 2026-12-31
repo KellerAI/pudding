@@ -1,0 +1,9 @@
+entity Job:
+    pass
+
+entity Principal:
+    pass
+
+entity Office:
+    action pair(j: Job, p: Principal):
+        ensures j = p

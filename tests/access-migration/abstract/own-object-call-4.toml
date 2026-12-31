@@ -1,0 +1,3 @@
+entry = "own-object-call.pudding"
+exit = 0
+note = "D61, answers 8 and 14: calling an inherited method on its own object, for the abstract method as for the declared Job."

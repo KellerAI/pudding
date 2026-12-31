@@ -1,0 +1,11 @@
+# The object `o` may belong to another heir than the one that implements `run`, whose guarded `~ready` is then closed to it.
+# one: "One consistent completion", so one heir stands for all of them, and `run` meets its own `~ready` on every object.
+# many: heirs of an open family may live side by side. The slot is then judged by the gate of Task. pd reads "one".
+# With two declared heirs that override `run`, each is refused the `~ready` of the other, on every reading.
+#: ask stage=4 Task.run | reads | Task.ready = always
+#: ask stage=4 future_heirs=many Task.run | reads | Task.ready = never
+#: rules stage=4
+abstract entity Task:
+    guarded abstract attribute ~ready(self)
+    abstract action run(o: Task):
+        rejects if !o.~ready()

@@ -1,0 +1,12 @@
+stage = 2
+entry = "nested.pudding"
+exit = 1
+note = "D44: an evaluation in a nested call counts, and one that never happens proves nothing."
+
+[[claim]]
+id = "Desk.look"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Idle.look"
+verdict = "Conflicted"

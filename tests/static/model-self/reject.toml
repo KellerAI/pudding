@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "self"
+note = "Q16: model members may be bare or self-qualified when the model is the subject. Rejected side."

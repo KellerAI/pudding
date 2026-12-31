@@ -1,0 +1,6 @@
+exit = 1
+note = "Access 24. An heir that nobody has declared may bring a fire of its own. The history has one such heir and one override for it."
+
+[[claim]]
+id = "Tool.alone"
+verdict = "Violated"

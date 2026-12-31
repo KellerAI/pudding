@@ -1,0 +1,7 @@
+exit = 1
+entry = "guarantee-by-stable-fact.pudding"
+flags = ["--world", "one-bad.json"]
+
+[[claim]]
+id = "Job.g"
+verdict = "Violated"

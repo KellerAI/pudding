@@ -1,0 +1,6 @@
+exit = 1
+note = "The extension example of the specification without its accepts clauses. What the child inherits stays private to others."
+
+[[claim]]
+id = "Clerk.go"
+verdict = "Conflicted"

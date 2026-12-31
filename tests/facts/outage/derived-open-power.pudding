@@ -1,0 +1,18 @@
+model Grid:
+    attribute ~powered() := opaque "Power available"
+
+    action check():
+        changes nothing
+
+entity Server:
+    attribute ~enabled(self) := opaque "Configured to run"
+    attribute ~online(self) := self.~enabled() and Grid.~powered()
+
+    closes action *
+
+    action inspect():
+        changes nothing
+
+    requires ~keptEnabled := self.~enabled() if old(self.~enabled())
+    requires ~kept := self.~online() if old(self.~online())
+    requires ~noRecovery := old(self.~online()) if self.~online() and !new(self)

@@ -1,0 +1,6 @@
+exit = 1
+note = "D96: without the rule a key can be lost from the beginning."
+
+[[claim]]
+id = "Desk.issue#requires[1]"
+verdict = "Violated"

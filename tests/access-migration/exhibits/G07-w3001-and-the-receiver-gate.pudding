@@ -1,0 +1,16 @@
+# Answers 6 and 8. The rule names one method. An heir inside a private model puts a second gate before the same
+# method. Is Bank a gate "encountered through destination expansion"?
+#: rules stage=4 Box#permits[1] W3001
+#: rules stage=4 w3001_receiver=no
+#: ask stage=4 unknown methods of Robot | invokes | Bank.Safe.open = never
+entity Box:
+    permits Robot invokes self.open
+    guarded action open():
+        pass
+
+private model Bank:
+    entity Safe(Box):
+        pass
+
+entity Robot:
+    pass

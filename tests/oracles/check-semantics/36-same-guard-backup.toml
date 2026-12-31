@@ -1,0 +1,7 @@
+goals = 0
+exit = 1
+note = "check_semantics.py, query \"same guard rejects both attempts\" (sat). Both arms refuse an archived parcel."
+
+[[claim]]
+id = "Kiosk.lookup"
+verdict = "Conflicted"

@@ -1,0 +1,3 @@
+exit = 2
+note = "A finite final entity."
+error_contains = "is final"

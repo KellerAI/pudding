@@ -1,0 +1,7 @@
+exit = 0
+evidence_doubles = ["check-ticket"]
+note = "Q11/D23: baseline. The receipt recorded here belongs to the claim result = t."
+
+[[claim]]
+id = "Queue.submit#requires[1]"
+verdict = "Satisfied"

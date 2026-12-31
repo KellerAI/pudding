@@ -1,0 +1,6 @@
+exit = 0
+note = "Q6/D18: the alternative selection, checked separately, also passes."
+
+[[claim]]
+id = "uniform"
+verdict = "Satisfied"

@@ -1,0 +1,10 @@
+exit = 1
+note = "D53: observations belong to one invocation."
+
+[[claim]]
+id = "Desk.maybe#requires[1]"
+verdict = "Violated"
+
+[[claim]]
+id = "Desk.twice#requires[1]"
+verdict = "Satisfied"

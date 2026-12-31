@@ -1,0 +1,8 @@
+entry = "jobs.pudding"
+flags = ["--world", "one-owner-complete.json"]
+exit = 0
+note = "Q9/D21: complete coverage of jobs and ownership settles the audit."
+
+[[claim]]
+id = "Job.oneOwner"
+verdict = "Satisfied"

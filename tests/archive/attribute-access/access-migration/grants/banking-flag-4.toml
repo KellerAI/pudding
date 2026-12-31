@@ -1,0 +1,8 @@
+stage = 4
+entry = "banking-flag.pudding"
+exit = 0
+note = "D50: a named target does not grow."
+
+[[claim]]
+id = "retiredStays"
+verdict = "Satisfied"

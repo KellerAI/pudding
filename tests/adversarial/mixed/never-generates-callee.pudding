@@ -1,0 +1,12 @@
+effect Ping()
+entity B:
+    closed action *:
+        action n():
+            accepts if true
+            generates Ping()
+entity A:
+    closed action *:
+        action m(b: B):
+            accepts if true
+            never generates Ping
+            invokes b.n()

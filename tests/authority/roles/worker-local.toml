@@ -1,0 +1,10 @@
+exit = 1
+note = "Issue 11. A local binding settles what the name means there and closes nothing elsewhere."
+
+[[claim]]
+id = "Office.here"
+verdict = "Satisfied"
+
+[[claim]]
+id = "everywhere"
+verdict = "Violated"

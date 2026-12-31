@@ -1,0 +1,34 @@
+# Each interface sets one flag, and its frame says so. Frames of separate interfaces are no transaction
+# boundary: whoever has both of them can use both in one operation.
+entity Server:
+    attribute ~primary(self) := opaque "This server is the primary."
+    attribute ~draining(self) := opaque "This server is draining."
+
+    ensures ~fresh := (!self.~primary() and !self.~draining()) if (first or new(self))
+    requires ~oneAtATime := !(enters(self.~primary()) and enters(self.~draining()))
+
+    closes action *
+    private action setPrimary():
+        accepts if true
+        changes only self.~primary()
+        ensures self.~primary()
+    private action setDraining():
+        accepts if true
+        changes only self.~draining()
+        ensures self.~draining()
+    permits Election invokes self.setPrimary
+    permits Maintenance invokes self.setDraining
+
+entity Election:
+    closes action *
+    static action elect(s: Server):
+        accepts if true
+        changes only s.~primary()
+        invokes s.setPrimary()
+
+entity Maintenance:
+    closes action *
+    static action drain(s: Server):
+        accepts if true
+        changes only s.~draining()
+        invokes s.setDraining()

@@ -1,0 +1,3 @@
+exit = 1
+flags = ["--scope", "4294967295"]
+note = "The search would need memory for billions of objects. pudding was aborted by a signal; it has to report L-scope."

@@ -1,0 +1,3 @@
+entry = "services-valid.pudding"
+exit = 0
+note = "D41: services with an Access that composes both sides."

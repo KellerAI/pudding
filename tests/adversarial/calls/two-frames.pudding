@@ -1,0 +1,10 @@
+entity Acc:
+    attribute ~hot(self) := opaque "Hot"
+    attribute ~cold(self) := opaque "Cold"
+    closed action *:
+        action m(b: Acc):
+            changes only self.~hot(), self.~cold()
+            changes only b.~hot()
+            requires self.~cold() = old(self.~cold())
+            requires b.~hot() = old(b.~hot()) if b != self
+            requires b.~hot() = old(b.~hot())

@@ -1,0 +1,6 @@
+entity Catalog:
+    action list():
+        pass
+
+    closes action *
+        :: requires evidence shell("list-api", *, ...) or citation("api.txt", 3, "list")

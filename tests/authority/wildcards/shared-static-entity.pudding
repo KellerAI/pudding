@@ -1,0 +1,18 @@
+abstract entity Box:
+    static action report():
+        accepts if true
+        invokes Gate.open()
+    action pack():
+        accepts if true
+        invokes Gate.open()
+
+model M:
+    entity Crate(Box):
+        pass
+
+guarded entity Gate:
+    permits M.Crate invokes self
+    static action open():
+        accepts if true
+
+closes entity *(Box)

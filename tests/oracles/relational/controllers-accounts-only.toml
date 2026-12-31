@@ -1,0 +1,6 @@
+exit = 1
+note = "pudding_states.approvals: \"two accounts with one controller\" (sat). Different accounts may share a controller."
+
+[[claim]]
+id = "Change.separated"
+verdict = "Violated"

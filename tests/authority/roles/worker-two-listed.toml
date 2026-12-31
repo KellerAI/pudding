@@ -1,0 +1,6 @@
+exit = 1
+note = "Issue 11. The list has Dog in it."
+
+[[claim]]
+id = "allLicensed"
+verdict = "Violated"

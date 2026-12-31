@@ -1,0 +1,7 @@
+exit = 1
+entry = "plain-arrival-start-goals.pudding"
+flags = ["--world", "one-bad.json"]
+
+[[claim]]
+id = "Job.g"
+verdict = "Violated"

@@ -1,0 +1,6 @@
+exit = 1
+note = "Generated. Every three hidden worlds share an answer, all four share none."
+
+[[claim]]
+id = "Dispatcher.choose"
+verdict = "Conflicted"

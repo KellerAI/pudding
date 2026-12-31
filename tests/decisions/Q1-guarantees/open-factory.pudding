@@ -1,0 +1,9 @@
+entity Agent:
+    attribute ~flagged(self) := opaque "Active flag"
+
+    ensures ~cleanStart := !self.~flagged() if (first or new(self))
+
+entity Factory:
+    action make() returns Agent:
+        changes only new(result)
+        ensures new(result)

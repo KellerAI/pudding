@@ -1,0 +1,11 @@
+private model Outer:
+    permits Client invokes self
+    private model Inner:
+        action run():
+            accepts if true
+            changes nothing
+
+model Client:
+    action go():
+        accepts if true
+        invokes Outer.Inner.run()

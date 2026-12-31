@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "("
+note = "spec, Context and disambiguation: calls in method clauses need actual arguments, including (). Rejected side."

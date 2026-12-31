@@ -1,0 +1,8 @@
+stage = 4
+entry = "row-never-true.pudding"
+exit = 1
+note = "Group B: a stranger may not write p1. No input that gets stuck was shown to occur. Undecided and named."
+
+[[claim]]
+id = "Asker.m2"
+verdict = "Unsupported"

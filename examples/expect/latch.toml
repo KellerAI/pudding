@@ -1,0 +1,5 @@
+exit = 0
+
+[[claim]]
+id = "Door.close#requires[1]"
+verdict = "Satisfied"

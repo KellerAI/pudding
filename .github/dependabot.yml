@@ -1,0 +1,33 @@
+# Dependabot version updates. They open pull requests only after the dependency graph
+# and Dependabot version updates are on in the settings of the repository.
+#
+# cooldown waits until a new release is 7 days old before a version update is
+# proposed. Security updates bypass the cooldown and open at once.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: "/"
+    target-branch: main
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      cargo-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  # Kept although main has no workflows yet, so the first workflow is covered.
+  - package-ecosystem: github-actions
+    directory: "/"
+    target-branch: main
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions-minor-and-patch:
+        update-types:
+          - minor
+          - patch

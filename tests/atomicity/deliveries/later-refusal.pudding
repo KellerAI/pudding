@@ -1,0 +1,25 @@
+# D53. What a caller does later cannot change what the child had to establish at its return: note owes that
+# nothing was delivered, and delivers, although submit always refuses afterwards.
+effect Sent():
+    pass
+
+entity Desk:
+    attribute ~open(self) := opaque "Desk is open"
+
+    closed action *:
+        private action note():
+            accepts if true
+            generates Sent()
+            requires !generated Sent()
+
+        private action refuse():
+            accepts if !self.~open() and self.~open()
+            rejects if self.~open()
+            rejects if !self.~open()
+
+        action submit():
+            invokes self.note()
+            invokes fallible self.refuse()
+            requires !generated Sent()
+
+closes entity *(Desk)

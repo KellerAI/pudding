@@ -1,0 +1,14 @@
+entity Peer:
+    action ping():
+        accepts if true
+        changes nothing
+entity Worker:
+    requires everyone := for all action m in self: m invokes Peer.ping
+    action talk(p: Peer):
+        accepts if true
+        invokes p.ping()
+entity Lazy(Worker):
+    action nap():
+        accepts if true
+        changes nothing
+closes entity *(Worker)

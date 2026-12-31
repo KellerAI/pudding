@@ -1,0 +1,6 @@
+exit = 1
+goals = 1
+
+[[claim]]
+id = "Acc.m#requires[1]"
+verdict = "Violated"

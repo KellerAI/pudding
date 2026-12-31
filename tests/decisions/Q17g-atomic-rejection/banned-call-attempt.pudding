@@ -1,0 +1,9 @@
+entity Auth:
+    action reset():
+        rejects if true
+
+entity Portal:
+    action submit(auth: Auth):
+        accepts if true
+        never invokes Auth.reset
+        invokes fallible auth.reset()

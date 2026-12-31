@@ -1,0 +1,10 @@
+exit = 0
+note = "Conformance row 10: each replica's own claims are unique."
+
+[[claim]]
+id = "Task.leftUnique"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Task.rightUnique"
+verdict = "Satisfied"

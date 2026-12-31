@@ -1,0 +1,9 @@
+closed enum Answer: Yes, No
+
+entity File:
+    private attribute sealed(self) := opaque "Sealed by the court"
+
+entity Clerk:
+    action decide(f: File) returns Answer:
+        changes nothing
+        ensures (result = Answer.Yes) = f.sealed()

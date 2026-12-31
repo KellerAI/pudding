@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Context and disambiguation: only an abstract attribute omits its right side. Well-formed side."

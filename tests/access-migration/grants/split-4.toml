@@ -1,0 +1,7 @@
+entry = "split.pudding"
+exit = 1
+note = "Decision 1: a gate in between needs its own issuer."
+
+[[claim]]
+id = "Client.go"
+verdict = "Conflicted"

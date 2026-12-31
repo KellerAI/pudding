@@ -1,0 +1,13 @@
+effect Ping():
+    permits Tool.fire generates self
+entity Tool:
+    attribute lead(self) := opaque "Lead"
+    attribute ~armed(self) := opaque "Armed"
+    ensures ~idle := !self.~armed()
+    closed action *:
+        action fire(o: Tool):
+            rejects if !self.lead() and !self.~armed()
+            changes only o.~armed()
+            never generates Ping
+closes entity *(Tool)
+requires quiet := never generated Ping()

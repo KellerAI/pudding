@@ -1,0 +1,4 @@
+entry = "without-close.pudding"
+command = ["witness", "reach", "Latch.closedNow"]
+exit = 1
+note = "Conformance row 11: the promised witness is gone and must be rechecked. An absent witness exits 1."

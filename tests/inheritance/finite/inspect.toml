@@ -1,0 +1,2 @@
+exit = 0
+note = "check_inheritance.py, D83. A frame keeps the inputs of the view and the population that it quantifies over."

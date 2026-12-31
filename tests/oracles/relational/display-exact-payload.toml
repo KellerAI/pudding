@@ -1,0 +1,6 @@
+exit = 0
+note = "pudding_states.original_examples: \"check credential and actual payload\" (unsat). The bound ties every emission to the authorized job."
+
+[[claim]]
+id = "authorized"
+verdict = "Satisfied"

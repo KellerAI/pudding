@@ -1,0 +1,16 @@
+abstract entity Store:
+    attribute ~w(self) := opaque "W"
+    abstract action save():
+        accepts if true
+        changes only self.~w()
+        ensures self.~w()
+entity Good(Store):
+    override action save():
+        pass
+entity User:
+    closed action *:
+        action go(s: Store):
+            accepts if true
+            invokes s.save()
+            changes only s.~w()
+            requires s.~w()

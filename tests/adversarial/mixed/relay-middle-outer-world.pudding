@@ -1,0 +1,36 @@
+private effect Ping():
+    permits Sink.send generates self
+entity Flag:
+    attribute ~up(self) := opaque "Up"
+    permits Mid.work invokes self.raise
+    closed action *:
+        private action raise():
+            accepts if true
+            changes only self.~up()
+            ensures self.~up()
+entity Mid:
+    requires quiet := never generated Ping()
+    closed action *:
+        action work(f: Flag, s: Sink):
+            accepts if !f.~up()
+            rejects if f.~up()
+            changes only f.~up()
+            invokes f.raise()
+            invokes s.send(f)
+entity Sink:
+    closed action *:
+        action send(f: Flag):
+            accepts if f.~up()
+            rejects if !f.~up()
+            changes nothing
+            generates Ping()
+entity Boss:
+    closed action *:
+        action go(m: Mid, f: Flag, s: Sink):
+            accepts if true
+            invokes m.work(f, s)
+blocks (* except Boss.go) invokes Mid.work
+closes entity *(Mid)
+closes entity *(Sink)
+closes entity *(Boss)
+closes entity *(Flag)

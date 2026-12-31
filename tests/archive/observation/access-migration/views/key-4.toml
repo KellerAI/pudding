@@ -1,0 +1,12 @@
+stage = 4
+entry = "key.pudding"
+exit = 1
+note = "Decision 2: a block binds the views of the same owner, also through others."
+
+[[claim]]
+id = "Key.check"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Key.look"
+verdict = "Conflicted"

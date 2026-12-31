@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "command": "check",
+  "source": {
+    "entry": "model.pudding",
+    "root": null,
+    "claim": null,
+    "files": [
+      {
+        "path": "model.pudding",
+        "sha256": "8d74b0074faf04be2626af1793fd1f7dba367d25e064455ef3af3b275bae74ae"
+      }
+    ],
+    "selections": [],
+    "observations": null,
+    "without": [],
+    "open_inventories": false
+  },
+  "diagnostics": [],
+  "checks": {
+    "link": {
+      "status": "passed",
+      "detail": null
+    },
+    "consistency": {
+      "status": "passed",
+      "detail": "a start exists, for example with no objects"
+    },
+    "feasibility": {
+      "status": "passed",
+      "detail": "no methods"
+    },
+    "dependencies": null,
+    "goals": 1,
+    "stuck": [],
+    "no_success": [],
+    "not_applicable": []
+  },
+  "claims": [
+    {
+      "id": "c",
+      "kind": "goal",
+      "verdict": "Unsupported",
+      "statement": "requires for some T0(x): sometime (for some T0(y): y = y)",
+      "judgments": [
+        {
+          "name": "steps",
+          "status": "not_run",
+          "detail": "it asks for an object that something can happen to, and a start need not have one"
+        }
+      ],
+      "supports": [],
+      "assumptions_relied_on": [],
+      "unestablished": [],
+      "vacuity": null,
+      "limitation": {
+        "code": "L-steps",
+        "text": "it asks for an object that something can happen to, and a start need not have one"
+      },
+      "counterexample": null,
+      "span": {
+        "file": "model.pudding",
+        "line": 4,
+        "column": 1,
+        "end_line": 4,
+        "end_column": 68
+      },
+      "open_inventories": null
+    }
+  ],
+  "assumptions": [],
+  "inventories": [],
+  "evidence": {
+    "items": [],
+    "gaps": [
+      {
+        "id": "c",
+        "required": false,
+        "detail": "no evidence supplied"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "c",
+        "status": "missing",
+        "detail": "no check is attached"
+      }
+    ]
+  },
+  "solver": {
+    "name": "z3",
+    "version": "4.13.3 - 64 bit",
+    "seed": null,
+    "scope": 3,
+    "depth": null,
+    "steps": null,
+    "timeout_ms": 10000
+  },
+  "acceptance": {
+    "accepted": false,
+    "mode": {
+      "no_assumptions": false,
+      "require_evidence": false,
+      "offline": false
+    },
+    "reasons": [
+      "c is Unsupported"
+    ]
+  },
+  "exit": 1
+}

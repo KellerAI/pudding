@@ -1,0 +1,6 @@
+entity Door:
+    attribute ~shut(self) := opaque "Shut"
+    action close():
+        accepts if true
+        changes only self.~shut()
+        ensures (for some Door(x0): (for some Door(x1): (for some Door(x2): (for some Door(x3): (for some Door(x4): (for some Door(x5): (for some Door(x6): (for some Door(x7): (for some Door(x8): (for some Door(x9): (for some Door(x10): (for some Door(x11): (for some Door(x12): (for some Door(x13): (for some Door(x14): (for some Door(x15): (for some Door(x16): (for some Door(x17): (for some Door(x18): (for some Door(x19): (for some Door(x20): (for some Door(x21): (for some Door(x22): (for some Door(x23): (for some Door(x24): (for some Door(x25): (for some Door(x26): (for some Door(x27): (for some Door(x28): (for some Door(x29): x29.~shut()))))))))))))))))))))))))))))))

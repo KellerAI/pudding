@@ -1,0 +1,11 @@
+closed enum K: A, B
+model M:
+    attribute allowed(k: K) := opaque "Allowed"
+    attribute ~on() := opaque "On"
+    ensures ~s := !~on() if first
+    requires canOn := reachable ~on()
+    closed action *:
+        action go(k: K):
+            rejects if !allowed(k)
+            changes only self.~on()
+            ensures ~on()

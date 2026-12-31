@@ -1,0 +1,6 @@
+exit = 0
+note = "pudding_states.coordination: \"partition seats {owners}\" (unsat). Each seat has one issuing replica. One symbolic proof covers the four concrete allocations of the original loop."
+
+[[claim]]
+id = "Seat.single"
+verdict = "Satisfied"

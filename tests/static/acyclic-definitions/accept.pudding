@@ -1,0 +1,3 @@
+entity Box:
+    attribute wet(self) := opaque "Wet"
+    attribute damp(self) := self.wet()

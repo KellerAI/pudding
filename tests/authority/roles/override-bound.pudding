@@ -1,0 +1,15 @@
+uses Job as Task
+
+abstract entity Task:
+    permits Robot invokes self.prepare
+    private abstract action prepare():
+        accepts if true
+
+entity Job(Task):
+    private override action prepare():
+        pass
+
+entity Robot:
+    action go(j: Job):
+        accepts if true
+        invokes j.prepare()

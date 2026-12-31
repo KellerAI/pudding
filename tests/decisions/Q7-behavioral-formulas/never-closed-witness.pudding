@@ -1,0 +1,5 @@
+entity Latch:
+    attribute ~closedNow(self) := opaque "Latch engaged"
+    attribute canClose(self) := reachable self.~closedNow()
+
+    ensures ~open := !self.~closedNow()

@@ -1,0 +1,12 @@
+stage = 4
+entry = "nested.pudding"
+exit = 1
+note = "D61, answer 19: Desk.look is evaluated in a call. Idle.look never runs, which is said and is no conflict."
+
+[[claim]]
+id = "Desk.look"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Desk.work"
+verdict = "Unsupported"

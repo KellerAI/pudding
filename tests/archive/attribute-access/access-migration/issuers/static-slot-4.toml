@@ -1,0 +1,4 @@
+stage = 4
+entry = "static-slot.pudding"
+exit = 0
+note = "D61, answers 2 and 9: Job supplies kind, so the members of Job hold that attribute and not the slot of Task, over which Job would have no say."

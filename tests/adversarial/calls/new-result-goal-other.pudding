@@ -1,0 +1,10 @@
+entity A:
+    attribute ~x(self) := opaque "X"
+    attribute own(self, a: A) := opaque "Own"
+    closed action *:
+        static action mk(o: A) returns A:
+            changes only new(result)
+            ensures new(result) and result.own(o)
+            requires !(for some A(b): b != result and new(b))
+            requires !(for some A(b): b.own(result) and b != result)
+closes entity *(A)

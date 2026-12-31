@@ -1,0 +1,20 @@
+model M0:
+    attribute ~g0() := opaque "Observed"
+    ensures ~n1 := self.~g0() if first
+abstract entity T0:
+    attribute ~p1(self, y0: T1) := opaque "Observed"
+    attribute ~p2(self, y0: T0) := opaque "Observed"
+    state ~S11(self) where !self.~p2(self):
+        ensures for some T0(x12): !M0.~g0()
+    ensures ~c16 := (for all T0(x15): !x15.~p2(x15)) if first
+    action m5() returns T0:
+        pass
+    abstract action m7(a6: T0) returns T1:
+        changes only a6.~p2(*)
+entity T1(T0):
+    attribute ~p3(self, y0: T1) := opaque "Observed"
+    attribute ~p21(self) := for all T0(x22): (for some unique T1(x23): !x23.~p3(self))
+    requires ~c32 := (for all T1(x31): !x31.~p21()) = !self.~p1(self)
+    override action m7(a6: T0) returns T1:
+        ensures new(result)
+        invokes fallible a6.m5()

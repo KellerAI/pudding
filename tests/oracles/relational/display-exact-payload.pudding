@@ -1,0 +1,13 @@
+entity Job:
+    attribute visible(self) := opaque "Session may see this job"
+
+private effect Shown(j: Job):
+    permits Screen.display generates self
+
+entity Screen:
+    action display(j: Job):
+        rejects if !j.visible()
+        generates only Shown(j)
+        generates Shown(j)
+
+requires authorized := for all event e of Shown(k): k.visible()

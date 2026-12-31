@@ -1,0 +1,12 @@
+stage = 4
+entry = "local-chain.pudding"
+exit = 1
+note = "D61, local view evaluation: use reads its own view as itself. Another method and a client may not, and F01 is feasible."
+
+[[claim]]
+id = "Key.look"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Client.probe"
+verdict = "Conflicted"

@@ -1,0 +1,16 @@
+entry = "lamps.pudding"
+flags = ["--world", "unlit-sealed.json"]
+exit = 1
+note = "D87: the same beside an observed fastened box."
+
+[[claim]]
+id = "Lamp.on"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Lamp.shining"
+verdict = "Violated"
+
+[[claim]]
+id = "Box.shut"
+verdict = "Satisfied"

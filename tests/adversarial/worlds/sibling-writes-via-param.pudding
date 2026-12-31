@@ -1,0 +1,12 @@
+entity Base:
+    attribute ~bad(self) := opaque "Bad"
+    closes action *
+entity Sub(Base):
+    ensures ~s := !self.~bad() if (first or new(self))
+    requires ~g := !self.~bad()
+model Ops:
+    closed action *:
+        action spoil(b: Base):
+            changes only b.~bad()
+entity Holder:
+    permits Ops.spoil invokes self

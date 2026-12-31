@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "self"
+note = "spec, Context and disambiguation: for all self is the static receiver binder. Rejected side."

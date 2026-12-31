@@ -1,0 +1,11 @@
+exit = 1
+note = "Q17g/D34: check always refuses, so send never succeeds and nothing is ever delivered. The attempt made before the refusal stays observable and violates the ban on attempts."
+no_success = ["Gate.check", "Mailer.send"]
+
+[[claim]]
+id = "undelivered"
+verdict = "Satisfied"
+
+[[claim]]
+id = "unattempted"
+verdict = "Violated"

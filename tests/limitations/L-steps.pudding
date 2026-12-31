@@ -1,0 +1,8 @@
+entity Door:
+    attribute ~shut(self) := opaque "Shut"
+
+    action close():
+        changes only self.~shut()
+        ensures self.~shut()
+
+requires ~mixed := for all Door(d): (reachable d.~shut()) and d.~shut()

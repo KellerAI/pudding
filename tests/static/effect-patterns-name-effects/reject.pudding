@@ -1,0 +1,6 @@
+entity Office:
+    action run():
+        never generates Office.close
+
+    action close():
+        pass

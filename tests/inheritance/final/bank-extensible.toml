@@ -1,0 +1,6 @@
+exit = 1
+note = "D94: an undeclared heir outside Bank is legal, and its own public action needs no admission by Bank."
+
+[[claim]]
+id = "Bank.Account.stays"
+verdict = "Violated"

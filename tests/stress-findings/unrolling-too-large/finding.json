@@ -1,0 +1,9 @@
+{
+  "id": "unrolling-too-large",
+  "severity": "medium",
+  "fault": "pd",
+  "status": "fixed by d446623: feasibility is inconclusive for T0.m6 and T1.m6 (L-scope) after about 17 s, with at most 1.6 GB for four jobs. Since 7d828fa smaller unrollings are searched as well: T0.m6 is Conflicted, because of an input at an admitted start, and T1.m6 is still inconclusive",
+  "origin": "diff --focus calls,results,refusals: seed 261 (29 is another case)",
+  "diagnosis": "pd needs more than 2.5 GB within 40 s, and aborts where memory is limited (3 GB in the stress run). T0.m6 and T1.m6 invoke methods that invoke others, with results, over relations between two objects: the formula of one history with two invocations per node and two levels has more than 100 MB of text and takes gigabytes as terms. 008238d needs as much, only later. The limits that lead to L-scope look at one relation or one world, not at a whole history. A limit has to know the size before the history is built. No verdict is wrong.",
+  "command": "(ulimit -v 3000000; pd check model.pudding)"
+}

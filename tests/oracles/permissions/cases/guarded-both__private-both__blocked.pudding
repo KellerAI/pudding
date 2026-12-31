@@ -1,0 +1,15 @@
+guarded model Outer:
+    permits Client invokes self
+    private model Inner:
+        permits Client invokes self
+        action run():
+            accepts if true
+            changes nothing
+
+model Client:
+    permits self invokes Outer
+    permits self invokes Outer.Inner
+    blocks self invokes Outer.Inner
+    action go():
+        accepts if true
+        invokes Outer.Inner.run()

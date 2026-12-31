@@ -1,0 +1,10 @@
+entity T1:
+    attribute ~p3(self) := opaque "Observed"
+    ensures ~safe := !self.~p3()
+entity T0:
+    action m5(t: T1):
+        accepts if true
+        changes only t.~p3()
+    action m8(t: T1):
+        accepts if true
+        invokes self.m5(t)

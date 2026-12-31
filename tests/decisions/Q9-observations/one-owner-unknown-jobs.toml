@@ -1,0 +1,8 @@
+entry = "jobs.pudding"
+flags = ["--world", "one-owner-unknown-jobs.json"]
+exit = 1
+note = "Q9/D21: coverage is per population. An unobserved job might exist, and it would have no owner, so the claim over all jobs is unresolved."
+
+[[claim]]
+id = "Job.oneOwner"
+verdict = "Unsupported"

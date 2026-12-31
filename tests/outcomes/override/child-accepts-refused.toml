@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the decisions, before any run. Issue 25: the parent has to refuse frozen accounts. check_refusal.py: new acceptance vs required rejection."
+
+[[claim]]
+id = "Premium.withdraw"
+verdict = "Conflicted"

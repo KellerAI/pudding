@@ -1,0 +1,8 @@
+root = "Production"
+exit = 1
+goals = 0
+note = "Conformance row 1 and P07: importing services brings the name Access but does not activate its grant, so the guarded gate stays closed to Reports. Ids of imported declarations start with the module that declares them, whatever the alias is."
+
+[[claim]]
+id = "services.Reports.run"
+verdict = "Conflicted"

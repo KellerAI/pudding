@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "tab"
+note = "Q16: tabs are allowed in comments and strings and rejected in indentation. Rejected side."

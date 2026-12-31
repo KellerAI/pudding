@@ -1,0 +1,6 @@
+exit = 0
+note = "pass alone: the fact never changes, although both frames mention it and unlisted actions are possible. The seal of the actions is not needed."
+
+[[claim]]
+id = "Queue.settled"
+verdict = "Satisfied"

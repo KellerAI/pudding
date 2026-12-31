@@ -1,0 +1,26 @@
+private effect Ping():
+    permits Sink.send generates self
+entity Lock:
+    static attribute ~on() := opaque "On"
+    permits Mid.run invokes Lock.turnOn
+    private static action turnOn():
+        accepts if true
+        changes only Lock.~on()
+        ensures Lock.~on()
+entity Sink:
+    closed action *:
+        action send():
+            accepts if Lock.~on()
+            rejects if !Lock.~on()
+            changes nothing
+            generates Ping()
+entity Mid:
+    requires quiet := never generated Ping()
+    closed action *:
+        action run(s: Sink):
+            accepts if !Lock.~on()
+            rejects if Lock.~on()
+            changes only Lock.~on()
+            invokes Lock.turnOn()
+            invokes s.send()
+closes entity *(Mid)

@@ -1,0 +1,17 @@
+# D56.1 with `at`. The same words with and without `at self`. The guarded flag opens to the first.
+# The second confines itself to Account, which is unmarked, so it contributes nothing, silently.
+#: ask Auditor.look | reads | Account.balance = always
+#: ask Auditor.look | reads | Account.limit = never
+#: rules
+# Reviewed: reported.
+#: ask stage=4 Auditor.look | reads | Account.limit = never
+#: rules stage=4 Account#permits[2] ineffective-grant
+entity Auditor:
+    action look():
+        pass
+
+entity Account:
+    guarded attribute ~balance(self) := opaque "Balance"
+    guarded attribute ~limit(self) := opaque "Limit"
+    permits Auditor reads self.~balance()
+    permits Auditor reads self.~limit() at self

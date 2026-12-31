@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the decisions, before any run. Issue 25: the parent owes a success for every account, also a frozen one."
+
+[[claim]]
+id = "Premium.withdraw"
+verdict = "Conflicted"

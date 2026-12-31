@@ -1,0 +1,6 @@
+entity Job:
+    pass
+
+entity Office:
+    action process(batch: Set[Job]):
+        changes nothing

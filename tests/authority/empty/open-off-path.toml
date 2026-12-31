@@ -1,0 +1,3 @@
+exit = 2
+note = "D97: nor does Bank lie on the path of an action that nobody has listed."
+error_contains = "does not lie on the way"

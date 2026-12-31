@@ -1,0 +1,12 @@
+entry = "approvals.pudding"
+flags = ["--world", "same-file.json"]
+exit = 0
+note = "Conformance row 5 and P12: writer and approval name the same file."
+
+[[claim]]
+id = "Agent.separate"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Agent.joint"
+verdict = "Satisfied"

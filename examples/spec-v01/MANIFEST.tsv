@@ -1,0 +1,36 @@
+example	section	anchor	sha256	stated by the specification
+intent	What must survive a change?	#intent	81345608343ff30631354c2c400ec9f221f7f14f104aa6876783fead531af57a	“A job with two owners is representable and violates the goal. A world with no jobs passes vacuously.”
+queue	What must survive a change?	#intent	e4c73f4b01986bed9c139a88e129120c6f31d5a1b0eaa22946646cf5ae61267f	“The base and both updates exclude a conflict.”
+services	How a design becomes active	#composition	c9c58531a1aa6dcc91e22a0a6e5d1ab5fee03010fa279db27a99d74b52d02434	“Reports can reach summary. Preview lacks access through Operations. Broad grants exclude the private erase gate and report W3001.”
+production	How a design becomes active	#composition	6571d46206e40946f3c705152a5fcffe5ac8d99977a0b3bed8ab792ba5467310	“Preview is visible by name but contributes no grant.”
+roles	Bind roles before checking claims	#types	9fa033d6276953ceae5fc1fe39e9ad8cb3ba323a35c5b2c67cd6a38df83bf756	-
+bank	Bind roles before checking claims	#types	4f9d27a227c0647cbd22a72094006e0a7740dd12e29c698d94e998a63470022d	-
+deployment	Bind roles before checking claims	#types	d1d73d4d3c7ad2f97d3bd99188506c674cc923a6eee641060b071a15217997c8	“The existential holds for Web.”
+inventory	What follows from what?	#facts	f1e1318cf503041f4692569e921605566036ffd877a418470c3da128afc68f9f	-
+batch	What follows from what?	#facts	9809cfb29a3ee74128425b5abbcb2a66dc436ae360ccd27dc3089edc5db19e2b	-
+startup	A history may begin in the middle of a deployment	#arrival	2b6c916d6ec2a370cc7cd43fc1d6cbdac80f59e0590610bd5335a43d2c03714a	“Availability remains a separate goal that fails if every server is offline at the start.” “A helper may return a cold server and its caller may start it before committing. That satisfies the helper but violates the outer arrival goal.”
+writing	Recognize a situation before judging it	#states	ece92993de576ca09cb25ac7e1a0240533cf682b0e1d5fd0a8b1717b8bd77827	“The last goal also catches attempts that bypass the writer flag.”
+quarantine	Recognize a situation before judging it	#states	8d0f671fb64410e0efd9d63a5953add9fee3bbc762f105e8a46d668f21ce9465	“Clearing a flag retains isolation. It can enter AwaitingRelease by changing its inputs.”
+extension	Check each boundary on the path	#authority	a4b835cc22c76bb297070aec5f10f8257a2640d26c6a14ac121bb3be373e2199	“PremiumAccount can invoke the inherited private audit action. Its override retains the suspension contract.”
+outage	Check each boundary on the path	#authority	b2f59e08b1dbe53af326eed7090de3ea43f5a19a587767bed9f8a1394883d29c	“An outside cause can take a running server offline. No action in the design can invoke powerLoss directly, including another action of Server.”
+permissions	Check each boundary on the path	#authority	49ce4123a576b03fcb52ec4575671fafafbbe1fe04002c2b303b6a76a4fb8abd	“Vault may introduce keys. Worker may invoke use.”
+switches	Check each boundary on the path	#authority	8f5d8bcc2062dd9ac3a774cb562d9bc096c9a9bcc4dddce74bcfd25b64e327f6	-
+lost-key	Check each boundary on the path	#authority	29128b6fd2501fc3916f0100c84a2f08971a7a387cd2e4bba21db962022c3337	“Desk may issue a replacement for an existing lost key.” “In the example `never invokes *` prevents delegation to another creator and the frame prevents later changes before return.”
+queue-policy	How much needs to be closed?	#bounds	0df121db0817913216b42b1c68b4e79430b0ed3c98a336d253554ff565cdb54a	“Client cannot invoke reset directly. Other callers remain possible.” “| A · Policy | Forbidden | Possible for another caller | Possible for another caller |”
+queue-inventory	How much needs to be closed?	#bounds	8c09f79d9b63d4a6171d0ea1568c5f123575f1b974485fd30238df0b1d5cc46f	“Only push and pop can directly change the flag.” “| B · Inventory | Possible | Excluded | Possible |”
+queue-both	How much needs to be closed?	#bounds	c12ac38fffdeb7e33ed7209008922a4a4be0809ac8b117f4daf93cd01aa90df7	“| C · Combined | Forbidden | Excluded | Excluded even for another caller |”
+bank-actions	How much needs to be closed?	#bounds	01b479d54947ab620c0c21d5bbd61e85fa21b29d324b17c86e6004b4b272b7b1	“Even through a Box parameter, opening a Safe violates the direct-call restriction.”
+scoped	How much needs to be closed?	#bounds	f43e6d5ec2f30e1c19a0523158d9625a41194c8a4b96e31735ca9b829797c922	-
+withdrawal	What does an invocation promise?	#contracts	1bde6c8e34bbea10939115505f7b18cdc4ca9343caca321d876c1b863e62006b	“The override must refuse a frozen account. On other accounts either outcome remains possible.”
+latch	What does an invocation promise?	#contracts	af665fccaebd4943b5b175f8b7e33bda3fc83334fb6443d38bed601332503265	“Closing an already closed latch can succeed.”
+registration	Preserve exactly the locations that matter	#frames	d0d9521123796d3c4db4a1778a739f2c274a996ff4544ce0a476b4eb796dde7a	-
+retry	Preserve exactly the locations that matter	#frames	9a92c27379d2718bb01fe3914d69e1edb81c66982f4ff7f59003acf8e673cdbe	“An old match forces reuse. With none, no existing job can acquire the requested stable edge, so a fresh result is required.”
+display	What survives until the next operation?	#calls	992a99a915991ac5599b7d0be540b78eb775eb472505efbe9cc9ca6365805345	“Denial is a returned value. The viewer turns it into refusal.”
+lookup	What survives until the next operation?	#calls	d361535b8d9a945a643574d002e4cbb389b182da4efe0066c7afdde068bfd034	“Quick propagates refusal. Lookup handles it with the archive.”
+heartbeat	Describe what happened, including delegation	#behavior	de405f6ad282a21278001a9a8f9b228b08d66be10dbce3ac61d53db27ab14545	-
+storage	Describe what happened, including delegation	#behavior	00f4b1efa716d51375652aee31b4cb31b86747f36d7b74f235c108bbcbd5e363	“Deliberately unsafe. A personal blob can be persisted via Sink even though Assistant cannot emit storage directly.”
+opening	Describe what happened, including delegation	#behavior	c80ed6e8693b031367b4725060d671812b70e8d270aa7932c2bddbfb762db58c	“In this example an early Listen followed by a ready Listen can satisfy start’s contract and violate safeOpening.”
+audit	A valid inventory change can still interrupt service	#migration	94c9135c1ce2dafa16f8d13c240f5d22ddb1078ca8fd477ab82416a039965b06	“Of sixteen possible relations, four give each old use one successor, two are bijections and only one preserves purpose.”
+rollout	A valid inventory change can still interrupt service	#migration	cfc893ca38c13c565ca80784ff69e84d70976adcd40a5ca3579adcaa0db6d8e2	“With guards, prepare cannot harm service, switch chooses a ready endpoint and retire disables only the unused endpoint.”
+evidence	Bind a claim to the system it describes	#evidence	f24399ae668dc2dd2254b8bbefbe3894c67d9b480415254784ae6432608d7555	-
+support	Bind a claim to the system it describes	#evidence	f4e7c04a9fa4025d07de3e60e288ef2c05a6859f80b5fa2d23a043d3218d1b86	“The proof of compliant uses inspected. Withdraw inspected and a live unsealed package becomes a counterexample.”

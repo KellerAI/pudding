@@ -1,0 +1,6 @@
+exit = 1
+note = "Conformance row 4: without the push guarantee a successful transition can set both flags."
+
+[[claim]]
+id = "Queue.consistent"
+verdict = "Violated"

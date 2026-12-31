@@ -1,0 +1,10 @@
+exit = 1
+note = "D76, the published example: an outside cause can take the server offline, and nothing brings it back. check_environment (yes, yes)."
+
+[[claim]]
+id = "Server.kept"
+verdict = "Violated"
+
+[[claim]]
+id = "Server.noRecovery"
+verdict = "Satisfied"

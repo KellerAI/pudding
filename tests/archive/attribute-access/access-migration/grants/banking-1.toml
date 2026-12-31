@@ -1,0 +1,8 @@
+stage = 1
+entry = "banking.pudding"
+exit = 0
+note = "D50: both grants together open the way and lend the storage."
+
+[[claim]]
+id = "frozenStays"
+verdict = "Satisfied"

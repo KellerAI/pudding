@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "cannot appear in"
+note = "D53: only requires and ensures of an action read deliveries."

@@ -1,0 +1,6 @@
+exit = 1
+note = "Access 37, the other half: a safety goal is about every admitted implementation, and one of them may mark the task."
+
+[[claim]]
+id = "untouched"
+verdict = "Violated"

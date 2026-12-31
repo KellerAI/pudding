@@ -1,0 +1,58 @@
+{
+  "cases": 29,
+  "runs": 628,
+  "seconds": 16,
+  "applied": {
+    "fmt": 28,
+    "rename": 28,
+    "reorder": 28,
+    "scope": 29,
+    "seed": 87,
+    "split": 27,
+    "steps": 29,
+    "unlisted-writer": 9,
+    "unrelated-attribute": 26,
+    "unrelated-entity": 24,
+    "unrelated-method": 26,
+    "without": 44
+  },
+  "skipped": {
+    "fmt": 1,
+    "rename": 1,
+    "reorder": 1,
+    "split": 2,
+    "unlisted-writer": 1,
+    "unrelated-attribute": 3,
+    "unrelated-entity": 5,
+    "unrelated-method": 3
+  },
+  "kinds": {
+    "medium: unrelated-method-unstable": 3
+  },
+  "findings": [
+    {
+      "case": "examples/expect/evidence",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-unstable",
+      "claim": "check feasibility",
+      "detail": "passed became inconclusive"
+    },
+    {
+      "case": "examples/expect/heartbeat",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-unstable",
+      "claim": "check feasibility",
+      "detail": "passed became inconclusive"
+    },
+    {
+      "case": "examples/expect/roles",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-unstable",
+      "claim": "check feasibility",
+      "detail": "passed became inconclusive"
+    }
+  ]
+}

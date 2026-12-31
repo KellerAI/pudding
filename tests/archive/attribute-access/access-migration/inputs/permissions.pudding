@@ -1,0 +1,19 @@
+entity Vault:
+    pass
+
+entity Worker:
+    pass
+
+entity Secret:
+    pass
+
+private entity Key:
+    permits:
+        Vault creates self
+        Worker invokes self.use at self
+
+    private attribute holds(self, s: Secret) := opaque "Held by key"
+    blocks (* except Key.use) reads self.holds(*)
+
+    action use():
+        changes nothing

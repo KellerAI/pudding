@@ -1,0 +1,19 @@
+entity Principal:
+    pass
+
+entity Job:
+    attribute ~ownerIs(self, p: Principal) := opaque "Ownership"
+    attribute ~armed(self) := opaque "Transfer is armed"
+    given ~owner: some unique Principal(p) where self.~ownerIs(p)
+
+    ensures ~start :=
+        (!self.~armed() and (for some unique Principal(p): self.~ownerIs(p))) if (first or new(self))
+
+    closed * changes Job.~armed():
+        pass
+    closed * changes Job.~ownerIs(*):
+        Job.steal changes Job.~ownerIs(*)
+
+    action steal():
+        rejects if !self.~armed()
+        changes only self.~ownerIs(*)

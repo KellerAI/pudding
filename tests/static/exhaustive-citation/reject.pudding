@@ -1,0 +1,6 @@
+entity Catalog:
+    action list():
+        pass
+
+    closes action *
+        :: evidence exhaustive citation("api.txt", 3, "list")

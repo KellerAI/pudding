@@ -1,0 +1,8 @@
+entry = "open-start.pudding"
+flags = ["--start", "one-match.json"]
+exit = 0
+note = "Q5 with Q9: the same source from a supplied start with one match. The base holds there and submit preserves it."
+
+[[claim]]
+id = "Request.atMostOne"
+verdict = "Satisfied"

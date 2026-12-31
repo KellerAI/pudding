@@ -1,0 +1,18 @@
+entity Account:
+    private action audit():
+        accepts if true
+        changes nothing
+
+final entity PremiumAccount(Account):
+    private action plan():
+        accepts if true
+
+    action review():
+        accepts if true
+        invokes self.audit()
+        changes nothing
+
+final entity Basic(Account):
+    action peek(p: PremiumAccount):
+        accepts if true
+        invokes p.plan()

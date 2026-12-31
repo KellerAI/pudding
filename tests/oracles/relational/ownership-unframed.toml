@@ -1,0 +1,6 @@
+exit = 1
+note = "pudding_states.ownership: \"unframed creation can orphan another job\" (sat). With neither frame nor writer inventory, other work in the operation may clear an old edge."
+
+[[claim]]
+id = "Job.hasOwner"
+verdict = "Violated"

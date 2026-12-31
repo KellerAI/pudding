@@ -1,0 +1,7 @@
+# D45. The same for storage.
+entity Robot:
+    state ~Bold(self):
+        permits self writes Door.~open()
+
+entity Door:
+    private attribute ~open(self) := opaque "Open"

@@ -1,0 +1,14 @@
+# Inside greet a member exists already, so introducing another is harmless there. Anybody else
+# may introduce the first one, and then nobody is awake.
+entity Person:
+    attribute ~awake(self) := opaque "Awake"
+    ensures ~awakeAtFirst := self.~awake() if first
+    closed * changes Person.~awake():
+        Person.sleep changes Person.~awake()
+    action sleep():
+        changes only self.~awake()
+        rejects if self.~awake()
+    action greet(guest: Member):
+        pass
+entity Member(Person):
+    requires ~someAwake := for some Person(x): x.~awake()

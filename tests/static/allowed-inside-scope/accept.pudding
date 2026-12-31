@@ -1,0 +1,11 @@
+entity Auth:
+    action check():
+        pass
+
+entity Log:
+    action write():
+        pass
+
+entity Portal:
+    action submit(auth: Auth, log: Log):
+        invokes only auth.check() among auth.*

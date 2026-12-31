@@ -1,0 +1,8 @@
+entity Warehouse:
+    attribute sealed(self) := opaque "Seal at registration"
+    attribute ~stocked(self) := opaque "Goods present"
+    attribute static ~paused() := opaque "Fleet pause"
+    attribute ~ready(self) := self.sealed() and self.~stocked()
+
+    requires static ~coverage :=
+        (for some Warehouse(w): w.~ready()) if !Warehouse.~paused()

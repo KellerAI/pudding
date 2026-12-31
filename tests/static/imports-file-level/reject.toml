@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "import"
+note = "spec, Context and disambiguation: imports are file-level. Rejected side."

@@ -1,0 +1,10 @@
+exit = 0
+note = "D57: combining is possible, not required. Every single action is still a step."
+
+[[claim]]
+id = "Server.promotedFirst"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Server.drainedFirst"
+verdict = "Satisfied"

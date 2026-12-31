@@ -1,0 +1,6 @@
+entity Job:
+    attribute ready(self) := opaque "Ready to run"
+
+entity Office:
+    attribute ~validBatch(self, jobs: Set[Job]) :=
+        for all Job(j): j.ready() if jobs contains j

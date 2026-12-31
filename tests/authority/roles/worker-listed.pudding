@@ -1,0 +1,8 @@
+abstract entity Worker:
+    abstract attribute licensed(self)
+
+entity Human(Worker):
+    attribute licensed(self) := true
+
+closes entity *(Worker)
+requires ~allLicensed := for all Worker(w): w.licensed()

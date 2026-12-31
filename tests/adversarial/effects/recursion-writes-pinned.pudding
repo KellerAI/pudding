@@ -1,0 +1,16 @@
+entity Tool:
+    attribute loud(self) := opaque "Loud"
+    attribute ~armed(self) := opaque "Armed"
+    attribute ~hit(self) := opaque "Hit"
+    blocks (* except self.fire) invokes self.strike
+    ensures ~idle := !self.~armed()
+    ensures ~s := !self.~hit() if (first or new(self))
+    requires ~g := !self.~hit() if self.loud()
+    closed * changes Tool.~hit():
+        Tool.strike changes Tool.~hit()
+    closed action *:
+        private action strike():
+            changes only self.~hit()
+        action fire(o: Tool):
+            rejects if self.loud() and !self.~armed()
+closes entity *(Tool)

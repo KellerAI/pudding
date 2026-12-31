@@ -1,0 +1,12 @@
+entity Job:
+    attribute ~a(self) := opaque "A"
+    attribute ~b(self) := opaque "B"
+    requires ~seq := old(self.~a()) if enters(self.~b())
+    closed action *:
+        action seta():
+            changes only self.~a()
+            ensures self.~a()
+        action setb():
+            rejects if !self.~a()
+            changes only self.~b()
+            ensures self.~b()

@@ -1,0 +1,171 @@
+{
+  "models": 1500,
+  "valid": 1491,
+  "oracle_complete": 1077,
+  "oracle_incomplete": 362,
+  "oracle_no_answer": 52,
+  "seconds": 712,
+  "pd_ms": {
+    "p50": 480,
+    "p95": 7726,
+    "max": 30029
+  },
+  "oracle_ms": {
+    "p50": 56,
+    "p95": 7358,
+    "max": 22103
+  },
+  "agreement": {
+    "Satisfied / counterexample": 3,
+    "Satisfied / holds": 635,
+    "Satisfied / holds (incomplete)": 259,
+    "Satisfied / none": 27,
+    "Satisfied / witness": 39,
+    "Unsupported / counterexample": 2,
+    "Unsupported / holds": 72,
+    "Unsupported / holds (incomplete)": 22,
+    "Unsupported / no_start": 18,
+    "Unsupported / no_witness": 83,
+    "Unsupported / no_witness (incomplete)": 30,
+    "Unsupported / none": 11,
+    "Unsupported / undefined": 14,
+    "Unsupported / witness": 149,
+    "Violated / counterexample": 2466,
+    "Violated / holds": 3,
+    "Violated / holds (incomplete)": 6,
+    "Violated / none": 77
+  },
+  "limitations": {
+    "L-binding / undefined": 14,
+    "L-bound / holds": 7,
+    "L-bound / no_witness": 61,
+    "L-bound / no_witness (incomplete)": 19,
+    "L-bound / none": 6,
+    "L-bound / witness": 146,
+    "L-conflict / holds": 28,
+    "L-conflict / holds (incomplete)": 9,
+    "L-conflict / no_start": 18,
+    "L-conflict / none": 1,
+    "L-conflict / witness": 2,
+    "L-induction / counterexample": 2,
+    "L-induction / holds": 37,
+    "L-induction / holds (incomplete)": 13,
+    "L-induction / none": 3,
+    "L-solver / no_witness (incomplete)": 2,
+    "L-steps / no_witness": 22,
+    "L-steps / no_witness (incomplete)": 9,
+    "L-steps / none": 1,
+    "L-steps / witness": 1
+  },
+  "findings": {
+    "critical: satisfied-refuted": 3,
+    "low: oracle-dies": 37,
+    "low: violated-unconfirmed": 1,
+    "medium: pd-no-report": 1,
+    "medium: pd-timeout": 14
+  },
+  "finding_seeds": {
+    "critical: satisfied-refuted": [
+      60000487,
+      60001039
+    ],
+    "low: oracle-dies": [
+      60000022,
+      60000033,
+      60000068,
+      60000086,
+      60000125,
+      60000161,
+      60000163,
+      60000172,
+      60000180,
+      60000271,
+      60000300,
+      60000332,
+      60000333,
+      60000335,
+      60000355,
+      60000399,
+      60000466,
+      60000477,
+      60000500,
+      60000536,
+      60000567,
+      60000583,
+      60000695,
+      60000730,
+      60000734,
+      60000766,
+      60000940,
+      60000984,
+      60001029,
+      60001145,
+      60001197,
+      60001245,
+      60001251,
+      60001254,
+      60001271,
+      60001324,
+      60001486
+    ],
+    "low: violated-unconfirmed": [
+      60001459
+    ],
+    "medium: pd-no-report": [
+      60000572
+    ],
+    "medium: pd-timeout": [
+      60000292,
+      60000609,
+      60000791,
+      60000824,
+      60000835,
+      60000836,
+      60000947,
+      60000962,
+      60001103,
+      60001128,
+      60001148,
+      60001169,
+      60001241,
+      60001340
+    ]
+  },
+  "details": [
+    "60000572: pd-no-report: exit Some(3): pd: solver error: line 51901 column 7: push canceled\n  in: (push 1)\n"
+  ],
+  "slowest": [
+    {
+      "seed": 60001340,
+      "pd_ms": 30029
+    },
+    {
+      "seed": 60001169,
+      "pd_ms": 30022
+    },
+    {
+      "seed": 60000791,
+      "pd_ms": 30020
+    },
+    {
+      "seed": 60001148,
+      "pd_ms": 30017
+    },
+    {
+      "seed": 60000962,
+      "pd_ms": 30015
+    },
+    {
+      "seed": 60001103,
+      "pd_ms": 30015
+    },
+    {
+      "seed": 60000292,
+      "pd_ms": 30014
+    },
+    {
+      "seed": 60000835,
+      "pd_ms": 30013
+    }
+  ]
+}

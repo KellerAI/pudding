@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Structural time checking row 3: a collection includes its filter and domain. Well-formed side."

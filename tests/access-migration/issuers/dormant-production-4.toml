@@ -1,0 +1,5 @@
+entry = "dormant.pudding"
+root = "Production"
+exit = 2
+error_contains = "E3001"
+note = "Decision 5: awake again, and invalid."

@@ -1,0 +1,33 @@
+{
+  "entities": {
+    "Route": {
+      "instances": [
+        "r1"
+      ],
+      "coverage": "complete"
+    }
+  },
+  "relations": {
+    "Route.newReady": {
+      "true": [],
+      "false": [],
+      "coverage": "complete"
+    },
+    "Route.routedNew": {
+      "true": [],
+      "false": [],
+      "coverage": "complete"
+    },
+    "Route.oldReady": {
+      "true": [
+        [
+          "r1"
+        ]
+      ],
+      "false": [],
+      "coverage": "complete"
+    }
+  },
+  "observed_at": "2026-12-29T00:00:00Z",
+  "provenance": "test corpus"
+}

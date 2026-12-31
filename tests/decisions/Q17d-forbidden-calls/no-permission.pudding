@@ -1,0 +1,8 @@
+entity Administrator:
+    action lock(a: Account):
+        accepts if true
+        invokes a.suspend()
+
+entity Account:
+    private action suspend():
+        accepts if true

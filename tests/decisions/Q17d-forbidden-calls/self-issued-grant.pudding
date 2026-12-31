@@ -1,0 +1,9 @@
+entity Administrator:
+    permits self invokes Account.suspend
+
+    action lock(a: Account):
+        invokes a.suspend()
+
+entity Account:
+    private action suspend():
+        pass

@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "binds"
+note = "spec, Calls and refusal: a void method cannot supply a binding. Rejected side."

@@ -1,0 +1,9 @@
+entity Latch:
+    attribute ~closedNow(self) := opaque "Latch engaged"
+    attribute ~jammed(self) := opaque "Latch jammed"
+    attribute canClose(self) := reachable self.~closedNow()
+
+    ensures ~start := (!self.~closedNow() and !self.~jammed()) if (first or new(self))
+    requires ~neverJammed := !self.~jammed()
+
+    closes action *

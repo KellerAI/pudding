@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "cannot appear in"
+note = "D54: the eventual deliveries decide no attempt."

@@ -1,0 +1,13 @@
+entity T0:
+    attribute ~p1(self) := opaque "Observed"
+    ensures ~c7 := self.~p1()
+    requires ~c8 := self.~p1()
+    action m5(a4: T1):
+        requires self.~p1()
+entity T1:
+    pass
+blocks * creates T0
+blocks * creates T1
+entity Unrelated:
+    attribute ~unrelatedFlag(self) := opaque "Unrelated"
+    closes action *

@@ -1,0 +1,6 @@
+exit = 1
+note = "The extension example of the specification without its accepts clauses. The parent gains nothing from its child."
+
+[[claim]]
+id = "Account.peek"
+verdict = "Conflicted"

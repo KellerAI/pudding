@@ -1,0 +1,8 @@
+entry = "batch.pudding"
+flags = ["--world", "subtype-empty.json"]
+exit = 0
+note = "D86: both populations are accounted for."
+
+[[claim]]
+id = "Job.oneOwner"
+verdict = "Satisfied"

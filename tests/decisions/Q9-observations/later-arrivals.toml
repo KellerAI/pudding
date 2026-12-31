@@ -1,0 +1,8 @@
+entry = "jobs.pudding"
+flags = ["--start", "one-owner-complete.json"]
+exit = 1
+note = "Q9/D21: complete coverage at the start does not seal future populations or writes. A later job may arrive with no owner."
+
+[[claim]]
+id = "Job.oneOwner"
+verdict = "Violated"

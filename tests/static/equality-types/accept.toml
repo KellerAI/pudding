@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Context and disambiguation: compatible element types for equality. Well-formed side."

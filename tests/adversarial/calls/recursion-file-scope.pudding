@@ -1,0 +1,13 @@
+guarded effect Ping(t: Tool)
+entity Tool:
+    attribute loud(self) := opaque "Loud"
+    attribute ~armed(self) := opaque "Armed"
+    permits self.fire generates Ping(self)
+    ensures ~idle := !self.~armed()
+    closed action *:
+        action fire(o: Tool):
+            rejects if self.loud() and !self.~armed()
+            changes only o.~armed()
+closes entity *(Tool)
+requires ~quiet := for all Tool(t): (never generated Ping(t)) if t.loud()
+blocks * creates Tool

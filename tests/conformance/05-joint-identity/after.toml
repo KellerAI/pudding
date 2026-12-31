@@ -1,0 +1,12 @@
+entry = "approvals.pudding"
+flags = ["--world", "other-file.json"]
+exit = 1
+note = "Conformance row 5 and P12: the approval names another file. Separate witnesses exist; they cannot discharge the joint obligation."
+
+[[claim]]
+id = "Agent.separate"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Agent.joint"
+verdict = "Violated"

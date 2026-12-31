@@ -1,0 +1,5 @@
+# Open question: may an unknown method of a private entity be an outer step? See choices.md.
+private entity Account:
+    attribute ~frozen(self) := opaque "Frozen"
+
+requires ~frozenStays := for all Account(a): a.~frozen() if old(a.~frozen())

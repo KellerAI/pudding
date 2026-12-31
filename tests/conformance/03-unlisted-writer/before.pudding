@@ -1,0 +1,12 @@
+entity Queue:
+    attribute ~empty(self) := opaque "No elements"
+
+    closed * changes Queue.~empty():
+        Queue.push changes Queue.~empty()
+
+    action push():
+        changes only self.~empty()
+        ensures !self.~empty()
+
+    action reset():
+        never invokes *

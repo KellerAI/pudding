@@ -1,0 +1,6 @@
+exit = 0
+goals = 1
+
+[[claim]]
+id = "Ops.A.g"
+verdict = "Satisfied"

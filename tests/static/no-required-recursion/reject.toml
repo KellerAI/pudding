@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "cycl"
+note = "spec, Calls and refusal: reject cycles of required calls. Rejected side."

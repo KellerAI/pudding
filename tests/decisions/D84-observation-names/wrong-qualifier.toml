@@ -1,0 +1,4 @@
+entry = "audit.pudding"
+flags = ["--world", "wrong-qualifier.json"]
+exit = 3
+note = "D84: not a value of the expected enum as it has to be written."

@@ -1,0 +1,20 @@
+# Decision 2. The view beside the block is bound by it, also through another view.
+entity Key:
+    private attribute ~held(self) := opaque "Key held"
+    blocks (* except Key.use) reads self.~held()
+    attribute ~available(self) := !self.~held()
+    attribute ~spare(self) := self.~available()
+
+    action use():
+        rejects if self.~held()
+
+    action check():
+        rejects if self.~available()
+
+    action look():
+        rejects if self.~spare()
+
+    # To promise something about it is no read.
+    action keep():
+        changes nothing
+        ensures self.~available() = old(self.~available())

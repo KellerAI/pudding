@@ -1,0 +1,6 @@
+exit = 1
+note = "A change belongs to the helper that makes it. A row for the caller does not cover it. drain can empty the queue first, after which sweep has nothing to change, so drain is fine. sweep by itself might call drain for that. It cannot, because drain would have to enter sweep again, and pudding does not show that."
+
+[[claim]]
+id = "Queue.sweep"
+verdict = "Unsupported"

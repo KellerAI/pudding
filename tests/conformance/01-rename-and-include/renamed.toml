@@ -1,0 +1,8 @@
+root = "Production"
+exit = 1
+goals = 0
+note = "Conformance row 1: only the import alias changes. Same result as before. Ids of imported declarations start with the module that declares them, whatever the alias is."
+
+[[claim]]
+id = "services.Reports.run"
+verdict = "Conflicted"

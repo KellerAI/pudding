@@ -1,0 +1,8 @@
+stage = 4
+entry = "write-hidden.pudding"
+exit = 1
+note = "Group B: the owner lends the write and not the read. The value to write depends on the value before."
+
+[[claim]]
+id = "Switch.toggle"
+verdict = "Conflicted"

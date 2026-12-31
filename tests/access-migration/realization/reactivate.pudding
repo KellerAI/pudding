@@ -1,0 +1,11 @@
+entity Account:
+    attribute ~suspended(self) := opaque "Account suspended"
+
+    action suspend():
+        never invokes *
+        ensures self.~suspended()
+
+entity PremiumAccount(Account):
+    action reactivate():
+        never invokes *
+        ensures !self.~suspended()

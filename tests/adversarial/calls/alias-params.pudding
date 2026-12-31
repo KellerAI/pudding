@@ -1,0 +1,8 @@
+entity Acc:
+    attribute ~hot(self) := opaque "Hot"
+    closed action *:
+        action swap(b: Acc):
+            accepts if true
+            changes only self.~hot(), b.~hot()
+            ensures self.~hot()
+            ensures !b.~hot()

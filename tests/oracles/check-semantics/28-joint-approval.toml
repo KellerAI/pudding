@@ -1,0 +1,7 @@
+flags = ["--world", "swapped-files.json"]
+exit = 1
+note = "check_semantics.py, query \"joint approval\" (unsat). No row agrees on time and file together."
+
+[[claim]]
+id = "Agent.joint"
+verdict = "Violated"

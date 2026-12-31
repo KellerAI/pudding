@@ -1,0 +1,28 @@
+abstract entity Door:
+    abstract attribute ~shut(self)
+
+    abstract action close():
+        accepts if true
+        requires self.~shut()
+
+    abstract action touch():
+        accepts if true
+        changes nothing
+
+    requires ~stays := self.~shut() if old(self.~shut())
+
+entity Automatic(Door):
+    attribute ~power(self) := opaque "Power"
+    attribute ~shut(self) := self.~power()
+
+    override action close():
+        changes only self.~power()
+        ensures self.~power()
+
+    override action touch():
+        rejects if self.~power()
+
+closes entity *(Door)
+closes entity *(Automatic)
+closed * changes Automatic.~power():
+    Automatic.close changes Automatic.~power()

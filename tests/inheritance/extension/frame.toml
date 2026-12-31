@@ -1,0 +1,6 @@
+exit = 1
+note = "The extension example of the specification without its accepts clauses. The frame of the parent binds the override as well."
+
+[[claim]]
+id = "PremiumAccount.suspend"
+verdict = "Conflicted"

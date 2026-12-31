@@ -1,0 +1,20 @@
+entity Regulator:
+    pass
+
+private model Banking:
+    closes action *
+    permits Regulator writes self
+
+    private entity Account:
+        closes action *
+        private attribute ~frozen(self) := opaque "Frozen"
+        private attribute ~retired(self) := opaque "Retired"
+        private attribute ~verified(self) := opaque "Verified"
+        permits Regulator writes self
+
+    private entity Loan:
+        closes action *
+        private attribute ~approved(self) := opaque "Approved"
+
+# D50. The same grants, and a flag that came later: `writes self` takes it in.
+requires ~retiredStays := for all Banking.Account(a): a.~retired() if old(a.~retired())

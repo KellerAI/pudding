@@ -1,0 +1,3 @@
+exit = 2
+note = "No child of a final entity."
+error_contains = "is final"

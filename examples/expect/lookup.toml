@@ -1,0 +1,9 @@
+exit = 0
+
+[[claim]]
+id = "Kiosk.quick#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Kiosk.lookup#requires[1]"
+verdict = "Satisfied"

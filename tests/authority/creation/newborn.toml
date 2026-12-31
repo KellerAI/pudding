@@ -1,0 +1,6 @@
+exit = 0
+note = "D96, the lost-key example of spec.txt without its acceptance clause. The key that is introduced is tested, not the ones that are there."
+
+[[claim]]
+id = "Desk.issue#requires[1]"
+verdict = "Satisfied"

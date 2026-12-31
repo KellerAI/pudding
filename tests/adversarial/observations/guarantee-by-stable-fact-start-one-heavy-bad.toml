@@ -1,0 +1,11 @@
+exit = 1
+entry = "guarantee-by-stable-fact.pudding"
+flags = ["--start", "one-heavy-bad.json"]
+
+[[claim]]
+id = "Job.k"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Job.g"
+verdict = "Unsupported"

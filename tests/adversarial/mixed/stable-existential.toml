@@ -1,0 +1,7 @@
+exit = 1
+goals = 1
+note = "Was Satisfied. If no key is a master key, none ever is, and nothing turns on. Which keys are is part of the fixed configuration, so every value needs its own witness (Q7)."
+
+[[claim]]
+id = "M.canOn"
+verdict = "Unsupported"

@@ -1,0 +1,7 @@
+entity Job:
+    attribute ~bad(self) := opaque "Bad"
+    ensures ~s := !self.~bad() if (first or new(self))
+    requires ~g := !self.~bad()
+    closed action *:
+        static action spoil(j: Job):
+            changes only j.~bad()

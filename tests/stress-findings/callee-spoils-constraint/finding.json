@@ -1,0 +1,25 @@
+{
+  "id": "callee-spoils-constraint",
+  "severity": "high",
+  "fault": "pd",
+  "status": "fixed by ae261ed: inconclusive at 5c546a9",
+  "origin": "diff: seed 200761, reduced by hand",
+  "diagnosis": "T0 may not write T1.p3 itself, but m5 may change it through methods of T1 and return with `safe` broken. m8 cannot repair that, so A7 is not met, yet feasibility passes and the design is accepted. When m8 calls the writing method directly, pd reports L-bound. Feasibility leaves out what a callee does through further calls (crates/pudding-verify/src/feasible.rs, feasible/search with answers=true).",
+  "command": "pd check model.pudding --json",
+  "pd_3c56feb": {
+    "exit": 0,
+    "verdicts": "consistency passed; feasibility passed",
+    "stderr": ""
+  },
+  "pd_d166223": {
+    "exit": 0,
+    "verdicts": "consistency passed; feasibility passed",
+    "stderr": ""
+  },
+  "pd_5c546a9": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility inconclusive",
+    "stderr": ""
+  },
+  "oracle_exit": 0
+}

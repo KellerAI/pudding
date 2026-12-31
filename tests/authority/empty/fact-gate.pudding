@@ -1,0 +1,7 @@
+entity Robot:
+    pass
+
+guarded entity Vault:
+    closes action *
+    attribute ~full(self) := opaque "Full"
+    permits Robot invokes Vault.* at Vault.~full

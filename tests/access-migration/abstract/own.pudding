@@ -1,0 +1,9 @@
+abstract entity Task:
+    abstract attribute ~ready(self)
+    guarded abstract action prepare():
+        accepts if true
+    abstract action run():
+        accepts if self.~ready()
+        rejects if !self.~ready()
+        invokes self.prepare()
+    closes action *

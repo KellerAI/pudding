@@ -1,0 +1,7 @@
+entry = "objects.pudding"
+exit = 1
+note = "D61: another receiver is no other method, so nothing breaks the goal. The induction admits more calls than there are."
+
+[[claim]]
+id = "Tool.alone"
+verdict = "Unsupported"

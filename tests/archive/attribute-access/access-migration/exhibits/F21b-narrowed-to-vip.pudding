@@ -1,0 +1,12 @@
+# F21, control. Narrowed to its own member the block of the heir is valid.
+#: rules stage=4
+#: ask stage=4 unknown methods of Clerk | writes | Premium.vip = never
+entity Account:
+    static attribute ~frozenAll() := opaque "All frozen"
+
+entity Premium(Account):
+    attribute ~vip(self) := opaque "Vip"
+    blocks Clerk writes self.~vip()
+
+entity Clerk:
+    pass

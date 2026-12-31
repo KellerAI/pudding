@@ -1,0 +1,2 @@
+exit = 1
+note = "A constraint on deliveries counts for feasibility: m5 has to deliver what the constraint excludes, and can never succeed."

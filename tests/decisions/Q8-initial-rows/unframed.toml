@@ -1,0 +1,6 @@
+exit = 1
+note = "Q8/D20: without the frame, authorized work inside the operation (an unknown Worker method) may write the edge before exit."
+
+[[claim]]
+id = "Office.open#requires[1]"
+verdict = "Violated"

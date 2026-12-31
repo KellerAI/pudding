@@ -1,0 +1,6 @@
+entity Catalog:
+    action list():
+        pass
+
+    closes action *
+        :: evidence exhaustive shell("list-api", "Catalog")

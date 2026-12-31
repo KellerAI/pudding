@@ -1,0 +1,4 @@
+exit = 0
+note = "The extension example of the specification without its accepts clauses. Without the list the child may change what it inherits."
+entry = "reactivate.pudding"
+flags = ["--without", "Account#closed[1]"]

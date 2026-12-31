@@ -1,0 +1,7 @@
+entry = "recursion-event-goal-second.pudding"
+exit = 1
+note = "x.fire(y) arms y, and help makes the nested call of y.fire. A nested run has its own arguments and entry."
+
+[[claim]]
+id = "quiet"
+verdict = "Violated"

@@ -1,0 +1,7 @@
+entity Gate:
+    attribute ~boltA(self) := opaque "A"
+    attribute ~boltB(self) := opaque "B"
+    attribute ~shut(self) := self.~boltA() and self.~boltB()
+    action bolt():
+        changes only self.~boltB()
+        requires self.~shut() = old(self.~shut())

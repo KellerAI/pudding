@@ -1,0 +1,12 @@
+# D61. The rule is about the method, not about the object it runs on: Tool.fire on one tool does not
+# call Tool.fire on another. The unlisted methods of Rig are different methods with one owner.
+guarded effect Ping(t: Tool)
+
+entity Tool:
+    permits self.fire generates Ping(self)
+    requires ~alone := for all Tool(t): (never generated Ping(t)) if t != self
+    closed action *:
+        action fire():
+            generates Ping(self)
+
+closes entity *(Tool)

@@ -1,0 +1,4 @@
+stage = 0
+entry = "hidden-row-never-true.pudding"
+exit = 1
+note = "Before D43 and D61. A7: m2 may not write p1, and p1 is true at no start and never becomes true. No input that gets stuck can occur, so m2 is Unsupported and not Conflicted (tests/feasible.rs of pudding-verify asserts that)."

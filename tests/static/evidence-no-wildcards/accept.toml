@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Context and disambiguation and Q16: only evidence requirements admit wildcard arguments or alternatives. Well-formed side."

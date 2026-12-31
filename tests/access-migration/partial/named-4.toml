@@ -1,0 +1,4 @@
+entry = "named.pudding"
+exit = 2
+error_contains = "E3001"
+note = "D46: a named private gate is an error."

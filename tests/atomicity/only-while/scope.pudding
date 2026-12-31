@@ -1,0 +1,37 @@
+# D54. The bound on calls is about direct calls of the action, the bound on effects about its whole tree.
+private effect Rung(d: Desk):
+    permits Desk.ring generates self
+
+entity Desk:
+    attribute ~open(self) := opaque "Desk is open"
+
+    closed action *:
+        action ring():
+            accepts if true
+            generates Rung(self)
+
+        action relay():
+            accepts if true
+            changes nothing
+            invokes self.ring()
+
+        action through():
+            accepts if true
+            changes nothing
+            invokes self.relay()
+            invokes self.ring() only while self.~open()
+
+        action watched():
+            accepts if self.~open()
+            changes nothing
+            rejects if !self.~open()
+            invokes self.relay()
+            generates Rung(self) only while self.~open()
+
+        action unheard():
+            accepts if true
+            changes nothing
+            invokes self.relay()
+            generates Rung(self) only while self.~open()
+
+closes entity *(Desk)

@@ -1,0 +1,4 @@
+entry = "annotated.pudding"
+flags = ["--no-assumptions"]
+exit = 1
+note = "Q4: only --no-assumptions tells the two sources apart."

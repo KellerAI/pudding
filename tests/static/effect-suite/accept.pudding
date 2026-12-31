@@ -1,0 +1,6 @@
+entity Blob:
+    attribute public(self) := opaque "Public"
+
+effect Sent(b: Blob):
+    requires b.public()
+    permits * generates self

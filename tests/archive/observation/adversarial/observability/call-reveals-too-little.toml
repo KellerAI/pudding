@@ -1,0 +1,6 @@
+exit = 1
+note = "The call tells something else, so the choice after it is between three hidden worlds that share no answer."
+
+[[claim]]
+id = "Dispatcher.choose"
+verdict = "Conflicted"

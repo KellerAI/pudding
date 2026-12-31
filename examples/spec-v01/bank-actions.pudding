@@ -1,0 +1,14 @@
+entity Box:
+    action open():
+        accepts if true
+
+    static action version():
+        pass
+
+model Bank:
+    final entity Safe(Box):
+        pass
+
+entity Robot:
+    action inspect():
+        never invokes Bank.*

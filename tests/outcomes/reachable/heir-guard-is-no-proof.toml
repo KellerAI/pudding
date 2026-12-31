@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the decisions, before any run. Nothing says that a lamp is ever powered. That a success needs power is no reason to believe that there is some."
+
+[[claim]]
+id = "Lamp.lit"
+verdict = "Unsupported"

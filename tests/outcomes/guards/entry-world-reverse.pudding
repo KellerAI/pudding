@@ -1,0 +1,19 @@
+closed enum Answer: Yes, No
+
+entity Oracle:
+    attribute ~open(self) := opaque "Open"
+
+    action ask() returns Answer:
+        accepts if true
+        changes only self.~open()
+        ensures self.~open()
+
+entity Desk:
+    action serve(o: Oracle):
+        invokes only o.ask()
+        binds a: invokes o.ask()
+        accepts if a = a and o.~open()
+        ensures o.~open()
+
+closes entity *(Oracle)
+closes entity *(Desk)

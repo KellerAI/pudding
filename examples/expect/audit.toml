@@ -1,0 +1,13 @@
+exit = 1
+
+[[claim]]
+id = "Audit.covered"
+verdict = "Violated"
+
+[[claim]]
+id = "Audit.accounted"
+verdict = "Violated"
+
+[[claim]]
+id = "Audit.preserved"
+verdict = "Violated"

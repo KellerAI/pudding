@@ -1,0 +1,7 @@
+exit = 1
+goals = 0
+note = "Q1/D14: differs from open-factory by one promise. A factory obliged to introduce a flagged agent on outer success conflicts with the guarantee; the success is not silently dropped."
+
+[[claim]]
+id = "Factory.make"
+verdict = "Conflicted"

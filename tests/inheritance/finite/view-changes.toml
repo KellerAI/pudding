@@ -1,0 +1,6 @@
+exit = 1
+note = "check_inheritance.py: a changed input can change the view."
+
+[[claim]]
+id = "Gate.bolt#requires[1]"
+verdict = "Violated"

@@ -1,0 +1,6 @@
+exit = 0
+note = "pudding_states.approvals: \"one approval witness rejects the fabricated pair\" (unsat). One approval must carry both coordinates."
+
+[[claim]]
+id = "Publication.approved"
+verdict = "Satisfied"

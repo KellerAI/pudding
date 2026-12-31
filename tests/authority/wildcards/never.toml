@@ -1,0 +1,6 @@
+exit = 1
+note = "D95: Box.open on a Safe is an action of Bank, although it is declared outside. So does the exclusion, just as the block does."
+
+[[claim]]
+id = "Robot.inspect"
+verdict = "Conflicted"

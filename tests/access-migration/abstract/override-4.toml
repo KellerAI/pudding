@@ -1,0 +1,3 @@
+entry = "override.pudding"
+exit = 0
+note = "D80: Task.reveal is local to every heir of Task."

@@ -1,0 +1,19 @@
+# D61, answer 1. As broker.pudding with the way in closed. Desk could still thaw an account, but nobody
+# outside can make it.
+private entity Account:
+    attribute ~frozen(self) := opaque "Frozen"
+    permits Desk invokes self.thaw
+    private action thaw():
+        accepts if true
+        changes only self.~frozen()
+        ensures !self.~frozen()
+    closes action *
+
+entity Desk:
+    action thaw(a: Account):
+        accepts if true
+        invokes a.thaw()
+    blocks * invokes self.thaw
+    closes action *
+
+requires ~frozenStays := for all Account(a): a.~frozen() if old(a.~frozen())

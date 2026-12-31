@@ -1,0 +1,6 @@
+exit = 0
+note = "Derived by hand from the decisions, before any run. Issue 25: a child `pass` keeps the refusal. Every success of either happens on an account that is not frozen. check_refusal.py: forced rejection survives empty override."
+
+[[claim]]
+id = "kept"
+verdict = "Satisfied"

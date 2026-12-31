@@ -1,0 +1,17 @@
+entity Switch:
+    attribute ~on(self) := opaque "Switch position"
+    closed * changes Switch.~on():
+        Switch.turn changes Switch.~on()
+    ensures ~fresh := self.~on() if new(self)
+    action turn():
+        changes only self.~on()
+
+abstract entity Door:
+    abstract attribute ~shut(self)
+    action inspect():
+        changes nothing
+        requires self.~shut() = old(self.~shut())
+
+entity AutomaticDoor(Door):
+    attribute ~shut(self) := for all Switch(s): s.~on()
+    requires ~stays := self.~shut() if old(self.~shut())

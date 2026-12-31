@@ -1,0 +1,14 @@
+# D56.2 with D56.3, the repair of F01. Letting the view through means excepting the whole owner,
+# which lets every local method read the bit directly, listed or not.
+#: ask unknown methods of Key | reads | Key.held = always
+#: view Key.available | Key.held = always
+# Reviewed: confirmed. The broader exception still admits unlisted methods. F01 no longer needs it.
+#: ask stage=4 unknown methods of Key | reads | Key.held = always
+#: guard stage=4 Key.use | Key.available -> Key.held = always
+entity Key:
+    private attribute ~held(self) := opaque "Key held"
+    blocks (* except Key) reads self.~held()
+    attribute ~available(self) := !self.~held()
+
+    action use():
+        rejects if !self.~available()

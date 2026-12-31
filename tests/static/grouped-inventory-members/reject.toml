@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "closed"
+note = "spec, Context and disambiguation: grouped inventory bodies accept only the specified kind. Rejected side."

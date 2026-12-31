@@ -1,0 +1,6 @@
+exit = 0
+note = "Q16/D27: differs from other-entity only by reading the underlying relation, which keeps its own access rules."
+
+[[claim]]
+id = "Job.owner#given"
+verdict = "Satisfied"

@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "D72: a fact has no access control. The mechanism is an action, and actions have it."

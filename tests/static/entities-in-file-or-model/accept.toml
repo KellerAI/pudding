@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Context and disambiguation: entities, enums and effects belong to a file or model. Well-formed side."

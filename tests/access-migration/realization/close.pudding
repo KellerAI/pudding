@@ -1,0 +1,12 @@
+abstract entity Door:
+    abstract attribute ~closedNow(self)
+
+    action close():
+        never invokes *
+        ensures self.~closedNow()
+
+entity Latch(Door):
+    attribute ~closedNow(self) := opaque "Latch engaged"
+    attribute ~maintenanceMode(self) := opaque "Service mode"
+
+requires implementation Door

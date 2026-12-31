@@ -1,0 +1,16 @@
+# Decision 6. Inherited clauses come before those of the override.
+entity Vault:
+    private attribute ~secret(self) := opaque "Hidden"
+
+entity Base:
+    action safe(v: Vault):
+        rejects if true
+    action bare(v: Vault):
+        pass
+
+entity Heir(Base):
+    override action safe(v: Vault):
+        rejects if v.~secret()
+    override action bare(v: Vault):
+        rejects if v.~secret()
+        rejects if true

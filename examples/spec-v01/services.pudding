@@ -1,0 +1,16 @@
+private model Operations:
+    permits Reports invokes self
+
+    guarded model Billing:
+        entity Ledger:
+            action summary():
+                changes nothing
+
+            private action erase():
+                pass
+
+model Reports:
+    permits self invokes Operations.Billing
+
+model Preview:
+    permits self invokes Operations.Billing

@@ -1,0 +1,14 @@
+entity Moment:
+    pass
+
+entity File:
+    pass
+
+entity Agent:
+    attribute writer(self, t: Moment, f: File) := opaque "Writer held at this observation"
+    attribute approved(self, t: Moment, f: File) := opaque "Approval at this observation"
+
+    requires ~byTime :=
+        for some Moment(t):
+            for some File(f):
+                for some File(g): self.writer(t, f) and self.approved(t, g)

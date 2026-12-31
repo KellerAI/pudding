@@ -1,0 +1,16 @@
+# A type selector covers descendants, so the grant of Account opens the guarded gate of an
+# attribute that Premium adds later. Premium issued nothing and no warning appears.
+#: ask unknown methods of Auditor | reads | Premium.debt = always
+#: rules
+# Reviewed: confirmed, answer 9.
+#: ask stage=4 unknown methods of Auditor | reads | Premium.debt = always
+#: rules stage=4
+entity Auditor:
+    pass
+
+entity Account:
+    guarded attribute ~balance(self) := opaque "Balance"
+    permits Auditor reads self
+
+entity Premium(Account):
+    guarded attribute ~debt(self) := opaque "Debt"

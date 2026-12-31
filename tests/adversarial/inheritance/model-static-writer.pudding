@@ -1,0 +1,13 @@
+model Ops:
+    action fix(a: A):
+        accepts if true
+        invokes a.setX()
+entity A:
+    attribute ~x(self) := opaque "X"
+    ensures ~s := !self.~x() if (first or new(self))
+    requires ~g := !self.~x()
+    permits Ops.fix invokes self.setX
+    closed action *:
+        private action setX():
+            accepts if true
+            changes only self.~x()

@@ -1,0 +1,9 @@
+# D61, answer 12. A method speaks for its own actions, not for the owner's other members.
+entity Administrator:
+    pass
+
+entity Account:
+    guarded action suspend():
+        pass
+    action review():
+        permits Administrator invokes self.suspend

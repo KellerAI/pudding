@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the decisions, before any run. Preparing need not make the door ready, so the second step is not owed."
+
+[[claim]]
+id = "Door.shuts"
+verdict = "Unsupported"

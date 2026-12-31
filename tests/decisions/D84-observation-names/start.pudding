@@ -1,0 +1,9 @@
+model Audit:
+    closed enum Purpose: Web, Batch
+
+    entity Use:
+        attribute ~usedFor(self, p: Purpose) := opaque "Purpose"
+
+        requires ~web := self.~usedFor(Purpose.Web)
+
+blocks * creates Audit.Use

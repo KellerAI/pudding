@@ -1,0 +1,12 @@
+entry = "kinds.pudding"
+flags = ["--world", "kinds-one.json"]
+exit = 1
+note = "D86: a complete classification with one batch job."
+
+[[claim]]
+id = "someBatch"
+verdict = "Satisfied"
+
+[[claim]]
+id = "noBatch"
+verdict = "Violated"

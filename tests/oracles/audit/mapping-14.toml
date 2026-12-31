@@ -1,0 +1,16 @@
+entry = "../../../examples/audit.pudding"
+flags = ["--world", "mapping-14.json"]
+exit = 1
+note = "pudding_next.migration: relation x17-y89, x41-y83, x41-y89. One of 16; 4 pass covered, 2 also accounted, 1 all three."
+
+[[claim]]
+id = "Audit.covered"
+verdict = "Violated"
+
+[[claim]]
+id = "Audit.accounted"
+verdict = "Violated"
+
+[[claim]]
+id = "Audit.preserved"
+verdict = "Violated"

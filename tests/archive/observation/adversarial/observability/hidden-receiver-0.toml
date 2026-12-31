@@ -1,0 +1,4 @@
+stage = 0
+entry = "hidden-receiver.pudding"
+exit = 1
+note = "Before D43 and D61. Whom it has to call depends on what it may not read. Inconclusive (L-steps)."

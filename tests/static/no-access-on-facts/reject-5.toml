@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "E0122"
+note = "D72: a fact has no access control. D73: changes belongs to inventories and frames."

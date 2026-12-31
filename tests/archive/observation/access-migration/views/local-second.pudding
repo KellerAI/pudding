@@ -1,0 +1,11 @@
+# D61, local view evaluation, by way of two views.
+entity Key:
+    private attribute ~held(self) := opaque "Key held"
+    blocks (* except Key.use) reads self.~held()
+    attribute ~available(self) := !self.~held()
+    attribute ~spare(self) := self.~available()
+
+    action use():
+        rejects if !self.~spare()
+    action look():
+        rejects if !self.~spare()

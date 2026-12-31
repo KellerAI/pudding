@@ -1,0 +1,10 @@
+entity Key:
+    state ~Lost(self):
+        blocks Desk creates self
+
+entity Desk:
+    action issue() returns Key:
+        never invokes *
+        changes only new(result)
+        ensures new(result)
+        requires !result.~Lost()

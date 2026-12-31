@@ -1,0 +1,13 @@
+# D61. Relay.back may call Relay.go, but not while Relay.go is what called it.
+entity Relay:
+    attribute ~on(self) := opaque "Relay state"
+    ensures ~steady := self.~on()
+
+    closed action *:
+        action go():
+            accepts if true
+            requires self.~on()
+        private action back():
+            accepts if true
+            invokes self.go()
+closes entity *(Relay)

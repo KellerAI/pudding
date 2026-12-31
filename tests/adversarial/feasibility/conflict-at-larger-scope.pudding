@@ -1,0 +1,36 @@
+# seed 500137
+effect F0(v: T1)
+entity T0:
+    attribute ~p1(self) := opaque "Observed"
+    ensures ~c10 := !self.~p1() if (first or new(self))
+    closed * changes T0.~p1():
+        pass
+    static action m5(a4: T1) returns T0:
+        accepts if true
+        generates F0(a4)
+entity T1:
+    attribute p2(self) := opaque "Observed"
+    ensures ~c12 := (for some unique T2(x11): !x11.~p3()) and (self = self)
+    blocks self invokes T2.*
+    static action m6() returns T2:
+        accepts if true
+        changes nothing
+    closes action *
+entity T2:
+    attribute ~p3(self) := opaque "Observed"
+    ensures ~c13 := !self.~p3() if first
+    closed * changes T2.~p3():
+        T2.m9 changes T2.~p3()
+    action m7():
+        accepts if true
+        ensures !self.~p3()
+        changes only self.~p3()
+    action m9(a8: T1) returns T0:
+        accepts if true
+        ensures !self.~p3()
+        changes only self.~p3()
+requires ~c15 := for some T1(x14): (x14 = x14)
+ensures ~c16 := some T1 if first
+closed * generates F0(*):
+    T0.m5 generates F0(*)
+

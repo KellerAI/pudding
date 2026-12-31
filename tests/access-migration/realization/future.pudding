@@ -1,0 +1,9 @@
+# D61, answer 2. Nobody writes an abstract attribute. Whether `close` can finish is up to an heir that
+# is not declared, so there is no definite answer.
+abstract entity Door:
+    abstract attribute ~shut(self)
+
+    action close():
+        accepts if true
+        never invokes *
+        ensures self.~shut()

@@ -1,0 +1,8 @@
+entry = "jobs.pudding"
+flags = ["--world", "jobs-partial.json"]
+exit = 1
+note = "D86: other jobs may exist, and by the complete relation they have no owner."
+
+[[claim]]
+id = "Job.oneOwner"
+verdict = "Unsupported"

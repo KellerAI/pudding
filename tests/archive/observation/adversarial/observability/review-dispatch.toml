@@ -1,0 +1,6 @@
+exit = 1
+note = "The fixture of the external review: three starts look the same, every two share an answer, all three share none."
+
+[[claim]]
+id = "Dispatcher.choose"
+verdict = "Conflicted"

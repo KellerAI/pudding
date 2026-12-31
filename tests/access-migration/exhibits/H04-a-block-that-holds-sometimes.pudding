@@ -1,0 +1,12 @@
+# Answer 16 and "Warnings": "A matching unconditional block removes the warning". This one holds only for a hot safe.
+# peek is excepted and opens every other safe. pd (d15be36) is silent.
+#: rules stage=4 Safe#permits[1] ineffective-exception
+#: ask stage=4 Safe.peek | invokes | Safe.open = when
+entity Safe:
+    permits (* except Safe.peek) invokes self.open
+    guarded action open():
+        pass
+    action peek():
+        pass
+    state Hot(self):
+        blocks Safe.peek invokes self.open

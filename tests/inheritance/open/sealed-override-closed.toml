@@ -1,0 +1,6 @@
+exit = 0
+note = "D94: a sealed family without a member does what final does."
+
+[[claim]]
+id = "Bank.Account.stays"
+verdict = "Satisfied"

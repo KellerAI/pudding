@@ -1,0 +1,13 @@
+entity Server:
+    attribute ~online(self) := opaque "Serving traffic"
+
+    ensures ~arrives := self.~online() if new(self)
+    requires ~noEntry := !enters(self.~online())
+    requires ~noEntryNegated := !leaves(!self.~online())
+    requires ~noExit := !leaves(self.~online())
+
+    closes action *
+
+    action start():
+        changes only self.~online()
+        ensures self.~online()

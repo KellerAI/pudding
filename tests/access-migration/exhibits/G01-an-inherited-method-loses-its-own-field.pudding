@@ -1,0 +1,15 @@
+# Answer 8 taken literally. Box.bump writes its own counter. In a Safe, inside the private Bank, the body
+# still has its home in Box, so it is outside Bank and is refused its own receiver. Every inherited body
+# that touches self is infeasible there, and an inherited view cannot be read by anyone.
+#: guard stage=4 Bank.Safe.bump | Box.count = never
+#: guard stage=4 same_receiver=inside Bank.Safe.bump | Box.count = always
+#: rules stage=4
+entity Box:
+    attribute ~count(self) := opaque "Count"
+    action bump():
+        rejects if self.~count()
+        changes only self.~count()
+
+private model Bank:
+    entity Safe(Box):
+        pass

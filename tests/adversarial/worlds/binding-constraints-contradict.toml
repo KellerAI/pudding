@@ -1,0 +1,10 @@
+exit = 1
+note = "Two constraints that read a binding contradict each other once a Job exists. Constraints that read a binding take part in consistency as soon as the binding is proved."
+
+[[claim]]
+id = "Job.ownerIdle"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Job.someActive"
+verdict = "Unsupported"

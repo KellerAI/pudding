@@ -1,0 +1,10 @@
+exit = 1
+goals = 2
+
+[[claim]]
+id = "silent"
+verdict = "Violated"
+
+[[claim]]
+id = "never1"
+verdict = "Satisfied"

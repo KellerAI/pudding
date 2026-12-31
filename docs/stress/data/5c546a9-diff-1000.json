@@ -1,0 +1,161 @@
+{
+  "models": 1500,
+  "valid": 1486,
+  "oracle_complete": 1029,
+  "oracle_incomplete": 401,
+  "oracle_no_answer": 56,
+  "seconds": 534,
+  "pd_ms": {
+    "p50": 507,
+    "p95": 6101,
+    "max": 30029
+  },
+  "oracle_ms": {
+    "p50": 58,
+    "p95": 7782,
+    "max": 30025
+  },
+  "agreement": {
+    "Satisfied / holds": 651,
+    "Satisfied / holds (incomplete)": 352,
+    "Satisfied / no_witness (incomplete)": 1,
+    "Satisfied / none": 38,
+    "Satisfied / witness": 47,
+    "Unsupported / holds": 65,
+    "Unsupported / holds (incomplete)": 37,
+    "Unsupported / no_start": 22,
+    "Unsupported / no_witness": 71,
+    "Unsupported / no_witness (incomplete)": 36,
+    "Unsupported / none": 20,
+    "Unsupported / undefined": 6,
+    "Unsupported / witness": 154,
+    "Violated / counterexample": 2519,
+    "Violated / holds": 1,
+    "Violated / holds (incomplete)": 7,
+    "Violated / none": 129
+  },
+  "limitations": {
+    "L-binding / undefined": 6,
+    "L-bound / holds": 1,
+    "L-bound / no_witness": 47,
+    "L-bound / no_witness (incomplete)": 25,
+    "L-bound / none": 13,
+    "L-bound / witness": 151,
+    "L-conflict / holds": 20,
+    "L-conflict / holds (incomplete)": 17,
+    "L-conflict / no_start": 22,
+    "L-conflict / none": 3,
+    "L-conflict / witness": 3,
+    "L-induction / holds": 44,
+    "L-induction / holds (incomplete)": 20,
+    "L-induction / none": 3,
+    "L-steps / no_witness": 24,
+    "L-steps / no_witness (incomplete)": 11,
+    "L-steps / none": 1
+  },
+  "findings": {
+    "low: oracle-dies": 43,
+    "low: violated-unconfirmed": 1,
+    "medium: pd-no-report": 1,
+    "medium: pd-timeout": 10
+  },
+  "finding_seeds": {
+    "low: oracle-dies": [
+      1002,
+      1006,
+      1033,
+      1169,
+      1176,
+      1195,
+      1202,
+      1302,
+      1317,
+      1322,
+      1343,
+      1396,
+      1420,
+      1439,
+      1464,
+      1484,
+      1503,
+      1536,
+      1662,
+      1771,
+      1780,
+      1804,
+      1907,
+      1912,
+      2024,
+      2028,
+      2036,
+      2053,
+      2070,
+      2075,
+      2076,
+      2093,
+      2194,
+      2259,
+      2284,
+      2389,
+      2393,
+      2402,
+      2405,
+      2408
+    ],
+    "low: violated-unconfirmed": [
+      2441
+    ],
+    "medium: pd-no-report": [
+      2168
+    ],
+    "medium: pd-timeout": [
+      1164,
+      1399,
+      1939,
+      2125,
+      2127,
+      2251,
+      2302,
+      2327,
+      2335,
+      2477
+    ]
+  },
+  "details": [
+    "2168: pd-no-report: exit Some(3): pd: solver error: line 136379 column 7: push canceled\n  in: (push 1)\n"
+  ],
+  "slowest": [
+    {
+      "seed": 1939,
+      "pd_ms": 30029
+    },
+    {
+      "seed": 2125,
+      "pd_ms": 30017
+    },
+    {
+      "seed": 2127,
+      "pd_ms": 30015
+    },
+    {
+      "seed": 2327,
+      "pd_ms": 30015
+    },
+    {
+      "seed": 2302,
+      "pd_ms": 30014
+    },
+    {
+      "seed": 1164,
+      "pd_ms": 30010
+    },
+    {
+      "seed": 2477,
+      "pd_ms": 30009
+    },
+    {
+      "seed": 2335,
+      "pd_ms": 30008
+    }
+  ]
+}

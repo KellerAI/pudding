@@ -1,0 +1,5 @@
+stage = 4
+entry = "robot-attribute.pudding"
+exit = 2
+error_contains = "E3001"
+note = "D45: and no attribute."

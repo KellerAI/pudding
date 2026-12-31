@@ -1,0 +1,14 @@
+private effect Ping(a: A):
+    permits A.m generates self
+entity A:
+    attribute ~ok(self) := opaque "Ok"
+    closed action *:
+        action no():
+            rejects if true
+        action m():
+            generates only Ping(self)
+            generates Ping(self)
+            invokes fallible self.no()
+closes entity *(A)
+requires silent := for all event e of Ping(a): false
+requires never1 := never (for some A(a): generated Ping(a))

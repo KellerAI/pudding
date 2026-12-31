@@ -1,0 +1,5 @@
+entity Package:
+    attribute sealed(self) := opaque "Intake seal"
+
+    assumes inspected := self.sealed()
+    requires compliant := self.sealed()

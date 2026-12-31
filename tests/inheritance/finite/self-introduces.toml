@@ -1,0 +1,6 @@
+exit = 1
+note = "check_creation_policy.py. `creates self`: the desk introduces no lost key."
+
+[[claim]]
+id = "Desk.issue"
+verdict = "Conflicted"

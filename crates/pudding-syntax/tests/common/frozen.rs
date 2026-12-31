@@ -1,0 +1,36 @@
+/// Why each of the 29 frozen sources in `examples/spec/` is rejected: codes with how often each is
+/// reported. They keep the spelling in which they were published.
+///
+/// E0104 `assumes`, E0118 `method`, E0119 modifiers after `attribute`, E0120 `selects implementation`,
+/// E0121 `sometime`, E0122 `reads` and `writes`, E0123 access to an attribute. The four without a reason have none of these and are valid.
+const FROZEN: [(&str, &[(&str, usize)]); 29] = [
+    ("audit", &[]),
+    ("batch", &[("E0118", 2)]),
+    ("deployment", &[("E0119", 3)]),
+    ("display", &[("E0118", 2)]),
+    ("evidence", &[("E0118", 2), ("E0119", 1)]),
+    ("heartbeat", &[("E0118", 3), ("E0119", 1)]),
+    ("intent", &[]),
+    ("inventory", &[("E0119", 1)]),
+    ("latch", &[("E0118", 2), ("E0119", 1), ("E0121", 1)]),
+    ("lookup", &[("E0118", 4)]),
+    ("opening", &[("E0118", 1)]),
+    ("permissions", &[("E0118", 1), ("E0122", 1), ("E0123", 1)]),
+    ("production", &[]),
+    ("quarantine", &[("E0118", 4), ("E0122", 2)]),
+    ("queue", &[("E0104", 2), ("E0118", 2), ("E0122", 2)]),
+    ("queue-both", &[("E0118", 3), ("E0122", 4), ("E0123", 1)]),
+    ("queue-inventory", &[("E0118", 3), ("E0122", 1)]),
+    ("queue-policy", &[("E0118", 3), ("E0122", 2), ("E0123", 1)]),
+    ("registration", &[("E0118", 1)]),
+    ("retry", &[("E0118", 1)]),
+    ("roles", &[("E0118", 1), ("E0119", 2), ("E0120", 1)]),
+    ("rollout", &[("E0104", 2), ("E0118", 3), ("E0122", 3)]),
+    ("scoped", &[("E0118", 3)]),
+    ("services", &[("E0118", 2)]),
+    ("startup", &[("E0104", 1), ("E0118", 3)]),
+    ("storage", &[("E0118", 2)]),
+    ("support", &[("E0104", 1)]),
+    ("switches", &[("E0118", 2), ("E0122", 2), ("E0123", 1)]),
+    ("writing", &[]),
+];

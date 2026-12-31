@@ -1,0 +1,20 @@
+stage = 4
+entry = "answers.pudding"
+exit = 1
+note = "D61, answer 18: a denial in one order counts. Where none was found nothing is proved."
+
+[[claim]]
+id = "Client.either"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Client.looks"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Client.skips"
+verdict = "Unsupported"
+
+[[claim]]
+id = "Client.drains"
+verdict = "Unsupported"

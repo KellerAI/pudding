@@ -1,0 +1,6 @@
+exit = 0
+note = "check_inheritance.py, D83. One that is on keeps the door shut."
+
+[[claim]]
+id = "AutomaticDoor.stays"
+verdict = "Satisfied"

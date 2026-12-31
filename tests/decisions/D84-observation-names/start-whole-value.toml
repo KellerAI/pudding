@@ -1,0 +1,8 @@
+entry = "start.pudding"
+flags = ["--start", "whole-value.json"]
+exit = 1
+note = "D84: the same names under --start. The goal holds at the start; anybody may change the purpose later."
+
+[[claim]]
+id = "Audit.Use.web"
+verdict = "Violated"

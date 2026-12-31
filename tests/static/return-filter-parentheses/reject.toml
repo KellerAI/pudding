@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "if"
+note = "spec, Context and disambiguation and Q16: parenthesize implication within a return filter; the outermost if starts the case. Rejected side."

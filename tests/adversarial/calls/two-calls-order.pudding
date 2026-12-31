@@ -1,0 +1,26 @@
+entity S:
+    attribute ~up(self) := opaque "Up"
+    closed action *:
+        action on():
+            accepts if true
+            changes only self.~up()
+            ensures self.~up()
+        action off():
+            accepts if true
+            changes only self.~up()
+            ensures !self.~up()
+entity C:
+    closed action *:
+        action go(s: S):
+            accepts if true
+            invokes s.on()
+            invokes s.off()
+            requires !s.~up()
+        action go2(s: S, t: S):
+            accepts if true
+            changes only s.~up(), t.~up()
+            invokes s.on()
+            invokes t.off()
+            requires s.~up()
+closes entity *(S)
+closes entity *(C)

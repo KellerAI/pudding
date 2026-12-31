@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "character"
+note = "Q16: one leading UTF-8 BOM is accepted. Rejected side."

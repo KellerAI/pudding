@@ -1,0 +1,14 @@
+entity Job:
+    attribute ok(self) := opaque "Processing can finish"
+
+private effect Mail(j: Job):
+    permits Mailer.send generates self
+
+entity Mailer:
+    action send(j: Job):
+        rejects if !j.ok()
+        changes nothing
+        generates only Mail(j)
+        generates Mail(j)
+
+requires noFailedMail := never (for some Job(j): (generated Mail(j)) and !j.ok())

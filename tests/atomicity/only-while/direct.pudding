@@ -1,0 +1,34 @@
+# D54. A bound on effects gives a proof about every attempt of the action itself. The condition of one required
+# delivery does not, and a bound asks for no delivery.
+private effect Sent(d: Desk):
+    permits Desk.bounded generates self
+    permits Desk.idle generates self
+
+private effect Told(d: Desk):
+    permits Desk.loose generates self
+
+entity Desk:
+    attribute ~open(self) := opaque "Desk is open"
+
+    closed action *:
+        action bounded():
+            changes only self.~open()
+            generates Sent(self)
+            generates Sent(*) only while self.~open()
+            generates Sent(self) only while !old(self.~open())
+            rejects if self.~open()
+            never generates Told(*)
+
+        action loose():
+            changes only self.~open()
+            generates Told(self) while self.~open()
+
+        action idle():
+            generates Sent(self) only while self.~open()
+            generates Sent(*) only while self.~open()
+            requires generated Sent(self)
+
+requires sentOpen := for all event e of Sent(d): (for some Desk(x): x.~open()) before e
+requires toldOpen := for all event e of Told(d): d.~open() before e
+
+closes entity *(Desk)

@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "Principle"
+note = "spec, Context and disambiguation: match declaration paths before projections. Rejected side."

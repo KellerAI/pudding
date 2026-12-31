@@ -1,0 +1,7 @@
+exit = 1
+stuck = ["Dispatch.submit"]
+note = "Q5/D17: submit is checked assuming at most one match, but an admitted start with two matches breaks the base. The report must also show that submit cannot repair that input."
+
+[[claim]]
+id = "Request.atMostOne"
+verdict = "Violated"

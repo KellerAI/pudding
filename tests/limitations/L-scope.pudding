@@ -1,0 +1,12 @@
+entity Item:
+    attribute big(self) := opaque "Big"
+    attribute red(self) := opaque "Red"
+
+closes entity *(Item)
+
+ensures ~bigRed := for some Item(i): i.big() and i.red()
+ensures ~bigOnly := for some Item(i): i.big() and !i.red()
+ensures ~redOnly := for some Item(i): !i.big() and i.red()
+ensures ~neither := for some Item(i): !i.big() and !i.red()
+
+requires ~lacking := !(for some Item(i): i.big() and i.red())

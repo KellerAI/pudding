@@ -1,0 +1,6 @@
+exit = 0
+note = "check_semantics.py, query \"clear fails to enter awaiting release\" (unsat). Every clear of a quarantined agent ends in AwaitingRelease."
+
+[[claim]]
+id = "Agent.clearFlag#requires[1]"
+verdict = "Satisfied"

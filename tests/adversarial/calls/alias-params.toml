@@ -1,0 +1,6 @@
+exit = 1
+goals = 0
+
+[[claim]]
+id = "Acc.swap"
+verdict = "Conflicted"

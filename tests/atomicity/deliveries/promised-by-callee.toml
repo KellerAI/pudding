@@ -1,0 +1,10 @@
+exit = 1
+note = "D53: a guarantee about deliveries passes from the callee to the caller; idleness of a call does not bind the caller."
+
+[[claim]]
+id = "Desk.day#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Desk.holiday#requires[1]"
+verdict = "Violated"

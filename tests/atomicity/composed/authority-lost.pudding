@@ -1,0 +1,25 @@
+# The permission is read again at every call. After promote the outside caller may no longer drain, but
+# the other way round nothing is lost.
+entity Server:
+    attribute ~primary(self) := opaque "This server is the primary."
+    attribute ~draining(self) := opaque "This server is draining."
+
+    ensures ~fresh := (!self.~primary() and !self.~draining()) if (first or new(self))
+
+    # Violated: drain, then promote.
+    requires ~oneAtATime := !(enters(self.~primary()) and enters(self.~draining()))
+    # Draining begins only where the server is no primary, so a primary that starts to drain was none.
+    requires ~primariesDoNotDrain := !(enters(self.~draining()) and old(self.~primary()))
+
+    closes action *
+
+    state ~Primary(self) where self.~primary():
+        blocks environment invokes self.drain
+
+    action promote():
+        changes only self.~primary()
+        ensures self.~primary()
+
+    action drain():
+        changes only self.~draining()
+        ensures self.~draining()

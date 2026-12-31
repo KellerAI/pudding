@@ -1,0 +1,25 @@
+{
+  "id": "hidden-row-false-conflict",
+  "severity": "high",
+  "fault": "pd",
+  "status": "fixed by 7c26d6c: inconclusive at 5c546a9",
+  "origin": "diff: seeds 61, 1866, 200541, reduced by hand",
+  "diagnosis": "pd proves here that p1 is never true (goal n), and in the same report calls m2 Conflicted. m2 cannot read p1, so its entry is paired with a twin in which p1 is true. No history reaches the twin (p1 is false at the start and nobody may write it), but the method is called Conflicted instead of Unsupported. Problem::double in crates/pudding-verify/src/feasible.rs does not ask whether the twin is reachable. pudding-ref does not model Q17c; the goal n shows the argument.",
+  "command": "pd check model.pudding --json",
+  "pd_3c56feb": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility failed; n Satisfied; T0.m2 Conflicted",
+    "stderr": ""
+  },
+  "pd_d166223": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility failed; n Satisfied; T0.m2 Conflicted",
+    "stderr": ""
+  },
+  "pd_5c546a9": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility inconclusive; n Satisfied",
+    "stderr": ""
+  },
+  "oracle_exit": 0
+}

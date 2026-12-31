@@ -1,0 +1,11 @@
+entity A:
+    closed action *:
+        action no():
+            accepts if !true
+            rejects if true
+        action m():
+            accepts if true
+            invokes self.no()
+        action m2():
+            invokes fallible self.no()
+closes entity *(A)

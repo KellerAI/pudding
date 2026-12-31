@@ -1,0 +1,11 @@
+abstract finite entity Server:
+    abstract static attribute publicFacing()
+
+finite entity Web(Server):
+    static attribute publicFacing() := true
+
+finite entity Database(Server):
+    static attribute publicFacing() := false
+
+closes entity *(Server)
+requires exposed := for some Server(s): s.publicFacing()

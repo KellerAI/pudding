@@ -1,0 +1,6 @@
+exit = 1
+note = "Q15/D26: Relay calls Assistant, Assistant calls Sink. Sink's delivery counts for Assistant at any synchronous depth, including when the Assistant invocation is nested. The block makes the nested route the only one."
+
+[[claim]]
+id = "Assistant.quiet"
+verdict = "Violated"

@@ -1,0 +1,24 @@
+stage = 4
+entry = "order.pudding"
+exit = 1
+note = "D44, decision 6: evaluation order decides which guard is looked at, and all it mentions is read."
+
+[[claim]]
+id = "Client.later"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Client.combined"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Client.reversed"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Client.hidden"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Client.search"
+verdict = "Conflicted"

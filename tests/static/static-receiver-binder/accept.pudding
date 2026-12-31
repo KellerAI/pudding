@@ -1,0 +1,3 @@
+entity Job:
+    attribute done(self) := opaque "Done"
+    requires static ~allDone := for all self: self.done()

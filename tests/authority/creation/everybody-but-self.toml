@@ -1,0 +1,6 @@
+exit = 0
+note = "D96: an exception alone never binds the one that acts. The newcomer is not an actor, so nobody is excepted."
+
+[[claim]]
+id = "Key.healthy"
+verdict = "Satisfied"

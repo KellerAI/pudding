@@ -1,0 +1,6 @@
+exit = 0
+note = "pudding_states.approvals: \"closed two-route restriction\" (unsat). A tree-wide effect bound closes the direct and the relayed route."
+
+[[claim]]
+id = "Assistant.quiet"
+verdict = "Satisfied"

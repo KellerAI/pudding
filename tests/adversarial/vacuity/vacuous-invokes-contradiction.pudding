@@ -1,0 +1,15 @@
+entity B:
+    closed action *:
+        action n():
+            accepts if true
+            changes nothing
+entity A:
+    attribute ~x(self) := opaque "X"
+    requires calls := A.m invokes B.n
+    closed action *:
+        action m(b: B):
+            accepts if true
+            invokes b.n()
+            ensures self.~x()
+            ensures !self.~x()
+closes entity *(A)

@@ -1,0 +1,2 @@
+exit = 0
+note = "D43: ask is declared in T0 and reads p1, so nothing is hidden. access-migration/controls/ask-never-true asks from another entity."

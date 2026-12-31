@@ -1,0 +1,8 @@
+entry = "start-guards.pudding"
+flags = ["--start", "one-job.json"]
+exit = 0
+note = "Q9/D21: the same data as a start makes the guard apply."
+
+[[claim]]
+id = "seeded"
+verdict = "Satisfied"

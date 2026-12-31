@@ -1,0 +1,16 @@
+entity Request:
+    pass
+
+entity Job:
+    attribute forRequest(self, r: Request) := opaque "Accepted work"
+
+entity Desk:
+    action issue(r: Request) returns Job:
+        changes only new(result)
+        ensures for all Job(j): j.forRequest(r) = (j = result)
+        ensures (for all Request(s): result.forRequest(s) = (s = r)) if new(result)
+        requires (new(result) = !old(for some Job(o): o.forRequest(r))) if old(for all Request(s): for all Job(a): for all Job(b): a = b if (a.forRequest(s) and b.forRequest(s)))
+        requires (for all Request(s): for all Job(a): for all Job(b): a = b if (a.forRequest(s) and b.forRequest(s))) if old(for all Request(s): for all Job(a): for all Job(b): a = b if (a.forRequest(s) and b.forRequest(s)))
+
+ensures ~oneEach :=
+    for all Request(s): for all Job(a): for all Job(b): a = b if (a.forRequest(s) and b.forRequest(s))

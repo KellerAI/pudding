@@ -1,0 +1,5 @@
+model Office:
+    entity Job:
+        pass
+
+    requires ~busy := some Job

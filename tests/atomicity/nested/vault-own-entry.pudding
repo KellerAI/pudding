@@ -1,0 +1,15 @@
+# D51. old in an action is the entry of that invocation, nested or not, so its own frame proves this.
+entity Vault:
+    attribute ~locked(self) := opaque "Vault is locked"
+    ensures ~secure := self.~locked()
+
+    action inspect():
+        accepts if true
+        changes nothing
+        requires (self.~locked() if old(self.~locked())) and (old(self.~locked()) if self.~locked())
+
+    action deposit():
+        accepts if true
+        changes only self.~locked()
+        invokes self.inspect() while !self.~locked()
+        ensures self.~locked()

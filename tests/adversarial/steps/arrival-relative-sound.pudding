@@ -1,0 +1,5 @@
+entity A:
+    attribute ~x(self) := opaque "X"
+    requires ~pair := (for some A(b): b = self) if new(self)
+    closes action *
+closes entity *(A)

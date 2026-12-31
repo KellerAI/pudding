@@ -1,0 +1,18 @@
+# D43 with instance policies. `blocks self` reads as "Vault may not", but it ties the actor to
+# the target. A method of one vault, listed or not, still writes the flag of another.
+#: ask unknown methods of Vault | writes | Vault.open = when
+#: ask Vault.pry | writes | Vault.open = when
+#: ask Vault.reset | writes | Vault.open = never
+# Reviewed: confirmed. Two uses of self share identity.
+#: ask stage=4 unknown methods of Vault | writes | Vault.open = when
+#: ask stage=4 Vault.pry | writes | Vault.open = when
+#: ask stage=4 Vault.reset | writes | Vault.open = never
+entity Vault:
+    private attribute ~open(self) := opaque "Open"
+    blocks self writes self.~open()
+
+    action pry(other: Vault):
+        changes only other.~open()
+
+    static action reset():
+        pass

@@ -1,0 +1,3 @@
+exit = 2
+note = "D97, H07 replacement: Bank is not on the path to Vault, whatever is in Vault."
+error_contains = "does not lie on the way"

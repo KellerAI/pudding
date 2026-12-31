@@ -1,0 +1,8 @@
+stage = 4
+entry = "excluded.pudding"
+exit = 1
+note = "D44: refusing takes the guard that refuses."
+
+[[claim]]
+id = "Client.hidden"
+verdict = "Conflicted"

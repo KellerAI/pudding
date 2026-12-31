@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "inside `old`"
+note = "D53: there is no delivery at an entry."

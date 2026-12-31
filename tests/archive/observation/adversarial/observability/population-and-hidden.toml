@@ -1,0 +1,6 @@
+exit = 1
+note = "Without a map the answer is west. With one, three of its four hidden worlds share no answer."
+
+[[claim]]
+id = "Dispatcher.choose"
+verdict = "Conflicted"

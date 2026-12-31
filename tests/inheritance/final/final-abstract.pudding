@@ -1,0 +1,2 @@
+final abstract entity A:
+    pass

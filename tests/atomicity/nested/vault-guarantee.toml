@@ -1,0 +1,6 @@
+exit = 1
+note = "D51: a guarantee holds at nested returns too. The frame keeps the open vault open, so the required call has no successful return, from a start that exists."
+
+[[claim]]
+id = "Vault.deposit"
+verdict = "Conflicted"

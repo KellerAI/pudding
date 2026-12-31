@@ -1,0 +1,12 @@
+exit = 1
+goals = 2
+note = "Q17e/D32: zero or several owners violate the implicit goal. The dependent goal needs the binding, so it is Unsupported and cites it; no arbitrary match is chosen."
+cites = ["Job.owner#given"]
+
+[[claim]]
+id = "Job.owner#given"
+verdict = "Violated"
+
+[[claim]]
+id = "Job.ownerActive"
+verdict = "Unsupported"

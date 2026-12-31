@@ -1,0 +1,8 @@
+entity A:
+    attribute ~x(self) := opaque "X"
+    requires ~h := !leaves(self.~x())
+    closed action *:
+        action m():
+            changes only self.~x()
+            ensures self.~x()
+closes entity *(A)

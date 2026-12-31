@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Structural time checking row 3: an ordinary population contributes dependence even with a stable test. Well-formed side."

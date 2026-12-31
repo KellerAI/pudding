@@ -1,0 +1,13 @@
+# What m cannot see differs only in objects that never exist, or that its call may introduce.
+entity T:
+    private attribute hidden(self) := opaque "Observed"
+    state Marked(self) where self.hidden():
+        ensures !self.hidden()
+    static action help():
+        pass
+entity U:
+    action quiet():
+        invokes T.help()
+        changes nothing
+    action open():
+        invokes T.help()

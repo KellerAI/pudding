@@ -1,0 +1,11 @@
+entry = "nested-exit-unrelated.pudding"
+exit = 1
+note = "D61: undeclared methods of Unrelated can call take twice in one step. At the first exit two owners may match (A1, Q17e)."
+
+[[claim]]
+id = "A.owner#given"
+verdict = "Satisfied"
+
+[[claim]]
+id = "A.take#requires[1]"
+verdict = "Unsupported"

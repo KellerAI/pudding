@@ -1,0 +1,18 @@
+# D61, answer 1. As outer.pudding, but there is a way in: anybody may invoke Desk.thaw, and Desk may
+# invoke what Account keeps for itself. The step begins outside and gets to the flag by a call.
+private entity Account:
+    attribute ~frozen(self) := opaque "Frozen"
+    permits Desk invokes self.thaw
+    private action thaw():
+        accepts if true
+        changes only self.~frozen()
+        ensures !self.~frozen()
+    closes action *
+
+entity Desk:
+    action thaw(a: Account):
+        accepts if true
+        invokes a.thaw()
+    closes action *
+
+requires ~frozenStays := for all Account(a): a.~frozen() if old(a.~frozen())

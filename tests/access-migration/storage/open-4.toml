@@ -1,0 +1,7 @@
+entry = "open.pudding"
+exit = 1
+note = "D61, answer 2: a future implementation may change it, and no history shows one."
+
+[[claim]]
+id = "staysShut"
+verdict = "Unsupported"

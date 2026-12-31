@@ -1,0 +1,15 @@
+# D61, answer 3. The owner lends exactly the attribute that it names, marked or not.
+entity Regulator:
+    action freeze(a: Account):
+        never invokes *
+        ensures a.~frozen()
+    action close(a: Account):
+        never invokes *
+        ensures a.~shut()
+
+entity Account:
+    attribute ~frozen(self) := opaque "Frozen"
+    attribute ~shut(self) := opaque "Closed"
+    permits Regulator writes self.~frozen() at self.~frozen
+    permits Regulator writes self.~shut() at self
+    closes action *

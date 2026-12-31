@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the decisions, before any run. A new promise that no success can keep is a conflict where the parent owes one."
+
+[[claim]]
+id = "Premium.withdraw"
+verdict = "Conflicted"

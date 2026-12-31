@@ -1,0 +1,6 @@
+exit = 1
+note = "The hidden difference is in objects that are no input of the method. With both closed only west is left, and otherwise west is excluded."
+
+[[claim]]
+id = "Dispatcher.choose"
+verdict = "Conflicted"

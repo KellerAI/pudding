@@ -1,0 +1,10 @@
+entity Job:
+    pass
+
+entity Worker:
+    attribute ~manages(self, j: Job) := opaque "Current manager"
+
+entity Office:
+    action open() returns Job:
+        ensures new(result)
+        requires for all Worker(w): !w.~manages(result)

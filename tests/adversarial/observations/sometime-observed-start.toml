@@ -1,0 +1,7 @@
+exit = 1
+flags = ["--start", "sometime-observed-start.json"]
+note = "Door d2 is open at the only admitted start and nobody can write, so it is never shut. Only d1 was tried; with the names swapped pudding says Unsupported."
+
+[[claim]]
+id = "Door.canShut"
+verdict = "Unsupported"

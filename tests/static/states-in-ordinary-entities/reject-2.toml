@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "state"
+note = "spec, Context and disambiguation: states belong to ordinary entities. Rejected side."

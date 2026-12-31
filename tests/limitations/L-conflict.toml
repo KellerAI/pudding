@@ -1,0 +1,10 @@
+exit = 1
+note = "Holds only because the method can never succeed."
+
+[[claim]]
+id = "Door.toggle"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Door.toggle#requires[1]"
+verdict = "Unsupported"

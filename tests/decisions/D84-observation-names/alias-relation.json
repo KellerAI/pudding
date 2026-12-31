@@ -1,0 +1,24 @@
+{
+  "entities": {
+    "audit.Audit.Use": {
+      "instances": [
+        "x17"
+      ],
+      "coverage": "complete"
+    }
+  },
+  "relations": {
+    "a.Audit.Use.usedFor": {
+      "true": [
+        [
+          "x17",
+          "Purpose.Web"
+        ]
+      ],
+      "false": [],
+      "coverage": "complete"
+    }
+  },
+  "observed_at": "2026-12-30T00:00:00Z",
+  "provenance": "test corpus"
+}

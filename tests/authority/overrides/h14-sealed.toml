@@ -1,0 +1,6 @@
+exit = 1
+note = "H14. Job is the only realization, and it keeps the caller out."
+
+[[claim]]
+id = "Job.go"
+verdict = "Conflicted"

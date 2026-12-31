@@ -1,0 +1,16 @@
+entity Base:
+    attribute ~x(self) := opaque "X"
+    closed action *:
+        action m():
+            accepts if true
+            ensures self.~x()
+entity Sub(Base):
+    override action m():
+        pass
+entity User:
+    closed action *:
+        action go(b: Base):
+            accepts if true
+            invokes b.m()
+            requires b.~x()
+closes entity *(Base)

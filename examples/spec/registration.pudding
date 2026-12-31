@@ -1,0 +1,11 @@
+entity Name:
+    pass
+
+entity Patient:
+    attribute named(self, n: Name) := opaque "Registered name"
+
+entity Registry:
+    method register(n: Name) returns Patient:
+        changes only new(result)
+        ensures new(result)
+        ensures for all Name(m): result.named(m) = (m = n)

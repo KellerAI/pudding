@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "new"
+note = "spec, Starts and new objects: reject new in entry guards. Rejected side."

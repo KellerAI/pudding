@@ -1,0 +1,150 @@
+{
+  "models": 1500,
+  "valid": 1491,
+  "oracle_complete": 1118,
+  "oracle_incomplete": 328,
+  "oracle_no_answer": 45,
+  "seconds": 301,
+  "pd_ms": {
+    "p50": 142,
+    "p95": 1618,
+    "max": 30025
+  },
+  "oracle_ms": {
+    "p50": 26,
+    "p95": 3362,
+    "max": 11762
+  },
+  "agreement": {
+    "Satisfied / holds": 662,
+    "Satisfied / holds (incomplete)": 244,
+    "Satisfied / none": 32,
+    "Satisfied / witness": 53,
+    "Unsupported / counterexample": 2,
+    "Unsupported / holds": 74,
+    "Unsupported / holds (incomplete)": 27,
+    "Unsupported / no_start": 18,
+    "Unsupported / no_witness": 87,
+    "Unsupported / no_witness (incomplete)": 29,
+    "Unsupported / none": 13,
+    "Unsupported / undefined": 15,
+    "Unsupported / witness": 139,
+    "Violated / counterexample": 2487,
+    "Violated / holds": 3,
+    "Violated / holds (incomplete)": 5,
+    "Violated / none": 101
+  },
+  "limitations": {
+    "L-binding / none": 1,
+    "L-binding / undefined": 15,
+    "L-bound / holds": 7,
+    "L-bound / no_witness": 64,
+    "L-bound / no_witness (incomplete)": 20,
+    "L-bound / none": 6,
+    "L-bound / witness": 135,
+    "L-conflict / holds": 28,
+    "L-conflict / holds (incomplete)": 11,
+    "L-conflict / no_start": 18,
+    "L-conflict / none": 2,
+    "L-conflict / witness": 3,
+    "L-induction / counterexample": 2,
+    "L-induction / holds": 39,
+    "L-induction / holds (incomplete)": 16,
+    "L-induction / none": 3,
+    "L-steps / no_witness": 23,
+    "L-steps / no_witness (incomplete)": 9,
+    "L-steps / none": 1,
+    "L-steps / witness": 1
+  },
+  "findings": {
+    "low: oracle-dies": 43,
+    "low: violated-unconfirmed": 1,
+    "medium: pd-timeout": 2
+  },
+  "finding_seeds": {
+    "low: oracle-dies": [
+      60000022,
+      60000033,
+      60000068,
+      60000086,
+      60000125,
+      60000161,
+      60000163,
+      60000172,
+      60000180,
+      60000271,
+      60000292,
+      60000300,
+      60000332,
+      60000333,
+      60000335,
+      60000355,
+      60000399,
+      60000466,
+      60000477,
+      60000500,
+      60000536,
+      60000567,
+      60000572,
+      60000583,
+      60000695,
+      60000730,
+      60000734,
+      60000766,
+      60000835,
+      60000940,
+      60000984,
+      60001025,
+      60001029,
+      60001145,
+      60001169,
+      60001197,
+      60001245,
+      60001251,
+      60001254,
+      60001271
+    ],
+    "low: violated-unconfirmed": [
+      60001459
+    ],
+    "medium: pd-timeout": [
+      60000609,
+      60001103
+    ]
+  },
+  "details": [],
+  "slowest": [
+    {
+      "seed": 60001103,
+      "pd_ms": 30025
+    },
+    {
+      "seed": 60000609,
+      "pd_ms": 30014
+    },
+    {
+      "seed": 60000962,
+      "pd_ms": 24536
+    },
+    {
+      "seed": 60001118,
+      "pd_ms": 21202
+    },
+    {
+      "seed": 60000840,
+      "pd_ms": 19293
+    },
+    {
+      "seed": 60000211,
+      "pd_ms": 18713
+    },
+    {
+      "seed": 60000735,
+      "pd_ms": 16570
+    },
+    {
+      "seed": 60001148,
+      "pd_ms": 15963
+    }
+  ]
+}

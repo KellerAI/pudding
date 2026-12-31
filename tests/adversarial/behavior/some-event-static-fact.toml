@@ -1,0 +1,6 @@
+exit = 1
+note = "If Door.enabled() is false no Ping is ever attempted."
+
+[[claim]]
+id = "can"
+verdict = "Unsupported"

@@ -1,0 +1,10 @@
+exit = 0
+note = "Q16/D27: an inherited clause keeps the binding it was written with. Nobody rewrites the edge, because in the middle of a step a job could otherwise have no owner while current runs, and this case is not about that."
+
+[[claim]]
+id = "Job.owner#given"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Job.current#requires[1]"
+verdict = "Satisfied"

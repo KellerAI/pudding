@@ -1,0 +1,3 @@
+command = ["witness", "snapshot", "Queue.admitted"]
+exit = 0
+note = "check_semantics.py, query \"admitted queue\" (sat). The start condition has a model."

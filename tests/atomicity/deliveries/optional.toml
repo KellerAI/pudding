@@ -1,0 +1,22 @@
+exit = 1
+note = "D53: an allowed route proves nothing, a guarantee does."
+
+[[claim]]
+id = "Desk.may#requires[1]"
+verdict = "Violated"
+
+[[claim]]
+id = "Desk.may#requires[2]"
+verdict = "Violated"
+
+[[claim]]
+id = "Desk.promised#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Desk.excluded#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Desk.through#requires[1]"
+verdict = "Satisfied"

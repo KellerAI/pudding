@@ -1,0 +1,7 @@
+exit = 1
+entry = "blocked-writes.pudding"
+flags = ["--without", "A#blocks[1]"]
+
+[[claim]]
+id = "A.g"
+verdict = "Violated"

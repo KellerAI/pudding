@@ -1,0 +1,6 @@
+exit = 0
+note = "pudding_states.approvals: \"authority at use\" (unsat). The guard and the frame together fix approval at every emission of run."
+
+[[claim]]
+id = "approvedAtUse"
+verdict = "Satisfied"

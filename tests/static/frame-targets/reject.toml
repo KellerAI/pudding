@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "a frame lists"
+note = "spec, Writes and introduction: a frame names mutable primitives or new objects. Rejected side."

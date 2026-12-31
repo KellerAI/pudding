@@ -1,0 +1,8 @@
+stage = 0
+entry = "hidden-answer-both-starts.pudding"
+exit = 1
+note = "Before D43 and D61. Control: here both inputs are admitted starts, so ask is Conflicted."
+
+[[claim]]
+id = "T0.ask"
+verdict = "Conflicted"

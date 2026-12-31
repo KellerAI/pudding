@@ -1,0 +1,15 @@
+entity Queue:
+    attribute ~empty(self) := opaque "No elements"
+
+    closed * writes Queue.~empty():
+        Queue.push writes Queue.~empty()
+        Queue.pop writes Queue.~empty()
+
+        :: evidence exhaustive shell("verify-writers", "Queue", "empty")
+
+    method push():
+        pass
+    method pop():
+        pass
+    method reset():
+        pass

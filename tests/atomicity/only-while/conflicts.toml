@@ -1,0 +1,14 @@
+exit = 1
+note = "D54: a bound and a promise that needs what it prohibits; a single moment that meets both is enough."
+
+[[claim]]
+id = "Desk.contradicts"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Desk.calls"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Desk.delegates"
+verdict = "Conflicted"

@@ -1,0 +1,4 @@
+entry = "with-close.pudding"
+command = ["witness", "reach", "Latch.closedNow"]
+exit = 0
+note = "Conformance row 11: one close step reaches the target."

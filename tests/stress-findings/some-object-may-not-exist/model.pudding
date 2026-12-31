@@ -1,0 +1,4 @@
+entity T0:
+    attribute ~p(self) := opaque "Observed"
+    attribute ~q(self) := opaque "Observed"
+requires ~c := for some T0(x): (reachable (for some T0(y): (y = y)))

@@ -1,0 +1,3 @@
+entity Box:
+    attribute wet(self) := self.damp()
+    attribute damp(self) := self.wet()

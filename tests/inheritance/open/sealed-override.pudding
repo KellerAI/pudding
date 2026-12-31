@@ -1,0 +1,12 @@
+# Bank lets nobody in, and Account has all its action names. An heir outside Bank may still override
+# unlock, and its own unlock needs no admission by Bank.
+private model Bank:
+    entity Account:
+        attribute ~locked(self) := opaque "Locked"
+        ensures ~start := self.~locked() if (first or new(self))
+        requires ~stays := self.~locked()
+
+        action unlock():
+            changes only self.~locked()
+
+        closes action *

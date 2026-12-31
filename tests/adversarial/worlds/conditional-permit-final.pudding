@@ -1,0 +1,15 @@
+final entity Clerk:
+    attribute ~boss(self) := opaque "Boss"
+    ensures ~n := !self.~boss() if (first or new(self))
+    closes action *
+final entity Job:
+    attribute ~bad(self) := opaque "Bad"
+    state ~Hot(self):
+        permits Clerk invokes self.spoil
+    ensures ~s := !self.~bad() and !self.~Hot() if (first or new(self))
+    requires ~g := !self.~bad()
+    closed action *:
+        private action spoil():
+            changes only self.~bad()
+        action heat():
+            changes only self.~Hot()

@@ -1,0 +1,6 @@
+exit = 1
+note = "PremiumAccount and its sibling Basic from the extension example, cut down. A sibling gains nothing from a sibling."
+
+[[claim]]
+id = "Basic.peek"
+verdict = "Conflicted"

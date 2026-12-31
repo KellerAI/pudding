@@ -1,0 +1,75 @@
+{
+  "claims": [
+    {
+      "id": "T1.c18",
+      "result": "counterexample",
+      "history": {
+        "start": [],
+        "steps": [
+          {
+            "action": "external action",
+            "refused": false,
+            "result": null,
+            "events": [
+              "create T1#0"
+            ],
+            "world": [
+              "T1#0"
+            ]
+          }
+        ],
+        "values": {
+          "self": "T1#0"
+        }
+      }
+    }
+  ],
+  "reach": [],
+  "feasibility": [
+    {
+      "method": "T0.m4",
+      "succeeds": true,
+      "stuck": null,
+      "scope_too_small": false,
+      "undecided": false,
+      "unreadable": []
+    },
+    {
+      "method": "T0.m6",
+      "succeeds": true,
+      "stuck": null,
+      "scope_too_small": false,
+      "undecided": false,
+      "unreadable": []
+    },
+    {
+      "method": "T1.m4",
+      "succeeds": true,
+      "stuck": null,
+      "scope_too_small": false,
+      "undecided": false,
+      "unreadable": []
+    },
+    {
+      "method": "T1.m6",
+      "succeeds": true,
+      "stuck": null,
+      "scope_too_small": false,
+      "undecided": false,
+      "unreadable": []
+    }
+  ],
+  "starts": 9,
+  "worlds": 36,
+  "undefined": [],
+  "bounds": {
+    "scope": {
+      "T0": 2,
+      "T1": 2
+    },
+    "steps": 2,
+    "children": 2,
+    "depth": 2,
+    "complete": true
+  }
+}

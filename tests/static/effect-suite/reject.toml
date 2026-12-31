@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "effect"
+note = "spec, Context and disambiguation: effect suites admit policy and anonymous requirements. Rejected side."

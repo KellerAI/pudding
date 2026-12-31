@@ -1,0 +1,22 @@
+entity T1:
+    attribute ~p(self) := opaque "Observed"
+    ensures ~safe := !self.~p()
+    permits T0 invokes self.set
+    permits T0 invokes self.clear
+    private action set():
+        accepts if true
+        changes only self.~p()
+    private action clear():
+        accepts if true
+        changes only self.~p()
+        ensures !self.~p()
+entity T0:
+    action m5(t: T1) returns T1:
+        accepts if true
+        changes only t.~p()
+        ensures result = t
+    action m8(t: T1):
+        accepts if true
+        changes only t.~p()
+        binds x: invokes self.m5(t)
+        invokes x.clear()

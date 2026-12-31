@@ -1,0 +1,7 @@
+exit = 1
+goals = 1
+note = "A start without any door is admitted, and there no door can be chosen. One history with a door is no proof (Q7)."
+
+[[claim]]
+id = "goal"
+verdict = "Unsupported"

@@ -1,0 +1,6 @@
+exit = 1
+note = "D95: the box may be a Safe, on which open is an action of Bank. Some input has no legal result."
+
+[[claim]]
+id = "Robot.inspect"
+verdict = "Conflicted"

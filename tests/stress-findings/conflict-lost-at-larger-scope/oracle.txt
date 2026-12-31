@@ -1,0 +1,16 @@
+c15: holds
+method T0.m5: feasible
+method T1.m6: feasible
+method T2.m7: stuck input
+    start: T1#0, T2#0
+    step 1: T0.m5(T1#0) returns T0#0
+      create T0#0
+      create T2#1 with T2.p3(T2#1)
+      attempt F0(T1#0)
+      => T0#0, T1#0, T2#0, T2#1, T2.p3(T2#1)
+    where self = T2#1
+method T2.m9: stuck input
+    start: T1#0, T2#0
+    where self = T2#0, a8 = T1#0
+15 starts, 30 worlds. {"scope":{"T0":2,"T1":2,"T2":2},"steps":2,"children":2,"depth":2,"complete":true}
+

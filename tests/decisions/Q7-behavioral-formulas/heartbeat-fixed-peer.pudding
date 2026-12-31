@@ -1,0 +1,12 @@
+entity Peer:
+    action receive(sender: Service):
+        accepts if true
+        changes nothing
+
+entity Service:
+    requires ~fixedPeer :=
+        for some Peer(b): (self.heartbeat invokes b.receive(self))
+
+    action heartbeat(b: Peer):
+        accepts if true
+        invokes b.receive(self)

@@ -1,0 +1,37 @@
+entity Light:
+    attribute ~one(self) := opaque "Stage one"
+    attribute ~two(self) := opaque "Stage two"
+    attribute ~three(self) := opaque "Stage three"
+    attribute ~four(self) := opaque "Stage four"
+
+    ensures ~start :=
+        (!self.~one() and !self.~two() and !self.~three() and !self.~four()) if (first or new(self))
+    # Each stage needs the one before to be committed. Otherwise one operation could go through all of them.
+    ensures ~afterOne := old(self.~one()) if enters(self.~two())
+    ensures ~afterTwo := old(self.~two()) if enters(self.~three())
+    ensures ~afterThree := old(self.~three()) if enters(self.~four())
+
+    action a():
+        accepts if true
+        changes only self.~one()
+        ensures self.~one()
+    action b():
+        accepts if self.~one()
+        rejects if !self.~one()
+        changes only self.~two()
+        ensures self.~two()
+    action c():
+        accepts if self.~two()
+        rejects if !self.~two()
+        changes only self.~three()
+        ensures self.~three()
+    action d():
+        accepts if self.~three()
+        rejects if !self.~three()
+        changes only self.~four()
+        ensures self.~four()
+
+    closes action *
+
+closes entity *(Light)
+requires ~finishes := for all Light(l): reachable l.~four()

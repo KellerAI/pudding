@@ -1,0 +1,8 @@
+exit = 1
+entry = "blocked-writes.pudding"
+flags = ["--open-inventories"]
+note = "D72: a block speaks of calls. Without the seal an unlisted action of A changes x directly, and nobody blocks that. While the block spoke of writes it stayed."
+
+[[claim]]
+id = "A.g"
+verdict = "Violated"

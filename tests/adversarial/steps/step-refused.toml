@@ -1,0 +1,10 @@
+exit = 0
+goals = 2
+
+[[claim]]
+id = "p1"
+verdict = "Satisfied"
+
+[[claim]]
+id = "p2"
+verdict = "Satisfied"

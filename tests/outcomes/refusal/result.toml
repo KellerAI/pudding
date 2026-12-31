@@ -1,0 +1,3 @@
+exit = 2
+error_contains = "result"
+note = "Derived by hand from the decisions, before any run. A guard decides whether there is a result (D61, D82)."

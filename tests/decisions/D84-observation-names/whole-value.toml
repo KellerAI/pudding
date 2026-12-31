@@ -1,0 +1,8 @@
+entry = "audit.pudding"
+flags = ["--world", "whole-value.json"]
+exit = 0
+note = "D84: a qualified value of the expected enum."
+
+[[claim]]
+id = "Audit.Use.web"
+verdict = "Satisfied"

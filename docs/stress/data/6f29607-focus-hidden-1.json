@@ -1,0 +1,73 @@
+{
+  "models": 2000,
+  "valid": 2000,
+  "oracle_complete": 2000,
+  "oracle_incomplete": 0,
+  "oracle_no_answer": 0,
+  "seconds": 59,
+  "pd_ms": {
+    "p50": 37,
+    "p95": 68,
+    "max": 505
+  },
+  "oracle_ms": {
+    "p50": 4,
+    "p95": 67,
+    "max": 708
+  },
+  "agreement": {
+    "Satisfied / holds": 31,
+    "Violated / counterexample": 269
+  },
+  "limitations": {},
+  "methods": {
+    "can get stuck / stuck": 45,
+    "can get stuck / stuck without seeing": 15,
+    "conflicted / stuck": 1034,
+    "conflicted / stuck without seeing": 95,
+    "inconclusive / finishes": 138,
+    "inconclusive / stuck": 3,
+    "inconclusive / stuck without seeing": 27,
+    "inconclusive / undecided": 1,
+    "not said / finishes": 752,
+    "not said / stuck without seeing": 1,
+    "passed / finishes": 1326
+  },
+  "findings": {},
+  "finding_seeds": {},
+  "details": [],
+  "slowest": [
+    {
+      "seed": 671,
+      "pd_ms": 505
+    },
+    {
+      "seed": 1293,
+      "pd_ms": 277
+    },
+    {
+      "seed": 875,
+      "pd_ms": 246
+    },
+    {
+      "seed": 673,
+      "pd_ms": 207
+    },
+    {
+      "seed": 874,
+      "pd_ms": 195
+    },
+    {
+      "seed": 672,
+      "pd_ms": 188
+    },
+    {
+      "seed": 645,
+      "pd_ms": 181
+    },
+    {
+      "seed": 1295,
+      "pd_ms": 171
+    }
+  ]
+}

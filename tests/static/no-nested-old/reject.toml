@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "old"
+note = "spec, Methods and results: no nested old. Rejected side."

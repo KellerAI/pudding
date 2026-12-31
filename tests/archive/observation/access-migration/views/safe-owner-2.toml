@@ -1,0 +1,4 @@
+stage = 2
+entry = "safe-owner.pudding"
+exit = 0
+note = "Decision 3: a grant for the owner does, also if it is sealed."

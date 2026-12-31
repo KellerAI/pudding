@@ -1,0 +1,5 @@
+entry = "start-guards.pudding"
+flags = ["--world", "one-job.json"]
+exit = 0
+not_applicable = ["seeded"]
+note = "Q9/D21: a standalone snapshot implies no history. Start guards are reported as inapplicable, neither passed nor failed."

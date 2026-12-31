@@ -1,0 +1,12 @@
+entity Lamp:
+    private attribute ~lit(self) := opaque "Lit"
+    private attribute ~warm(self) := opaque "Warm"
+    permits Lamp.toggle writes self.~lit()
+    closes action *
+
+    action toggle():
+        changes only self.~lit()
+        never invokes *
+        ensures self.~lit() = !old(self.~lit())
+
+closes entity *(Lamp)

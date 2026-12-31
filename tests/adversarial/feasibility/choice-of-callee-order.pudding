@@ -1,0 +1,18 @@
+entity A:
+    attribute ~x(self) := opaque "X"
+    closed action *:
+        action on():
+            accepts if true
+            changes only self.~x()
+            ensures self.~x()
+        action off():
+            accepts if true
+            changes only self.~x()
+            ensures !self.~x()
+        action m():
+            accepts if true
+            changes only self.~x()
+            invokes self.on()
+            invokes self.off()
+            ensures self.~x()
+closes entity *(A)

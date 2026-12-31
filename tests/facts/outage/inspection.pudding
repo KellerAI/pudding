@@ -1,0 +1,10 @@
+entity Server:
+    attribute ~online(self) := opaque "Serving traffic"
+
+    closes action *
+
+    action inspect():
+        changes nothing
+
+    requires ~kept := self.~online() if old(self.~online())
+    requires ~noRecovery := old(self.~online()) if self.~online() and !new(self)

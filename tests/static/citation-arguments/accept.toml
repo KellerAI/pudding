@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Context and disambiguation: a citation requires a filename, one positive line number and at least one nonempty text. Well-formed side."

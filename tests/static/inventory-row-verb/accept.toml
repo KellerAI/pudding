@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Inventorying direct actions: each row uses the same verb. Well-formed side."

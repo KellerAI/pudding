@@ -1,0 +1,10 @@
+exit = 0
+goals = 2
+
+[[claim]]
+id = "A.owner#given"
+verdict = "Satisfied"
+
+[[claim]]
+id = "A.m#requires[1]"
+verdict = "Satisfied"

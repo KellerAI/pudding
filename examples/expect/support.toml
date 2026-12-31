@@ -1,0 +1,6 @@
+exit = 0
+assumptions = ["Package.inspected"]
+
+[[claim]]
+id = "Package.compliant"
+verdict = "Satisfied"

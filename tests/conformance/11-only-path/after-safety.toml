@@ -1,0 +1,7 @@
+entry = "without-close.pudding"
+exit = 0
+note = "Conformance row 11: the safety theorem survives removal of the path."
+
+[[claim]]
+id = "Latch.neverJammed"
+verdict = "Satisfied"

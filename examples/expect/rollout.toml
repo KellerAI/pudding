@@ -1,0 +1,6 @@
+exit = 0
+assumptions = ["Route.legacy", "present"]
+
+[[claim]]
+id = "Route.continuity"
+verdict = "Satisfied"

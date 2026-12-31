@@ -1,0 +1,12 @@
+guarded effect Ping(t: Tool)
+entity Tool:
+    permits self.fire generates Ping(self)
+    requires ~alone := for all Tool(t): (never generated Ping(t)) if t != self
+    closed action *:
+        action fire():
+            accepts if true
+            generates Ping(self)
+        action hop(o: Tool):
+            accepts if true
+            invokes o.fire()
+closes entity *(Tool)

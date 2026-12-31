@@ -1,0 +1,6 @@
+exit = 1
+note = "check_semantics.evidence, two-file study: revoking while a writer is open breaks authorization (6 of 66 transitions)."
+
+[[claim]]
+id = "File.authorized"
+verdict = "Violated"

@@ -1,0 +1,7 @@
+entry = "../../stress-findings/unrelated-entity-loses-proof/model.pudding"
+exit = 1
+note = "Group A, the historical finding unchanged: another unlisted method of T0 repairs what m5 leaves."
+
+[[claim]]
+id = "T0.m5#requires[1]"
+verdict = "Violated"

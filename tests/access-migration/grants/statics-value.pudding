@@ -1,0 +1,19 @@
+# Decision 8. A rule about one Key says nothing about static members.
+entity Worker:
+    action issue():
+        accepts if true
+        invokes Key.issue()
+    action use(k: Key):
+        accepts if k.~Lent()
+        rejects if !k.~Lent()
+        invokes k.use()
+
+entity Key:
+    state ~Lent(self):
+        permits Worker invokes self.*
+    guarded action use():
+        accepts if true
+        changes nothing
+    guarded static action issue():
+        accepts if true
+        changes nothing

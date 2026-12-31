@@ -1,0 +1,4 @@
+c14: counterexample
+    start: 
+3 starts, 3 worlds. {"scope":{"T1":2},"steps":2,"children":2,"depth":2,"complete":true}
+

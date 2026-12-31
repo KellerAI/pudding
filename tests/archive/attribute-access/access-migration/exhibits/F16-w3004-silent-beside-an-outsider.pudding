@@ -1,0 +1,17 @@
+# D56.9. The list looks like the complete list of writers. The first row is redundant, and says
+# so. Naming one real outsider in the same selector turns the warning off for the same misreading.
+#: rules Queue#permits[1] W3004
+#: ask unknown methods of Queue | writes | Queue.empty = always
+# Reviewed: changed, answer 16. W3004 stays on the first grant. The second names its idle exception.
+#: rules stage=4 Queue#permits[1] W3004, Queue#permits[2] ineffective-exception
+#: ask stage=4 Queue.reset | writes | Queue.full = always
+entity Queue:
+    private attribute ~empty(self) := opaque "Empty"
+    private attribute ~full(self) := opaque "Full"
+    permits Queue.push writes self.~empty()
+    permits (* except Queue.reset) writes self.~full()
+
+    action push():
+        pass
+    action reset():
+        pass

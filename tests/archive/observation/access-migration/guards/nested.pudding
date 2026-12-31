@@ -1,0 +1,18 @@
+# D44. Nobody outside may invoke `look`, but `work` does.
+model Safe:
+    private attribute ~open() := opaque "Open"
+    action shut():
+        pass
+    closes action *
+
+model Desk:
+    private action look():
+        rejects if Safe.~open()
+    action work():
+        invokes self.look()
+    closes action *
+
+model Idle:
+    private action look():
+        rejects if Safe.~open()
+    closes action *

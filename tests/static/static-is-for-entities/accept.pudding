@@ -1,0 +1,2 @@
+entity Job:
+    static attribute ~paused() := opaque "Paused"

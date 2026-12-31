@@ -1,0 +1,6 @@
+exit = 0
+assumptions = ["Queue.start", "seed"]
+
+[[claim]]
+id = "Queue.consistent"
+verdict = "Satisfied"

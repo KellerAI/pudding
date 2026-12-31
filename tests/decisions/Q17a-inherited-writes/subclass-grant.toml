@@ -1,0 +1,3 @@
+exit = 2
+error_contains = "private"
+note = "Q17a/D28: only the declaring entity may grant access to its private attributes. A subclass issuing the grant is invalid source."

@@ -1,0 +1,13 @@
+# "The same declaring entity". Moving a view up to the parent, or using one that was always there, breaks the named
+# reader of an heir, although reader, view and fact are all on one receiver.
+#: ask stage=4 Premium.use | reads | Account.frozen = always
+#: guard stage=4 Premium.use | Account.usable -> Account.frozen = never
+entity Account:
+    private attribute ~frozen(self) := opaque "Frozen"
+    permits Premium.use reads self.~frozen()
+    blocks (* except Premium.use) reads self.~frozen()
+    attribute ~usable(self) := !self.~frozen()
+
+entity Premium(Account):
+    action use():
+        rejects if !self.~usable()

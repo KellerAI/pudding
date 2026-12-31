@@ -1,0 +1,19 @@
+private effect Ping(a: A):
+    permits B.n generates self
+    requires !a.~busy()
+entity B:
+    closed action *:
+        action n(a: A):
+            accepts if a.~busy()
+            rejects if !a.~busy()
+            changes nothing
+            generates Ping(a)
+entity A:
+    attribute ~busy(self) := opaque "Busy"
+    closed action *:
+        action m(b: B):
+            accepts if !self.~busy()
+            rejects if self.~busy()
+            changes only self.~busy()
+            invokes b.n(self)
+blocks (* except A.m) invokes B.n

@@ -1,0 +1,7 @@
+entry = "sealed.pudding"
+exit = 1
+note = "D57: beneath itself cycle never runs, but someone outside may call it twice in one operation, and the first return need not leave the valve open. Satisfied before D57."
+
+[[claim]]
+id = "Valve.cycle#requires[1]"
+verdict = "Violated"

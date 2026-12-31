@@ -1,0 +1,25 @@
+{
+  "id": "conflict-lost-at-larger-scope",
+  "severity": "medium",
+  "fault": "pd",
+  "status": "fixed: Conflicted with --scope 3, 4 and 5",
+  "origin": "meta: scope on seed 500137",
+  "diagnosis": "T2.m7 is Conflicted with --scope 2 and 3. With --scope 4 and 5 the history that leads to the stuck input is no longer found and only L-induction is reported. The run is not accepted either way.",
+  "command": "pd check model.pudding --json --scope 4",
+  "pd_3c56feb": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility failed; c15 Satisfied; T2.m9 Conflicted",
+    "stderr": ""
+  },
+  "pd_d166223": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility failed; c15 Satisfied; T2.m9 Conflicted",
+    "stderr": ""
+  },
+  "pd_5c546a9": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility failed; c15 Satisfied; T2.m9 Conflicted",
+    "stderr": ""
+  },
+  "oracle_exit": 0
+}

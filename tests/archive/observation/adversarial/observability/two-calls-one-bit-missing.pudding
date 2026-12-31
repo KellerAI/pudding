@@ -1,0 +1,31 @@
+closed enum Bit: Yes, No
+closed enum Route: North, South, West
+
+entity Map:
+    private attribute ~north(self) := opaque "North is closed"
+    private attribute ~south(self) := opaque "South is closed"
+    permits Map.askNorth reads self.~north()
+    closes action *
+
+    action askNorth() returns Bit:
+        changes nothing
+        never invokes *
+        ensures (result = Bit.Yes) = self.~north()
+
+    action check():
+        changes nothing
+        never invokes *
+
+entity Dispatcher:
+    closes action *
+
+    action choose(m: Map) returns Route:
+        changes nothing
+        binds a: invokes m.askNorth()
+        invokes m.check()
+        ensures (result = Route.North) = (m.~north() and m.~south())
+        ensures (result = Route.South) = (m.~north() and !m.~south())
+
+closes entity *(Map)
+closes entity *(Dispatcher)
+ensures ~seed := (some Map and some Dispatcher) if first

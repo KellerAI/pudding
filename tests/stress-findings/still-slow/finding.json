@@ -1,0 +1,10 @@
+{
+  "id": "still-slow",
+  "severity": "medium",
+  "fault": "pd",
+  "status": "much faster at d446623: 5 s for original.pudding and 4 s for model.pudding, with Z3 4.13.3 (27 s for the original with 5.5.0)",
+  "origin": "generated, seed 1399, focus []",
+  "diagnosis": "original.pudding is the generated model, model.pudding what is left after shrinking (8 s; it took over 12 s on a busy machine). Of ten samples nine were in the search for an input without a legal result (Steps::feasible, feasible.rs), in Z3. It is not examined further which queries are hard; slicing and batching helped little here.",
+  "detail": "",
+  "command": "pd check model.pudding --json"
+}

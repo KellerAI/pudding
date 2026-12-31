@@ -1,0 +1,6 @@
+exit = 0
+note = "D57: a constraint that every single change is committed is what rules the joint transaction out."
+
+[[claim]]
+id = "Server.oneAtATime"
+verdict = "Satisfied"

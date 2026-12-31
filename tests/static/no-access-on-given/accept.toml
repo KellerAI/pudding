@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "Q16/D27: reject access modifiers on a given. Well-formed side."

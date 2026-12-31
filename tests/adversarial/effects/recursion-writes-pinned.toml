@@ -1,0 +1,7 @@
+exit = 1
+goals = 1
+note = "D57: a method may not run beneath itself, but someone outside may call it twice in one operation: the first call arms the tool, the second does the harm and disarms it before the commit. Out of reach before D57."
+
+[[claim]]
+id = "Tool.g"
+verdict = "Violated"

@@ -1,0 +1,8 @@
+stage = 1
+entry = "banking-at.pudding"
+exit = 0
+note = "D50: at one gate nothing is lent."
+
+[[claim]]
+id = "frozenStays"
+verdict = "Satisfied"

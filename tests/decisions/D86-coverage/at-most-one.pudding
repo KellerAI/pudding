@@ -1,0 +1,11 @@
+entity Principal:
+    pass
+
+entity Job:
+    attribute ~ownedBy(self, p: Principal) := opaque "Current assignment"
+
+requires ~atMostOne :=
+    for all Job(a):
+        for all Job(b):
+            for all Principal(p):
+                for all Principal(q): a = b if (a.~ownedBy(p) and b.~ownedBy(q))

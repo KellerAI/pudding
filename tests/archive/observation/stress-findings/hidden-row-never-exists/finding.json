@@ -1,0 +1,9 @@
+{
+  "id": "hidden-row-never-exists",
+  "severity": "high",
+  "fault": "pd",
+  "status": "fixed: feasibility passes",
+  "origin": "diff: seed 200287",
+  "diagnosis": "T1.m7 changes nothing and can always finish, but was Conflicted. It cannot read p1, so its entry is paired with one that looks the same. With the outcome of its call given, Problem::double (crates/pudding-verify/src/feasible.rs) wanted hidden stable rows to agree for every object that is not live at the entry, also for those that never exist, while the search for entries let them differ. They have to agree only for objects that the method itself introduces.",
+  "command": "pd check model.pudding --json"
+}

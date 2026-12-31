@@ -1,0 +1,3 @@
+goals = 0
+exit = 0
+note = "pudding_states.postconditions: \"explicit refusal has no successful result\" (sat). The guard licenses refusal exactly where no match exists."

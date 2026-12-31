@@ -1,0 +1,7 @@
+exit = 1
+goals = 0
+note = "Conformance row 6 and D11: demanding entry on every flag makes an already quarantined input impossible."
+
+[[claim]]
+id = "Agent.flag"
+verdict = "Conflicted"

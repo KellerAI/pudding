@@ -1,0 +1,14 @@
+exit = 0
+note = "D72: naming a fact of a private entity needs nothing, in a guard, a goal or a claim. The goals hold because nobody outside gets in."
+
+[[claim]]
+id = "Clerk.wait#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Clerk.knock#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "still"
+verdict = "Satisfied"

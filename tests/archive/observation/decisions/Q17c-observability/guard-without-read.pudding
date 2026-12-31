@@ -1,0 +1,7 @@
+entity Gate:
+    private attribute ~armed(self) := opaque "Alarm is armed"
+
+entity Guard:
+    action go(g: Gate):
+        rejects if !g.~armed()
+        changes nothing

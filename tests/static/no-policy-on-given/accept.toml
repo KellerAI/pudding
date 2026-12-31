@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "Q16/D27: a given is not a policy target. Well-formed side."

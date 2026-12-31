@@ -1,0 +1,7 @@
+exit = 1
+goals = 0
+note = "Conformance row 3 and D13: reset now owes a direct change that the inventory excludes, and calls nobody who could make it."
+
+[[claim]]
+id = "Queue.reset"
+verdict = "Conflicted"

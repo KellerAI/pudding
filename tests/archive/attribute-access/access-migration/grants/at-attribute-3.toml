@@ -1,0 +1,12 @@
+stage = 3
+entry = "at-attribute.pudding"
+exit = 1
+note = "A named gate lends nothing."
+
+[[claim]]
+id = "Regulator.freeze"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Regulator.close"
+verdict = "Conflicted"

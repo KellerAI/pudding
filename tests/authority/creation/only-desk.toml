@@ -1,0 +1,6 @@
+exit = 1
+note = "D96: the rule is about Desk alone."
+
+[[claim]]
+id = "Key.healthy"
+verdict = "Violated"

@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "command": "check",
+  "source": {
+    "entry": "model.pudding",
+    "root": null,
+    "claim": null,
+    "files": [
+      {
+        "path": "model.pudding",
+        "sha256": "3905986886e52585fc1aeeab08381cdd5af121b7472f98326b53e4e858b6a4c9"
+      }
+    ],
+    "selections": [],
+    "observations": null,
+    "without": [],
+    "open_inventories": false
+  },
+  "diagnostics": [],
+  "checks": {
+    "link": {
+      "status": "passed",
+      "detail": null
+    },
+    "consistency": {
+      "status": "passed",
+      "detail": "a start exists, for example with no objects"
+    },
+    "feasibility": {
+      "status": "passed",
+      "detail": "no methods"
+    },
+    "dependencies": null,
+    "goals": 1,
+    "stuck": [],
+    "no_success": [],
+    "not_applicable": []
+  },
+  "claims": [
+    {
+      "id": "T0.c8",
+      "kind": "constraint",
+      "verdict": null,
+      "statement": "ensures !self.~p1()",
+      "judgments": [],
+      "supports": [],
+      "assumptions_relied_on": [],
+      "unestablished": [],
+      "vacuity": null,
+      "limitation": null,
+      "counterexample": null,
+      "span": {
+        "file": "model.pudding",
+        "line": 3,
+        "column": 5,
+        "end_line": 3,
+        "end_column": 31
+      },
+      "open_inventories": null
+    },
+    {
+      "id": "T0.c11",
+      "kind": "goal",
+      "verdict": "Satisfied",
+      "statement": "requires never (for all T0(x): x.~p1())",
+      "judgments": [
+        {
+          "name": "histories",
+          "status": "passed",
+          "detail": "it holds of every history"
+        },
+        {
+          "name": "applies",
+          "status": "passed",
+          "detail": "a world exists in which it says something"
+        }
+      ],
+      "supports": [
+        "T0.c8"
+      ],
+      "assumptions_relied_on": [],
+      "unestablished": [],
+      "vacuity": null,
+      "limitation": null,
+      "counterexample": null,
+      "span": {
+        "file": "model.pudding",
+        "line": 4,
+        "column": 5,
+        "end_line": 4,
+        "end_column": 51
+      },
+      "open_inventories": null
+    }
+  ],
+  "assumptions": [],
+  "inventories": [],
+  "evidence": {
+    "items": [],
+    "gaps": [
+      {
+        "id": "T0.c8",
+        "required": false,
+        "detail": "no evidence supplied"
+      },
+      {
+        "id": "T0.c11",
+        "required": false,
+        "detail": "rests on T0.c8 without evidence"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "T0.c8",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T0.c11",
+        "status": "missing",
+        "detail": "no check is attached"
+      }
+    ]
+  },
+  "solver": {
+    "name": "z3",
+    "version": "4.13.3 - 64 bit",
+    "seed": null,
+    "scope": 3,
+    "depth": null,
+    "steps": null,
+    "timeout_ms": 10000
+  },
+  "acceptance": {
+    "accepted": true,
+    "mode": {
+      "no_assumptions": false,
+      "require_evidence": false,
+      "offline": false
+    },
+    "reasons": []
+  },
+  "exit": 0
+}

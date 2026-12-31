@@ -1,0 +1,6 @@
+exit = 1
+note = "Clerk can only finish by a call that its contract does not mention, and what the call answers is not its choice. Undecided by rule, as for every promise that needs help."
+
+[[claim]]
+id = "Clerk.finish"
+verdict = "Unsupported"

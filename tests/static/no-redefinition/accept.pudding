@@ -1,0 +1,5 @@
+abstract entity Item:
+    abstract attribute sealed(self)
+
+entity Box(Item):
+    attribute sealed(self) := true

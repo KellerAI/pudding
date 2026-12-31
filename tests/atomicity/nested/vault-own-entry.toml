@@ -1,0 +1,10 @@
+exit = 1
+note = "D51: old is the entry of the invocation, nested or not."
+
+[[claim]]
+id = "Vault.inspect#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Vault.deposit"
+verdict = "Unsupported"

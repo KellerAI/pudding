@@ -1,0 +1,21 @@
+entity Map:
+    private attribute ~north(self) := opaque "North is closed"
+    private attribute ~south(self) := opaque "South is closed"
+    closes action *
+
+entity Dispatcher:
+    attribute ~goNorth(self) := opaque "Sent north"
+    attribute ~goSouth(self) := opaque "Sent south"
+    attribute ~goWest(self) := opaque "Sent west"
+    closes action *
+
+    action choose(m: Map):
+        changes only self.~goNorth(), self.~goSouth(), self.~goWest()
+        never invokes *
+        ensures self.~goNorth() or self.~goSouth() or self.~goWest()
+        ensures !self.~goNorth() if m.~north()
+        ensures !self.~goSouth() if (!m.~north() and m.~south())
+
+closes entity *(Map)
+closes entity *(Dispatcher)
+ensures ~seed := (some Map and some Dispatcher) if first

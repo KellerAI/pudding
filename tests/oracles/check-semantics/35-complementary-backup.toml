@@ -1,0 +1,3 @@
+goals = 0
+exit = 0
+note = "check_semantics.py, query \"complementary backup refuses\" (unsat). The backup accepts whenever the primary refuses."

@@ -1,0 +1,7 @@
+entity Room:
+    attribute ~locked(self) := opaque "Locked"
+
+entity Hall:
+    state ~Shut(self) where for all Room(r):
+            r.~locked():
+        pass

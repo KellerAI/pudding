@@ -1,0 +1,7 @@
+entry = "sealed.pudding"
+exit = 0
+note = "D61, answer 2: every implementation is listed, and none can be written."
+
+[[claim]]
+id = "staysShut"
+verdict = "Satisfied"

@@ -1,0 +1,6 @@
+exit = 0
+note = "pudding_states.postconditions: \"result-only frame excludes extra identity\" (unsat). changes only new(result) excludes a second introduction."
+
+[[claim]]
+id = "Desk.issue#requires[1]"
+verdict = "Satisfied"

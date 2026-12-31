@@ -1,0 +1,9 @@
+closed enum Choice: Retry, Stop
+
+entity Shipment:
+    attribute accepted(self) := opaque "Carrier accepted the first attempt"
+
+entity Sender:
+    action decide(s: Shipment) returns Choice:
+        changes nothing
+        ensures (result = Choice.Retry) = !s.accepted()

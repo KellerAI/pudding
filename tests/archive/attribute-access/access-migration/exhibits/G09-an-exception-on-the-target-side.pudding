@@ -1,0 +1,16 @@
+# `ineffective-exception` speaks of an excluded actor and target. The first rule excepts a target that push
+# reads anyway. The second excepts an outsider from a fact that everybody reads.
+#: rules stage=4 Queue#permits[1] W3004, Queue#permits[1] ineffective-exception
+#: rules stage=4 exception_side=subject Queue#permits[1] W3004
+#: rules stage=4 exception_open=anyone Queue#permits[1] W3004, Queue#permits[1] ineffective-exception, Queue#permits[2] ineffective-exception
+entity Queue:
+    private attribute ~empty(self) := opaque "Empty"
+    private attribute ~full(self) := opaque "Full"
+    attribute ~label(self) := opaque "Label"
+    permits Queue.push reads (self except self.~full())
+    permits (* except Stranger) reads self
+    action push():
+        pass
+
+entity Stranger:
+    pass

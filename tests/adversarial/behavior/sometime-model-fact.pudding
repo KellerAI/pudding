@@ -1,0 +1,11 @@
+model Plant:
+    attribute enabled() := opaque "Plant may run"
+    attribute ~running() := opaque "Running"
+    ensures ~idle := !~running() if first
+    requires runs := reachable ~running()
+
+    closed action *:
+        action start():
+            rejects if !enabled()
+            changes only self.~running()
+            ensures ~running()

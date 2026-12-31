@@ -1,0 +1,6 @@
+exit = 1
+note = "check_semantics.py, query \"pop no write to promised bit\" (sat). As 13-pop-frozen-bit, but a queue may start full, and then pop cannot clear the flag that its frame excludes."
+
+[[claim]]
+id = "Queue.pop"
+verdict = "Conflicted"

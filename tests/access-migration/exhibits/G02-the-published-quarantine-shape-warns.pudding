@@ -1,0 +1,13 @@
+# The trigger of `permission-condition-write` includes an owner who writes its own state. A state that
+# restricts its own entity is the ordinary use of states (spec, `quarantine`), and all of them warn.
+#: rules stage=4 Agent.Quarantined#blocks[1] permission-condition-write
+#: rules stage=4 condition_local=granted
+model Network:
+    action send():
+        pass
+
+entity Agent:
+    state ~Quarantined(self):
+        blocks self invokes Network.*
+    action release():
+        changes only self.~Quarantined()

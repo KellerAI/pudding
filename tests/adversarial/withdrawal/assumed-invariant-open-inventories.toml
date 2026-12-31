@@ -1,0 +1,7 @@
+exit = 0
+entry = "assumed-invariant.pudding"
+flags = ["--open-inventories"]
+
+[[claim]]
+id = "A.g"
+verdict = "Satisfied"

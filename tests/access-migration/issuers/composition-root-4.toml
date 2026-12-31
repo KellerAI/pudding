@@ -1,0 +1,4 @@
+entry = "composition.pudding"
+root = "Production"
+exit = 0
+note = "D41: selecting the model changes nothing about who may speak."

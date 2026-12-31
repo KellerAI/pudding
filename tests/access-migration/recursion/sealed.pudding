@@ -1,0 +1,11 @@
+# D61. A method that runs already cannot be entered again, so nothing beneath cycle can repair what
+# it leaves behind, and it must leave the valve open itself.
+entity Valve:
+    attribute ~open(self) := opaque "Valve position"
+    ensures ~steady := self.~open()
+
+    action cycle():
+        requires self.~open()
+
+    closes action *
+closes entity *(Valve)

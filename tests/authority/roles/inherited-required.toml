@@ -1,0 +1,6 @@
+exit = 1
+note = "H10. The inherited action is declared in open Task and runs on a guarded Job. The gate of the receiver is still closed."
+
+[[claim]]
+id = "Robot.go"
+verdict = "Conflicted"

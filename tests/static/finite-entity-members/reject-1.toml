@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "finite"
+note = "spec, Context and disambiguation: a finite entity admits static declarations and role bindings only. Rejected side."

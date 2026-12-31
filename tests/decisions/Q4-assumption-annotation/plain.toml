@@ -1,0 +1,7 @@
+exit = 0
+assumptions = []
+note = "Q4/D16: the guarantee without an annotation. Same verdict as annotated."
+
+[[claim]]
+id = "Package.compliant"
+verdict = "Satisfied"

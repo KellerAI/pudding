@@ -1,0 +1,8 @@
+stage = 4
+entry = "ask-never-true.pudding"
+exit = 1
+note = "Group B: only one of the two inputs ever comes about. Undecided and named, not Conflicted."
+
+[[claim]]
+id = "Asker.ask"
+verdict = "Unsupported"

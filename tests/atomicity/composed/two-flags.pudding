@@ -1,0 +1,24 @@
+# Two actions that anybody outside may call, each of which sets one flag. Nothing puts a commit between
+# two calls by the same caller, so one operation can set both.
+entity Server:
+    attribute ~primary(self) := opaque "This server is the primary."
+    attribute ~draining(self) := opaque "This server is draining."
+
+    ensures ~fresh := (!self.~primary() and !self.~draining()) if (first or new(self))
+
+    # Violated: promote and drain in one step.
+    requires ~oneAtATime := !(enters(self.~primary()) and enters(self.~draining()))
+    # One caller, two calls, each of them allowed: nothing is ever unset.
+    requires ~keepsPrimary := self.~primary() if old(self.~primary())
+    # The flags of a server that was there before change through one of the two actions only.
+    requires ~promoted := self.~primary() if enters(self.~primary())
+
+    closes action *
+
+    action promote():
+        changes only self.~primary()
+        ensures self.~primary()
+
+    action drain():
+        changes only self.~draining()
+        ensures self.~draining()

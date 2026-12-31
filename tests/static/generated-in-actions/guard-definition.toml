@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "through its definition"
+note = "D53: a definition carries the need for an ending."

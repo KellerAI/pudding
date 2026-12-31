@@ -1,0 +1,12 @@
+entity Job:
+    attribute ~ok(self) := opaque "Ok"
+    closed action *:
+        action a():
+            accepts if !self.~ok()
+            rejects if self.~ok()
+            changes nothing
+        action m(j: Job):
+            accepts if true
+            changes nothing
+            invokes j.a()
+            requires !j.~ok()

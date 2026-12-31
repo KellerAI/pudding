@@ -1,0 +1,7 @@
+entry = "start-guards.pudding"
+exit = 1
+note = "Q9/D21 control: with no data an empty start is admitted."
+
+[[claim]]
+id = "seeded"
+verdict = "Violated"

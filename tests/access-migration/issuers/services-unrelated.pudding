@@ -1,0 +1,17 @@
+# D41. The published `services` with an Access that composes both sides.
+model Audit:
+    action record():
+        changes nothing
+
+model Billing:
+    guarded action total():
+        changes nothing
+    private action purge():
+        pass
+
+model Reports:
+    action build():
+        invokes Billing.total()
+
+model Access:
+    permits Reports invokes Billing.*

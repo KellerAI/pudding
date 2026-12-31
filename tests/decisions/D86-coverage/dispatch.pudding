@@ -1,0 +1,5 @@
+entity Job:
+    pass
+
+entity BatchJob(Job):
+    attribute ~queued(self) := opaque "Queued"

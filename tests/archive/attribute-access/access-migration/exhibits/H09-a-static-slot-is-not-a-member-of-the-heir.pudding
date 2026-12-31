@@ -1,0 +1,14 @@
+# Answers 2, 9. Job supplies `kind` itself, so the effective members of Job hold Job.kind and not the empty slot of Task,
+# which no program can read (E1012). The rule is about Job alone. pd (e6653d4) counts Task.kind in and rejects the rule
+# with E3002, from stage 3 on. For an attribute of an object (`~kind(self)`) it accepts the same rule.
+#: rules stage=4
+#: ask stage=4 Robot.go | reads | Job.kind = never
+#: ask stage=4 Robot.go | reads | Task.kind = always
+abstract entity Task:
+    abstract static attribute ~kind()
+entity Job(Task):
+    blocks Robot.go reads self
+    static attribute ~kind() := opaque "Kind"
+entity Robot:
+    action go():
+        pass

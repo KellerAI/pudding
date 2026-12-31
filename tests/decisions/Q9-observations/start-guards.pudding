@@ -1,0 +1,4 @@
+entity Job:
+    pass
+
+requires ~seeded := some Job if first

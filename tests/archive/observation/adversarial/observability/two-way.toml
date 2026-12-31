@@ -1,0 +1,6 @@
+exit = 1
+note = "Generated. Two hidden worlds, each with one legal answer."
+
+[[claim]]
+id = "Dispatcher.choose"
+verdict = "Conflicted"

@@ -1,0 +1,2 @@
+exit = 0
+note = "Nothing is stuck. quiet was Conflicted, because hidden rows of objects that never exist were allowed to differ before the call and had to agree after it. Found by the differential run, seed 200287."

@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "attribute"
+note = "spec, Context and disambiguation: only an abstract attribute omits its right side. Rejected side."

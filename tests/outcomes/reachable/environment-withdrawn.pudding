@@ -1,0 +1,11 @@
+entity Server:
+    attribute ~down(self) := opaque "Down"
+    ensures ~up := !self.~down() if (first or new(self))
+    requires fails := reachable self.~down()
+
+    private action power_loss():
+        accepts if true
+        changes only self.~down()
+        ensures self.~down()
+
+closes entity *(Server)

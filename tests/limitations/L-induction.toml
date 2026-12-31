@@ -1,0 +1,6 @@
+exit = 1
+note = "True, but not inductive: the missing fact is that nothing can be armed."
+
+[[claim]]
+id = "Safe.stays"
+verdict = "Unsupported"

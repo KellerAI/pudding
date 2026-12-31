@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the decisions, before any run. The control: neither has an acceptance, so the same call may be refused."
+
+[[claim]]
+id = "Teller.pay"
+verdict = "Conflicted"

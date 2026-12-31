@@ -1,0 +1,6 @@
+exit = 1
+note = "pudding_states.approvals: \"revoke after check\" (sat). The check passed earlier. Other work in the operation may revoke approval before the use."
+
+[[claim]]
+id = "approvedAtUse"
+verdict = "Violated"

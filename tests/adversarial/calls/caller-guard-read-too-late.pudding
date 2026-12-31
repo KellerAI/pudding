@@ -1,0 +1,27 @@
+private effect Ping():
+    permits Sink.send generates self
+entity Assistant:
+    static attribute ~busy() := opaque "Some assistant is busy"
+    requires quiet := never generated Ping()
+    closed action *:
+        action work():
+            accepts if !Assistant.~busy()
+            rejects if Assistant.~busy()
+            changes only Assistant.~busy()
+entity Sink:
+    closed action *:
+        action send():
+            accepts if Assistant.~busy()
+            rejects if !Assistant.~busy()
+            changes nothing
+            generates Ping()
+entity Relay:
+    closed action *:
+        action go(a: Assistant):
+            accepts if !Assistant.~busy()
+            rejects if Assistant.~busy()
+            invokes a.work()
+blocks (* except Relay.go) invokes Assistant.work
+closes entity *(Assistant)
+closes entity *(Sink)
+closes entity *(Relay)

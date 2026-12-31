@@ -1,0 +1,3 @@
+entry = "switches.pudding"
+exit = 0
+note = "D43: without local admission both methods are stuck behind their own gate; a block for each keeps them apart."

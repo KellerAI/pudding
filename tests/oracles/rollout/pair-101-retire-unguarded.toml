@@ -1,0 +1,8 @@
+entry = "step-retire-unguarded.pudding"
+flags = ["--start", "start-101.json"]
+exit = 1
+note = "Control for the 13 pairs: from 101 the guard is what stops retire from removing the endpoint in use."
+
+[[claim]]
+id = "Route.continuity"
+verdict = "Violated"

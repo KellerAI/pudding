@@ -1,0 +1,6 @@
+exit = 1
+note = "Access 34: an entity selector includes the static actions that the entity inherits."
+
+[[claim]]
+id = "Robot.inspect"
+verdict = "Conflicted"

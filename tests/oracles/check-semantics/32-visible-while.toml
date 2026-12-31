@@ -1,0 +1,6 @@
+exit = 1
+note = "check_semantics.py, query \"visible while impossible for invisible input\" (unsat). The viewer cannot make an invisible job visible, yet must reach the call to evaluate its guard."
+
+[[claim]]
+id = "Viewer.display"
+verdict = "Conflicted"

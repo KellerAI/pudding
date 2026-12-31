@@ -1,0 +1,14 @@
+# D44. The refusal that would excuse the forbidden call takes a guard that cannot be read.
+entity Vault:
+    private attribute ~secret(self) := opaque "Hidden"
+    private action burn():
+        pass
+
+entity Client:
+    action hidden(v: Vault):
+        rejects if v.~secret() or !v.~secret()
+        invokes v.burn()
+
+    action plain(v: Vault):
+        rejects if true
+        invokes v.burn()

@@ -1,0 +1,6 @@
+exit = 1
+note = "What advance promises for Job, StoredJob inherits and cannot keep together with its own promise."
+
+[[claim]]
+id = "StoredJob.advance"
+verdict = "Conflicted"

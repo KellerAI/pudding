@@ -1,0 +1,14 @@
+entity A:
+    attribute ~x(self) := opaque "X"
+    attribute ~y(self) := opaque "Y"
+    attribute ~both(self) := self.~x() and self.~y()
+    ensures ~s := !self.~both() if (first or new(self))
+    requires ~g := !self.~both()
+    closed action *:
+        action sx():
+            rejects if self.~y()
+            changes only self.~x()
+        action sy():
+            rejects if self.~x()
+            changes only self.~y()
+closes entity *(A)

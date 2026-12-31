@@ -1,0 +1,10 @@
+exit = 0
+note = "D54: bounds intersect, inherited ones and wildcards too."
+
+[[claim]]
+id = "sentOpen"
+verdict = "Satisfied"
+
+[[claim]]
+id = "shoutedOpen"
+verdict = "Satisfied"

@@ -1,0 +1,6 @@
+exit = 0
+note = "Q1/D14: a helper returning a clean agent keeps its own promise although the caller flags the agent before commit. A method guarantee applies at that invocation's exit only."
+
+[[claim]]
+id = "Factory.make#requires[1]"
+verdict = "Satisfied"

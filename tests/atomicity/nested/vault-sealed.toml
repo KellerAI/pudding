@@ -1,0 +1,6 @@
+exit = 0
+note = "D51: with every caller listed, a proof from committed entries covers them all."
+
+[[claim]]
+id = "Vault.inspect#requires[1]"
+verdict = "Satisfied"

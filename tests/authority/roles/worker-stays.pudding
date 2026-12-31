@@ -1,0 +1,12 @@
+uses Human as Worker
+
+abstract entity Worker:
+    attribute ~licensed(self) := opaque "Licensed"
+    action work():
+        changes nothing
+    ensures ~start := self.~licensed() if (first or new(self))
+
+entity Human(Worker):
+    closes action *
+
+requires ~allLicensed := for all Worker(w): w.~licensed()

@@ -1,0 +1,7 @@
+model Ops:
+    entity A:
+        attribute ~x(self) := opaque "X"
+        ensures ~s := !self.~x() if (first or new(self))
+        requires ~g := !self.~x()
+        closes action *
+closes entity *(Ops.A)

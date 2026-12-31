@@ -1,0 +1,57 @@
+# D45. While a state of Door holds for one robot, that robot may use private members of that door.
+# Everybody else here is foreign to Door. The block wins for `enter`.
+entity Robot:
+    action enter(d: Door):
+        accepts if d.~Trusted(self)
+        rejects if !d.~Trusted(self)
+        invokes d.unlock()
+    action force(d: Door):
+        accepts if d.~Trusted(self)
+        rejects if !d.~Trusted(self)
+        changes only d.~open()
+        invokes d.pry()
+        ensures d.~open()
+
+    # Another robot is trusted, or this one at another door.
+    action second(d: Door, r: Robot):
+        accepts if d.~Trusted(r)
+        rejects if !d.~Trusted(r)
+        invokes only d.unlock
+        invokes d.unlock()
+    action elsewhere(d: Door, e: Door):
+        accepts if e.~Trusted(self)
+        rejects if !e.~Trusted(self)
+        invokes only d.unlock
+        invokes d.unlock()
+
+    # It counts when the call is made.
+    action late(d: Door):
+        accepts if d.~Trusted(self)
+        rejects if !d.~Trusted(self)
+        invokes only d.revoke, Door.unlock
+        binds same: invokes d.revoke(self)
+        invokes same.unlock()
+    closes action *
+
+entity Door:
+    attribute ~open(self) := opaque "Open"
+    state ~Trusted(self, r: Robot):
+        permits r.* invokes self.unlock
+        permits r.* invokes self.pry
+    blocks Robot.enter invokes self.unlock
+    private action pry():
+        accepts if true
+        changes only self.~open()
+        ensures self.~open()
+    private action unlock():
+        accepts if true
+        changes only self.~open()
+        ensures self.~open()
+    action revoke(r: Robot) returns Door:
+        accepts if true
+        changes only self.~Trusted(r)
+        ensures !self.~Trusted(r)
+        returns some x: Door where x = self
+    closes action *
+
+requires ~staysShut := for all Door(d): !d.~open() if !new(d) and old(!d.~open())

@@ -1,0 +1,12 @@
+entity A:
+    attribute ~x(self) := opaque "X"
+    ensures ~s := !self.~x() if (first or new(self))
+    requires ~g := for all A(b): (!enters(b.~x())) if b != self and self.~x() and !first
+    blocks (* except self.*) invokes self.setX
+    closed * changes A.~x():
+        A.setX changes A.~x()
+    closed action *:
+        action setX():
+            changes only self.~x()
+        action m(o: A):
+            changes only o.~x()

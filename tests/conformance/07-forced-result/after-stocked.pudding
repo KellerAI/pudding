@@ -1,0 +1,8 @@
+entity Job:
+    pass
+
+entity Desk:
+    action pick() returns Job:
+        changes nothing
+
+ensures ~stocked := some Job

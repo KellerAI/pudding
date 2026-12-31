@@ -1,0 +1,5 @@
+guarded effect Ping(t: Tool)
+
+entity Tool:
+    permits self generates Ping(self)
+    requires ~alone := for all Tool(t): (never generated Ping(t)) if t != self

@@ -1,0 +1,7 @@
+exit = 0
+entry = "guarantee-on-arrival.pudding"
+flags = ["--start", "jobs-complete-none.json"]
+
+[[claim]]
+id = "Job.g"
+verdict = "Satisfied"

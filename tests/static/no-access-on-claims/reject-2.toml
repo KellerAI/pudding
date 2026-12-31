@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "private"
+note = "Q16: reject access modifiers on claims. Rejected side."

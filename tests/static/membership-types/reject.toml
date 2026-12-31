@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "type"
+note = "spec, Context and disambiguation: compatible element types for membership. Rejected side."

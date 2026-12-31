@@ -1,0 +1,3 @@
+command = ["witness", "reach", "Agent.repeats"]
+exit = 0
+note = "check_semantics.py, query \"flag again\" (sat). A successful flag on an already flagged, quarantined agent exists."

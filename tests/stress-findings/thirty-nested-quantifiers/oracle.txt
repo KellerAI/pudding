@@ -1,0 +1,4 @@
+deep: counterexample
+    start: Door#0
+6 starts, 6 worlds. {"scope":{"Door":2},"steps":2,"children":2,"depth":2,"complete":true}
+

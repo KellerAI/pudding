@@ -1,0 +1,6 @@
+exit = 1
+note = "D74: a frame bounds and permits nothing. Job has no action that completes it."
+
+[[claim]]
+id = "Clerk.finish"
+verdict = "Conflicted"

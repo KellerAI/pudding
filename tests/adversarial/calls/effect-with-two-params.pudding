@@ -1,0 +1,11 @@
+private effect Give(a: A, b: A):
+    permits A.m generates self
+    requires a != b
+entity A:
+    closed action *:
+        action m(b: A):
+            rejects if b = self
+            changes nothing
+            generates only Give(self, b)
+            generates Give(self, b)
+closes entity *(A)

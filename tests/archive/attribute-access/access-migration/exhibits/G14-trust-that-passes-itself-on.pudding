@@ -1,0 +1,11 @@
+# D45 with D50. `writes self` inside the state covers the state. A trusted robot can make any other robot
+# trusted, and its own trust is both condition and target of one rule.
+#: ask stage=4 Robot.go | writes | Door.Trusted = when
+#: rules stage=4 Door.Trusted#permits[1] permission-condition-write
+entity Robot:
+    action go():
+        pass
+
+entity Door:
+    state ~Trusted(self, r: Robot):
+        permits r.* writes self

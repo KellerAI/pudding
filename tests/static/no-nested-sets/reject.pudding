@@ -1,0 +1,6 @@
+entity Job:
+    pass
+
+entity Office:
+    action take(batch: Set[Set[Job]]):
+        pass

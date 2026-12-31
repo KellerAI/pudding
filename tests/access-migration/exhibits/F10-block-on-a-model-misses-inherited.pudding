@@ -1,0 +1,20 @@
+# The same cause with a prohibition. The block on everything in Bank does not cover open on a Safe.
+#: ask unknown methods of Robot | invokes | Bank.Safe.open = always
+#: ask unknown methods of Robot | invokes | Bank.Safe.lock = never
+#: ask collection_inherited=yes unknown methods of Robot | invokes | Bank.Safe.open = never
+# Reviewed: changed, answer 9. The block covers the effective instance surface, and no unrelated Box.
+#: ask stage=4 unknown methods of Robot | invokes | Bank.Safe.open = never
+#: ask stage=4 unknown methods of Robot | invokes | Bank.Safe.lock = never
+#: ask stage=4 unknown methods of Robot | invokes | Box.open = always
+entity Box:
+    action open():
+        pass
+
+model Bank:
+    blocks Robot invokes self
+    entity Safe(Box):
+        action lock():
+            pass
+
+entity Robot:
+    pass

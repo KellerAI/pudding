@@ -1,0 +1,6 @@
+exit = 0
+note = "The empty descendant seal does what final does."
+
+[[claim]]
+id = "Bank.Account.stays"
+verdict = "Satisfied"

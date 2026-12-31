@@ -1,0 +1,10 @@
+# Answer 14 with F16. A grant to a method covers its overrides. An unlisted heir may override push, and that
+# body is foreign to Queue, so it could use the grant. F16 keeps W3004 on this very rule.
+# The same rule for the listed heir is not redundant.
+#: rules stage=4 Queue#permits[1] W3004
+#: rules stage=4 w3004_override=suppress
+entity Queue:
+    private attribute ~empty(self) := opaque "Empty"
+    permits Queue.push writes self.~empty()
+    action push():
+        pass

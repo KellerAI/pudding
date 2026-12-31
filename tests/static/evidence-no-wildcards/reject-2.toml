@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "evidence"
+note = "spec, Context and disambiguation and Q16: only evidence requirements admit wildcard arguments or alternatives. Rejected side."

@@ -1,0 +1,16 @@
+entry = "lamps.pudding"
+flags = ["--world", "unlit.json"]
+exit = 1
+note = "D87: the promise is broken and cannot support the goal; the Box proof survives."
+
+[[claim]]
+id = "Lamp.on"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Lamp.shining"
+verdict = "Violated"
+
+[[claim]]
+id = "Box.shut"
+verdict = "Satisfied"

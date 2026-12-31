@@ -1,0 +1,6 @@
+exit = 1
+note = "pudding_states.approvals: \"separate projections fabricate approval\" (sat). Matching the person in one approval and the revision in another does not approve the pair."
+
+[[claim]]
+id = "Publication.approved"
+verdict = "Violated"

@@ -1,0 +1,7 @@
+entry = "real.pudding"
+exit = 1
+note = "D61, answer 2: the witness writes the slot of Bolt and none of Lock."
+
+[[claim]]
+id = "staysShut"
+verdict = "Violated"

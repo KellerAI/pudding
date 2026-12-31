@@ -1,0 +1,10 @@
+exit = 1
+note = "D15 changes the research answer. Between committed worlds an outer operation may clear the flag and release in one step, so a departure from quarantine need not start in AwaitingRelease. The hand translation took each method call as one step and reported unsat."
+
+[[claim]]
+id = "Agent.containment"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Agent.licensed"
+verdict = "Violated"

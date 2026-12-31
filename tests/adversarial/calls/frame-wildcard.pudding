@@ -1,0 +1,14 @@
+entity P:
+    closes action *
+entity Job:
+    attribute ~own(self, p: P) := opaque "Own"
+    closed action *:
+        action m(p: P):
+            changes only self.~own(*)
+            requires for all Job(j): for all P(q): j.~own(q) = old(j.~own(q)) if j != self
+        action k(p: P):
+            changes only self.~own(p)
+            requires for all P(q): self.~own(q) = old(self.~own(q)) if q != p
+        action z(p: P):
+            changes only self.~own(p)
+            requires for all P(q): self.~own(q) = old(self.~own(q))

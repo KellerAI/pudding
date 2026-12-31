@@ -1,0 +1,10 @@
+exit = 1
+note = "D43 and D61: the proof no longer holds, although the name says so. An unlisted method of T0 invokes m5, which returns with p1 false, and restores p1 before the commit. The proof returns in access-migration/controls/m5-blocked. Objects of Unrelated still are not the reason."
+
+[[claim]]
+id = "T0.c8"
+verdict = "Satisfied"
+
+[[claim]]
+id = "T0.m5#requires[1]"
+verdict = "Violated"

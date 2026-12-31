@@ -1,0 +1,6 @@
+exit = 1
+note = "Control: a single action that promises both is one step, as before D57."
+
+[[claim]]
+id = "Server.oneAtATime"
+verdict = "Violated"

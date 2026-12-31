@@ -1,0 +1,9 @@
+private effect Ping():
+    permits A.m generates self
+model M:
+    requires none := never generated Ping()
+    closes action *
+entity A:
+    closed action *:
+        action m():
+            generates Ping()

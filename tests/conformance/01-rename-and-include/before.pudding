@@ -1,0 +1,5 @@
+imports services as svc
+
+model Production:
+    includes svc.Store
+    includes svc.Reports

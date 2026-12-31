@@ -1,0 +1,12 @@
+entry = "lamps.pudding"
+flags = ["--world", "lit.json"]
+exit = 0
+note = "D87: observation and guarantee agree."
+
+[[claim]]
+id = "Lamp.shining"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Box.shut"
+verdict = "Satisfied"

@@ -1,0 +1,9 @@
+entity Base:
+    attribute ~w(self) := opaque "W"
+    action save():
+        accepts if true
+        changes only self.~w()
+        ensures self.~w()
+entity Sub(Base):
+    override action save():
+        rejects if self.~w()

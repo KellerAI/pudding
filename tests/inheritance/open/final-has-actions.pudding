@@ -1,0 +1,4 @@
+final entity Account:
+    attribute ~locked(self) := opaque "Locked"
+    ensures ~start := self.~locked() if (first or new(self))
+    requires ~stays := self.~locked()

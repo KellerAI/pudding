@@ -1,0 +1,10 @@
+exit = 1
+note = "D53: a delivery counts for its own payload."
+
+[[claim]]
+id = "Assistant.reply#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Assistant.reply#requires[2]"
+verdict = "Violated"

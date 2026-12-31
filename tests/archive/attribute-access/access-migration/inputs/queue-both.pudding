@@ -1,0 +1,14 @@
+entity Queue:
+    private attribute ~empty(self) := opaque "No elements"
+    blocks (* except Queue.push, Queue.pop, Queue.reset) writes self.~empty()
+
+    closed * writes Queue.~empty():
+        Queue.push writes Queue.~empty()
+        Queue.pop writes Queue.~empty()
+
+    action push():
+        pass
+    action pop():
+        pass
+    action reset():
+        pass

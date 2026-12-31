@@ -1,0 +1,6 @@
+exit = 1
+note = "What Storage says about itself binds Tape as well, whatever realization is chosen (D80)."
+
+[[claim]]
+id = "Tape.load"
+verdict = "Conflicted"

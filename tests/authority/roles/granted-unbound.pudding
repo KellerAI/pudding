@@ -1,0 +1,18 @@
+abstract entity Task:
+    permits Robot invokes self
+    abstract action prepare():
+        accepts if true
+    action describe():
+        accepts if true
+
+guarded entity Job(Task):
+    permits Robot invokes self
+    action work():
+        accepts if true
+    override action prepare():
+        pass
+
+entity Robot:
+    action go(j: Job):
+        accepts if true
+        invokes j.work()

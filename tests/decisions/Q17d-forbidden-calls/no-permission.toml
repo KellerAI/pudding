@@ -1,0 +1,7 @@
+exit = 1
+goals = 0
+note = "Q17d/D31: a promised call to a private method without permission is an infeasible contract, not invalid source."
+
+[[claim]]
+id = "Administrator.lock"
+verdict = "Conflicted"

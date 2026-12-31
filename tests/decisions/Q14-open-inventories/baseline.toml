@@ -1,0 +1,10 @@
+exit = 1
+note = "Q14/D25 with D43: a grant no longer keeps the unlisted methods of Vault out, so shut falls. audited rests on an inventory. access-migration/local/vault-blocks restricts with a block, and shut holds there."
+
+[[claim]]
+id = "Vault.shut"
+verdict = "Violated"
+
+[[claim]]
+id = "Vault.audited"
+verdict = "Satisfied"

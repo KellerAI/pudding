@@ -1,0 +1,2 @@
+exit = 0
+note = "A7: no object is a Job and nothing else, so advance is checked for StoredJob, which has it. It was inconclusive for ever."

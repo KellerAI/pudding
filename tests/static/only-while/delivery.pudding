@@ -1,0 +1,10 @@
+effect Sent():
+    pass
+entity Desk:
+    attribute ~open(self) := opaque "Desk is open"
+    action find() returns Desk:
+        returns some d: Desk where true
+    action ping():
+        pass
+    action send():
+        generates Sent() only while generated Sent()

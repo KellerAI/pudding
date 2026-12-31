@@ -1,0 +1,15 @@
+entity Server:
+    attribute ~online(self) := opaque "Serving traffic"
+
+    closed * changes Server.~online():
+        pass
+
+    ensures ~arrives := self.~online() if new(self)
+    requires ~isNever := !new(self)
+    requires ~noEntry := !enters(self.~online())
+    requires ~noEntryNegated := !enters(!self.~online())
+    requires ~noExit := !leaves(self.~online())
+    requires ~noExitNegated := !leaves(!self.~online())
+
+requires ~nobodyEnters := for all Server(s): !enters(s.~online())
+requires ~populationNeverStarts := !enters(some Server)

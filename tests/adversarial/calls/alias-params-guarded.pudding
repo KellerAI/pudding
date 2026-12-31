@@ -1,0 +1,9 @@
+entity Acc:
+    attribute ~hot(self) := opaque "Hot"
+    closed action *:
+        action swap(b: Acc):
+            rejects if b = self
+            changes only self.~hot(), b.~hot()
+            ensures self.~hot()
+            ensures !b.~hot()
+            requires for all Acc(c): c.~hot() = old(c.~hot()) if c != self and c != b

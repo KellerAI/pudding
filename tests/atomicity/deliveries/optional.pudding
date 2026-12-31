@@ -1,0 +1,30 @@
+# D53. A route that is only allowed proves neither a delivery nor its absence. Promising it does.
+effect Sent():
+    permits Desk.may generates self
+    permits Desk.promised generates self
+    permits Desk.excluded generates self
+
+entity Desk:
+    closed action *:
+        action may():
+            accepts if true
+            requires generated Sent()
+            requires !generated Sent()
+
+        action promised():
+            accepts if true
+            ensures generated Sent()
+            requires generated Sent()
+
+        action excluded():
+            accepts if true
+            ensures !generated Sent()
+            requires !generated Sent()
+
+        action through():
+            accepts if true
+            invokes self.promised()
+            invokes self.excluded()
+            requires generated Sent()
+
+closes entity *(Desk)

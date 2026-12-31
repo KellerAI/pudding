@@ -1,0 +1,10 @@
+entity Ticket:
+    attribute ~paid(self) := opaque "Payment settled"
+
+entity BoxOffice:
+    closed method *:
+        method admit(batch: Set[Ticket]) returns Set[Ticket]:
+            changes nothing
+            returns all Ticket(t) where batch contains t and t.~paid()
+            requires for all Ticket(t):
+                (result contains t) = ((batch contains t) and t.~paid())

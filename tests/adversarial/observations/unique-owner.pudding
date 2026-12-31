@@ -1,0 +1,7 @@
+entity Principal:
+    pass
+entity Job:
+    attribute ~ownedBy(self, p: Principal) := opaque "Owner"
+    requires ~owned := for some unique Principal(p): self.~ownedBy(p)
+    requires ~some1 := for some Principal(p): self.~ownedBy(p)
+    requires ~few := for all Principal(p): for all Principal(q): p = q if self.~ownedBy(p) and self.~ownedBy(q)

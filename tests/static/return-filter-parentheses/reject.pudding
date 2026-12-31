@@ -1,0 +1,7 @@
+entity Job:
+    attribute done(self) := opaque "Done"
+    attribute late(self) := opaque "Late"
+
+entity Office:
+    action pick(j: Job) returns Job:
+        returns some k: Job where k.done() if k.late() if j.late()

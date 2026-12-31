@@ -1,0 +1,23 @@
+# D50. One wide grant for flags also delegates the independent state that conditions a second,
+# deliberately narrow grant. The robot can trust itself. At stage 1 it could not.
+#: ask Robot.go | writes | Door.Trusted = always
+#: ask stage=1 Robot.go | writes | Door.Trusted = never
+#: ask Robot.go | invokes | Door.unlock = when
+#: rules
+# Reviewed: the access stays, and the dependency is reported.
+#: ask stage=4 Robot.go | writes | Door.Trusted = always
+#: ask stage=4 Robot.go | invokes | Door.unlock = when
+#: rules stage=4 Door.Trusted#permits[1] permission-condition-write
+entity Robot:
+    action go(d: Door):
+        pass
+
+guarded entity Door:
+    attribute ~lamp(self) := opaque "Lamp"
+    permits Robot writes self
+
+    private action unlock():
+        pass
+
+    state ~Trusted(self):
+        permits Robot invokes self.unlock

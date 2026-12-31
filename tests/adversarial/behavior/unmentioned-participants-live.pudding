@@ -1,0 +1,21 @@
+# Temporal claims speak of boundaries where their participants are live, mentioned or not.
+entity Kept:
+    attribute p(self) := opaque "P"
+    # Whoever has p keeps it. The start without anybody is no boundary of theirs.
+    requires reached := reachable (for all Kept(x): !x.p())
+    requires reachedToo := !(always (for some Kept(x): x.p()))
+closes entity *(Kept)
+
+entity Lamp:
+    attribute ~on(self) := opaque "On"
+    attribute ~loose(self) := opaque "Loose"
+    ensures ~fresh := self.~on() if (first or new(self))
+    ensures ~tight := !self.~loose() if (first or new(self))
+    # True, but only because no lamp is ever loose, which the proof does not find out by itself.
+    requires lit := always (for some Lamp(x): x.~on())
+    requires ~litToo := for all Lamp(y): (never (for all Lamp(x): !x.~on()))
+    closes action *
+    action drop():
+        rejects if !self.~loose()
+        changes only self.~on()
+closes entity *(Lamp)

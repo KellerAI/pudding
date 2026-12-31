@@ -1,0 +1,18 @@
+# Answer 12. The rule speaks for the method that declares it: its own calls and calls to it.
+#: rules stage=4 Store.close#permits[1] ISSUER, Store.take#permits[1] PRIVATE, Client.pry#permits[1] ineffective-grant
+entity Client:
+    action run():
+        permits Client.run invokes Store.save
+    action pry():
+        permits Client.pry writes Store.~stock()
+
+entity Store:
+    attribute ~stock(self) := opaque "Stock"
+    guarded action save():
+        pass
+    private action erase():
+        pass
+    action take():
+        permits self.take invokes self.erase
+    action close():
+        permits Client invokes self.save

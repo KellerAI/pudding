@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "self"
+note = "spec, Context and disambiguation: self occurs once at the start of instance attributes and states. Rejected side."

@@ -1,0 +1,18 @@
+guarded effect Ping(t: Tool)
+
+abstract entity Tool:
+    permits self generates Ping(self)
+    requires ~alone := for all Tool(t): (never generated Ping(t)) if t != self
+    abstract action fire():
+        generates Ping(self)
+    closes action *
+
+entity Drill(Tool):
+    override action fire():
+        pass
+
+entity Saw(Tool):
+    override action fire():
+        pass
+
+closes entity *(Tool)

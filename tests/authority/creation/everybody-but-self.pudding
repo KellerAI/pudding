@@ -1,0 +1,13 @@
+entity Key:
+    state ~Lost(self):
+        blocks (* except self) creates self
+    requires ~healthy := !self.~Lost() if new(self)
+    closes action *
+
+entity Desk:
+    action issue() returns Key:
+        never invokes *
+        changes only new(result)
+        ensures new(result)
+
+closes entity *(Key)

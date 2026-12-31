@@ -1,0 +1,6 @@
+exit = 1
+note = "The control. The realized fact is within reach of close, also on another latch."
+
+[[claim]]
+id = "Latch.service"
+verdict = "Violated"

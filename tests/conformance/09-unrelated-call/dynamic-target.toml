@@ -1,0 +1,7 @@
+exit = 1
+goals = 0
+note = "Conformance row 9: the second target is chosen by the caller of submit. When other is the same object as auth, the reset call falls inside the scope. Receivers fix identity through aliases, so the bound and the promise collide on that input."
+
+[[claim]]
+id = "Portal.submit"
+verdict = "Conflicted"

@@ -1,0 +1,15 @@
+# Robot is not declared inside Box. It reads an unmarked flag as everybody does. pd (d15be36) reports the exception as
+# ineffective, "admitted as declared inside", because an heir is behind a gate. Take `guarded` away and it is silent.
+#: rules stage=4 Box#permits[1] ineffective-grant
+#: rules stage=4 exception_open=anyone Box#permits[1] ineffective-exception, Box#permits[1] ineffective-grant
+#: ask stage=4 Robot.go | reads | Box.flag = always
+#: ask stage=4 Robot.go | reads | Bank.Safe.flag = never
+entity Box:
+    permits (* except Robot) reads self.~flag
+    attribute ~flag(self) := opaque "Flag"
+guarded model Bank:
+    entity Safe(Box):
+        pass
+entity Robot:
+    action go():
+        pass

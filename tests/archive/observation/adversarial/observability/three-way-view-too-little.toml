@@ -1,0 +1,6 @@
+exit = 1
+note = "Generated. The definition sets only the fourth world apart; the other three share no answer."
+
+[[claim]]
+id = "Dispatcher.choose"
+verdict = "Conflicted"

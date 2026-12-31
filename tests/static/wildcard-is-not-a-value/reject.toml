@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "*"
+note = "spec, Context and disambiguation: * is a pattern, never a value. Rejected side."

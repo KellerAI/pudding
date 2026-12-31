@@ -1,0 +1,10 @@
+exit = 1
+goals = 1
+
+[[claim]]
+id = "A.g"
+verdict = "Unsupported"
+
+[[claim]]
+id = "A.m"
+verdict = "Conflicted"

@@ -1,0 +1,22 @@
+[package]
+name = "pd"
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+
+[dependencies]
+pudding-util = { path = "../pudding-util" }
+pudding-syntax = { path = "../pudding-syntax" }
+pudding-sema = { path = "../pudding-sema" }
+pudding-smt = { path = "../pudding-smt" }
+pudding-verify = { path = "../pudding-verify" }
+pudding-evidence = { path = "../pudding-evidence" }
+
+[lib]
+name = "pudding_cli"
+path = "src/lib.rs"
+
+# The package keeps its short name, so that `-p pd` and the directory stay; what users run is `pudding`.
+[[bin]]
+name = "pudding"
+path = "src/main.rs"

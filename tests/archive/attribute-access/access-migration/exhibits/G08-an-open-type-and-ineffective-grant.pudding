@@ -1,0 +1,10 @@
+# "Provably zero contribution". Nothing listed has a gate, but the type is open: an heir may add a guarded
+# attribute that this very grant opens (F06). Is the grant provably useless?
+#: rules stage=4
+#: rules stage=4 ineffective_unlisted=warn Account#permits[1] ineffective-grant
+entity Auditor:
+    pass
+
+entity Account:
+    attribute ~balance(self) := opaque "Balance"
+    permits Auditor reads self

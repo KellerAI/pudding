@@ -1,0 +1,2 @@
+exit = 2
+note = "check_inheritance.py: a view follows from its inputs, so no frame may name it."

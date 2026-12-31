@@ -1,0 +1,3 @@
+entity Outer:
+    model Inner:
+        pass

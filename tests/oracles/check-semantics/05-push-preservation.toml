@@ -1,0 +1,6 @@
+exit = 0
+note = "check_semantics.py, query \"push preservation violation\" (unsat). With push as the only writer the goal is preserved."
+
+[[claim]]
+id = "Queue.consistent"
+verdict = "Satisfied"

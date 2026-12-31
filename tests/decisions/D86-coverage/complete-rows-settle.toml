@@ -1,0 +1,8 @@
+entry = "at-most-one.pudding"
+flags = ["--world", "jobs-partial.json"]
+exit = 0
+note = "D86: a complete relation has no further true rows, even for jobs that are not listed."
+
+[[claim]]
+id = "atMostOne"
+verdict = "Satisfied"

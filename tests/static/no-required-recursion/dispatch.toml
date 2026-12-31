@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "actions that `next.handle()` can reach"
+note = "D60, issue 17: a cycle through one of the actions that a call may be dispatched to."

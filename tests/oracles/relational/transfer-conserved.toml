@@ -1,0 +1,6 @@
+exit = 0
+note = "pudding_states.hidden_outcomes: \"transfer gap must be accounted for\" (unsat). With conservation the right is always somewhere."
+
+[[claim]]
+id = "Right.held"
+verdict = "Satisfied"

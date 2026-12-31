@@ -1,0 +1,3 @@
+exit = 2
+error_contains = "private"
+note = "Q17d/D31: an administrator issuing itself the missing private grant has written invalid source."

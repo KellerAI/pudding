@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "argument"
+note = "spec, Context and disambiguation: reject parameter count mismatches. Rejected side."

@@ -1,0 +1,3 @@
+entity Office:
+    attribute run(self) := opaque "Runs"
+    attribute run(self) := opaque "Runs again"

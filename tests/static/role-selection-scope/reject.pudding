@@ -1,0 +1,8 @@
+abstract entity Store:
+    pass
+
+entity Disk(Store):
+    pass
+
+entity Office:
+    requires implementation Store

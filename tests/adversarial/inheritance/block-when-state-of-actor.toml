@@ -1,0 +1,7 @@
+exit = 1
+goals = 1
+note = "True and not proved. The block now stands on the call of setX and not on the change: whoever is Off may not call it, and every Clerk is Off. The induction follows calls inside a step without asking whether their conditions can hold, so it lets poke reach setX. Was Satisfied while the block was on the write itself. See docs/limitations.md, Known gaps."
+
+[[claim]]
+id = "Job.g"
+verdict = "Unsupported"

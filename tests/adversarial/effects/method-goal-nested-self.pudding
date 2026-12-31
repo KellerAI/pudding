@@ -1,0 +1,7 @@
+entity Tool:
+    attribute ~hit(self) := opaque "Hit"
+    closed action *:
+        action fire(o: Tool):
+            changes only self.~hit(), o.~hit()
+            requires for all Tool(x): x.~hit() = old(x.~hit()) if x != self and x != o
+closes entity *(Tool)

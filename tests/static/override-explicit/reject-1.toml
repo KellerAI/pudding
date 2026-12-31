@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "override"
+note = "spec, Context and disambiguation and spec, Overriding a contract: duplicate slots need an explicit override. Rejected side."

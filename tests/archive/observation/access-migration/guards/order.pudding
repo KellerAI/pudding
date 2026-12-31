@@ -1,0 +1,36 @@
+# D44, decision 6. Which guards are looked at, and what each one takes.
+entity Vault:
+    private attribute ~secret(self) := opaque "Hidden"
+    attribute ~shut(self) := opaque "Shut"
+
+entity Client:
+    # It refuses before the second guard: no conflict, and no success either.
+    action split(v: Vault):
+        rejects if true
+        rejects if v.~secret()
+
+    # The first guard does not end every invocation.
+    action later(v: Vault):
+        rejects if v.~shut()
+        rejects if v.~secret()
+
+    # Never evaluated either: whatever gets past the first is refused by the second.
+    action both(v: Vault):
+        rejects if v.~shut()
+        rejects if !v.~shut()
+        rejects if v.~secret()
+
+    # A constant answer takes every read that the guard mentions.
+    action combined(v: Vault):
+        rejects if true or v.~secret()
+
+    action reversed(v: Vault):
+        rejects if v.~secret() and false
+
+    action hidden(v: Vault):
+        rejects if v.~secret()
+        rejects if true
+
+    # Without a vault there is nothing to look at.
+    action search():
+        rejects if for some Vault(v): v.~secret()

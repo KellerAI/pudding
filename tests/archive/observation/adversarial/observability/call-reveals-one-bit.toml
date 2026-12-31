@@ -1,0 +1,2 @@
+exit = 0
+note = "After the call either north is closed, and south and west are legal, or it is open, and north is legal."

@@ -1,0 +1,16 @@
+entity Job:
+    attribute ~completed(self) := opaque "Work completed"
+
+    closes action *
+
+entity Clerk:
+    closes action *
+
+    action finish(j: Job):
+        accepts if !j.~completed()
+        rejects if j.~completed()
+        changes only j.~completed()
+        ensures j.~completed()
+
+closes entity *(Job)
+closes entity *(Clerk)

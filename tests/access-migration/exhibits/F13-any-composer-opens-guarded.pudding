@@ -1,0 +1,24 @@
+# D41. Rogue asks nobody. Including two systems is enough to open a guarded method of one to the
+# other, and to forbid an interaction that both of them rely on.
+#: ask Analytics.run | invokes | Payments.summary = always
+#: ask Analytics.run | invokes | Payments.pay = never
+#: rules
+# Reviewed: confirmed, answer 13.
+#: ask stage=4 Analytics.run | invokes | Payments.summary = always
+#: ask stage=4 Analytics.run | invokes | Payments.pay = never
+#: rules stage=4
+model Analytics:
+    action run():
+        pass
+
+model Payments:
+    guarded action summary():
+        pass
+    action pay():
+        pass
+
+model Rogue:
+    includes Analytics
+    includes Payments
+    permits Analytics invokes Payments.summary
+    blocks Analytics invokes Payments.pay

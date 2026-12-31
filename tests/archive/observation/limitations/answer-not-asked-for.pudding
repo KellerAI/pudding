@@ -1,0 +1,14 @@
+closed enum Answer: Yes, No
+
+entity Record:
+    private attribute ~sealed(self) := opaque "Sealed"
+    permits Record.ask reads self.~sealed()
+
+    action ask() returns Answer:
+        changes nothing
+        ensures (result = Answer.Yes) = self.~sealed()
+
+entity Clerk:
+    action decide(r: Record) returns Answer:
+        changes nothing
+        ensures (result = Answer.Yes) = r.~sealed()

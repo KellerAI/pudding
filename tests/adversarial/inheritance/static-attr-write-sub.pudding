@@ -1,0 +1,7 @@
+entity J:
+    static attribute ~halt() := opaque "Halt"
+    ensures ~s := !J.~halt() if first
+    requires ~g := !J.~halt()
+    closes action *
+entity K(J):
+    pass

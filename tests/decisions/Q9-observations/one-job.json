@@ -1,0 +1,8 @@
+{
+  "entities": {
+    "Job": {"instances": ["j1"], "coverage": "partial"}
+  },
+  "relations": {},
+  "observed_at": "2026-12-29T00:00:00Z",
+  "provenance": "test corpus"
+}

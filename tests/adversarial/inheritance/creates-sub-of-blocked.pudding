@@ -1,0 +1,11 @@
+entity Base:
+    attribute ~x(self) := opaque "X"
+    ensures ~s := !self.~x() if first
+    requires ~g := !self.~x()
+    closes action *
+    closed * changes Base.~x():
+        pass
+entity Sub(Base):
+    pass
+blocks * creates Base
+closes entity *(Base)

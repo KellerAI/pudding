@@ -1,0 +1,10 @@
+entity Event:
+    attribute precedes(self, e: Event) := opaque "Happened before"
+
+    ensures irreflexive := !self.precedes(self)
+    ensures ~transitive :=
+        for all Event(b):
+            for all Event(c): self.precedes(c) if (self.precedes(b) and b.precedes(c))
+    ensures ~alwaysLater := for some Event(b): self.precedes(b)
+
+requires ~noEvents := !(some Event)

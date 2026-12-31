@@ -1,0 +1,12 @@
+entity Latch:
+    attribute heavy(self) := opaque "Heavy"
+    attribute ~shut(self) := opaque "Shut"
+    ensures ~start := !self.~shut() if (first or new(self))
+
+    action close():
+        accepts if !self.heavy()
+        rejects if self.heavy()
+        changes only self.~shut()
+        ensures self.~shut()
+
+requires ~each := for all Latch(l): reachable l.~shut()

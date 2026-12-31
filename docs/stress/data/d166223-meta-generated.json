@@ -1,0 +1,194 @@
+{
+  "cases": 299,
+  "runs": 6388,
+  "seconds": 848,
+  "applied": {
+    "fmt": 298,
+    "rename": 298,
+    "reorder": 298,
+    "scope": 298,
+    "seed": 894,
+    "split": 298,
+    "steps": 298,
+    "unlisted-writer": 125,
+    "unrelated-attribute": 293,
+    "unrelated-entity": 294,
+    "unrelated-method": 293,
+    "without": 167
+  },
+  "skipped": {
+    "unlisted-writer": 9,
+    "unrelated-attribute": 5,
+    "unrelated-entity": 4,
+    "unrelated-method": 5
+  },
+  "kinds": {
+    "critical: scope-flip": 1,
+    "medium: no-report": 1,
+    "medium: unrelated-entity-unstable": 1,
+    "medium: unrelated-method-rejected": 15,
+    "medium: unrelated-method-unstable": 2
+  },
+  "findings": [
+    {
+      "case": "seed 500014",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-rejected",
+      "claim": "",
+      "detail": "E1021 `T1` closes its method list, so `T1` cannot add `unrelatedStep`"
+    },
+    {
+      "case": "seed 500037",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-rejected",
+      "claim": "",
+      "detail": "E1021 `T1` closes its method list, so `T1` cannot add `unrelatedStep`"
+    },
+    {
+      "case": "seed 500039",
+      "change": "unrelated-entity",
+      "severity": "medium",
+      "kind": "unrelated-entity-unstable",
+      "claim": "T0.m5#requires | requires self.~p1() and a4 = a4",
+      "detail": "Satisfied became Unsupported"
+    },
+    {
+      "case": "seed 500050",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-rejected",
+      "claim": "",
+      "detail": "E1021 `T1` closes its method list, so `T1` cannot add `unrelatedStep`"
+    },
+    {
+      "case": "seed 500057",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-unstable",
+      "claim": "check feasibility",
+      "detail": "passed became inconclusive"
+    },
+    {
+      "case": "seed 500059",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-rejected",
+      "claim": "",
+      "detail": "E1021 `T1` closes its method list, so `T1` cannot add `unrelatedStep`"
+    },
+    {
+      "case": "seed 500075",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-rejected",
+      "claim": "",
+      "detail": "E1021 `T0` closes its method list, so `T1` cannot add `unrelatedStep`"
+    },
+    {
+      "case": "seed 500113",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-rejected",
+      "claim": "",
+      "detail": "E1021 `T1` closes its method list, so `T1` cannot add `unrelatedStep`"
+    },
+    {
+      "case": "seed 500114",
+      "change": "",
+      "severity": "medium",
+      "kind": "no-report",
+      "claim": "",
+      "detail": "timeout"
+    },
+    {
+      "case": "seed 500130",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-rejected",
+      "claim": "",
+      "detail": "E1021 `T1` closes its method list, so `T1` cannot add `unrelatedStep`"
+    },
+    {
+      "case": "seed 500137",
+      "change": "--scope 4",
+      "severity": "critical",
+      "kind": "scope-flip",
+      "claim": "T2.m7 | T2.m7 can finish for every input it accepts",
+      "detail": "Conflicted became "
+    },
+    {
+      "case": "seed 500160",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-rejected",
+      "claim": "",
+      "detail": "E1021 `T1` closes its method list, so `T1` cannot add `unrelatedStep`"
+    },
+    {
+      "case": "seed 500166",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-rejected",
+      "claim": "",
+      "detail": "E1021 `T1` closes its method list, so `T1` cannot add `unrelatedStep`"
+    },
+    {
+      "case": "seed 500183",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-rejected",
+      "claim": "",
+      "detail": "E1021 `T1` closes its method list, so `T1` cannot add `unrelatedStep`"
+    },
+    {
+      "case": "seed 500215",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-rejected",
+      "claim": "",
+      "detail": "E1021 `T1` closes its method list, so `T1` cannot add `unrelatedStep`"
+    },
+    {
+      "case": "seed 500220",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-unstable",
+      "claim": "c16 | requires for all T1(x15): sometime (x15 = x15)",
+      "detail": "Unsupported became Satisfied"
+    },
+    {
+      "case": "seed 500221",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-rejected",
+      "claim": "",
+      "detail": "E1021 `T1` closes its method list, so `T1` cannot add `unrelatedStep`"
+    },
+    {
+      "case": "seed 500234",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-rejected",
+      "claim": "",
+      "detail": "E1021 `T0` closes its method list, so `T1` cannot add `unrelatedStep`"
+    },
+    {
+      "case": "seed 500256",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-rejected",
+      "claim": "",
+      "detail": "E1021 `T0` closes its method list, so `T1` cannot add `unrelatedStep`"
+    },
+    {
+      "case": "seed 500257",
+      "change": "unrelated-method",
+      "severity": "medium",
+      "kind": "unrelated-method-rejected",
+      "claim": "",
+      "detail": "E1021 `T1` closes its method list, so `T1` cannot add `unrelatedStep`"
+    }
+  ]
+}

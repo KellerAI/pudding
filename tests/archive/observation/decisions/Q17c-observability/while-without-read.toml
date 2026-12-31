@@ -1,0 +1,3 @@
+exit = 0
+goals = 0
+note = "Q17c/D30: a guarantee establishes the while condition. Guard.go needs no read authority on the private flag, because while implies no runtime read."

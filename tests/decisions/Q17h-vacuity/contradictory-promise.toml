@@ -1,0 +1,14 @@
+exit = 1
+note = "Q17h/D35: the impossible success is reported once as Conflicted. The goals would hold only because no success exists, so neither is established."
+
+[[claim]]
+id = "Door.toggle"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Door.toggle#requires[1]"
+verdict = "Unsupported"
+
+[[claim]]
+id = "Door.toggle#requires[2]"
+verdict = "Unsupported"

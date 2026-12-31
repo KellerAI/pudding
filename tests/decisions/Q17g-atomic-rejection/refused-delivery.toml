@@ -1,0 +1,6 @@
+exit = 0
+note = "Q17g/D34: rejection leaves no delivery, so mail for a job that is not ok is never delivered."
+
+[[claim]]
+id = "noFailedMail"
+verdict = "Satisfied"

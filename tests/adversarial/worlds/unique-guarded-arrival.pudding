@@ -1,0 +1,6 @@
+entity Job:
+    attribute lead(self) := opaque "Lead"
+    ensures ~s := (for some unique Job(j): j.lead()) if first
+    ensures ~a := !self.lead() if new(self)
+    requires ~g := for some unique Job(j): j.lead()
+    closes action *

@@ -1,0 +1,5 @@
+entity A:
+    attribute ~w(self) := opaque "W"
+    ensures ~c1 := self.~w()
+    ensures ~c2 := !self.~w()
+    requires ~g := false if self.~w()

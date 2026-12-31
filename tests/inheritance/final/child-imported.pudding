@@ -1,0 +1,4 @@
+imports bank as b
+
+entity Partner(b.Bank.Account):
+    pass

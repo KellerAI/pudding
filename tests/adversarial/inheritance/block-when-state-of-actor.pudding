@@ -1,0 +1,18 @@
+entity Clerk:
+    attribute ~on(self) := opaque "On"
+    state ~Off(self) where !self.~on():
+        blocks self invokes Job.setX
+    ensures ~k := !self.~on()
+    closed action *:
+        action poke(j: Job):
+            changes only j.~x()
+closes entity *(Clerk)
+entity Job:
+    attribute ~x(self) := opaque "X"
+    permits Clerk.* invokes self.setX
+    ensures ~s := !self.~x() if (first or new(self))
+    requires ~g := !self.~x()
+    closed action *:
+        private action setX():
+            changes only self.~x()
+closes entity *(Job)

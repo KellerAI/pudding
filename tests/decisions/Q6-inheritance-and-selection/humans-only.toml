@@ -1,0 +1,6 @@
+exit = 0
+note = "Q6/D18: with the family sealed at one licensed kind the same query holds. The seal fixes types, not population size."
+
+[[claim]]
+id = "allLicensed"
+verdict = "Satisfied"

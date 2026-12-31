@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "owner"
+note = "spec, Context and disambiguation: a given read takes none. Rejected side."

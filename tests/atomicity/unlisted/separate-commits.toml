@@ -1,0 +1,14 @@
+exit = 0
+note = "D52: the same calls as commits of their own. Listing the actions of Clerk removes the unknown caller; the constraint removes the outside one."
+
+[[claim]]
+id = "Agent.containment"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Agent.licensed"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Agent.release.awaiting"
+verdict = "Satisfied"

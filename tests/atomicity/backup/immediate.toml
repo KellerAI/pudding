@@ -1,0 +1,22 @@
+exit = 1
+note = "D58: nothing comes between the arms, the backup's `old` is the world that refused the primary, and the caller may have changed it before."
+
+[[claim]]
+id = "Parcel.look#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Parcel.look#requires[2]"
+verdict = "Violated"
+
+[[claim]]
+id = "Parcel.again#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Parcel.again#requires[2]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Parcel.again"
+verdict = "Unsupported"

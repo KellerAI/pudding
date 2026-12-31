@@ -1,0 +1,15 @@
+# D51. As vault-goal, but the promise is a guarantee: the call that has to be made has no successful return.
+entity Vault:
+    attribute ~locked(self) := opaque "Vault is locked"
+    ensures ~secure := self.~locked()
+
+    action inspect():
+        accepts if true
+        changes nothing
+        ensures self.~locked()
+
+    action deposit():
+        accepts if true
+        changes only self.~locked()
+        invokes self.inspect() while !self.~locked()
+        ensures self.~locked()

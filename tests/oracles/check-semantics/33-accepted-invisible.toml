@@ -1,0 +1,6 @@
+exit = 0
+note = "check_semantics.py, query \"accepted invisible result\" (unsat). Every displayed job is visible."
+
+[[claim]]
+id = "Viewer.display#requires[1]"
+verdict = "Satisfied"

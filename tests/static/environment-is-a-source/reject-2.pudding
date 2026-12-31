@@ -1,0 +1,10 @@
+entity Door:
+    attribute ~open(self) := opaque "Door is open"
+    closed * changes Door.~open():
+        environment changes Door.~open()
+
+    private action shut():
+        changes only self.~open()
+
+entity Clerk:
+    pass

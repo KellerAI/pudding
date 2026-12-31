@@ -1,0 +1,8 @@
+entity Tag:
+    closes action *
+entity Job:
+    attribute ~has(self, t: Tag) := opaque "Tag"
+    ensures ~s := (for all Tag(t): !self.~has(t)) if first
+    requires ~g := for all Tag(t): !self.~has(t)
+    closes action *
+blocks * creates Job

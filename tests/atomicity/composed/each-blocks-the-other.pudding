@@ -1,0 +1,22 @@
+# Whoever sets one flag can no longer set the other, not even later in the same operation: guards are read
+# in the world in which the call is made.
+entity Server:
+    attribute ~primary(self) := opaque "This server is the primary."
+    attribute ~draining(self) := opaque "This server is draining."
+
+    ensures ~fresh := (!self.~primary() and !self.~draining()) if (first or new(self))
+
+    requires ~oneAtATime := !(enters(self.~primary()) and enters(self.~draining()))
+    requires ~notBoth := !(self.~primary() and self.~draining())
+
+    closes action *
+
+    action promote():
+        changes only self.~primary()
+        rejects if self.~draining()
+        ensures self.~primary()
+
+    action drain():
+        changes only self.~draining()
+        rejects if self.~primary()
+        ensures self.~draining()

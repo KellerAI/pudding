@@ -1,0 +1,23 @@
+closed enum Bit: Yes, No
+entity Map:
+    private attribute ~north(self) := opaque "North is closed"
+    permits Map.ask reads self.~north()
+    closes action *
+
+    action ask() returns Bit:
+        changes nothing
+        never invokes *
+        ensures (result = Bit.Yes) = self.~north()
+
+entity Dispatcher:
+    attribute ~flag(self) := opaque "Raised before the call"
+    closes action *
+
+    action choose(m: Map) returns Bit:
+        changes only self.~flag()
+        binds told: invokes m.ask() while self.~flag()
+        ensures (result = Bit.Yes) = m.~north()
+
+closes entity *(Map)
+closes entity *(Dispatcher)
+ensures ~seed := (some Map and some Dispatcher) if first

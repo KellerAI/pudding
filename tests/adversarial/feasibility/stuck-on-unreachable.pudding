@@ -1,0 +1,11 @@
+entity A:
+    attribute ~x(self) := opaque "X"
+    ensures ~s := !self.~x() if (first or new(self))
+    requires ~g := !self.~x()
+    closed * changes A.~x():
+        pass
+    closed action *:
+        action m():
+            changes nothing
+            ensures !old(self.~x())
+closes entity *(A)

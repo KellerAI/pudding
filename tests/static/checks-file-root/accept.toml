@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Context and disambiguation and spec, Evidence and assumptions: checks R without P is file-root. Well-formed side."

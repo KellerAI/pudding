@@ -1,0 +1,6 @@
+exit = 1
+note = "Every admitted world has at least four items; three are searched."
+
+[[claim]]
+id = "lacking"
+verdict = "Unsupported"

@@ -1,0 +1,7 @@
+goals = 0
+exit = 1
+note = "pudding_states.hidden_outcomes: \"lost acknowledgement prevents a uniform decision\" (unsat). The two worlds look identical to the sender and need opposite choices (D30)."
+
+[[claim]]
+id = "Sender.decide"
+verdict = "Conflicted"

@@ -1,0 +1,19 @@
+entity Person:
+    closes action *
+
+    action tell():
+        changes nothing
+        never invokes *
+
+entity Job:
+    private attribute ~ownerIs(self, p: Person) := opaque "Owner"
+    given ~owner: some unique Person(p) where self.~ownerIs(p)
+    ensures ~owned := for some unique Person(p): self.~ownerIs(p)
+    closes action *
+
+    action notify():
+        changes nothing
+        invokes self.~owner.tell()
+
+closes entity *(Person)
+closes entity *(Job)

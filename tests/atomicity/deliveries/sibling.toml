@@ -1,0 +1,10 @@
+exit = 1
+note = "D53: review returned before anything was persisted; reply returned after."
+
+[[claim]]
+id = "Assistant.review#requires[1]"
+verdict = "Violated"
+
+[[claim]]
+id = "Assistant.reply#requires[1]"
+verdict = "Violated"

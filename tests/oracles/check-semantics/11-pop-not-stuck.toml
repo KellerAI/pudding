@@ -1,0 +1,2 @@
+exit = 0
+note = "check_semantics.py, query \"pop stuck enabled input\" (unsat). Every enabled input has a legal exit, so pop is feasible and the check passes. Same model as the previous query; this case pins that no feasibility conflict is reported."

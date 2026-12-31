@@ -1,0 +1,4 @@
+stage = 2
+entry = "key-open.pudding"
+exit = 0
+note = "Decision 2: without the block they are read locally."

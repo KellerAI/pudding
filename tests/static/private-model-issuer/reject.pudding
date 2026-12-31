@@ -1,0 +1,6 @@
+private model Vault:
+    action open():
+        pass
+
+entity Robot:
+    permits self invokes Vault

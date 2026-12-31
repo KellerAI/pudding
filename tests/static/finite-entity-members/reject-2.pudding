@@ -1,0 +1,3 @@
+finite entity Site:
+    action visit():
+        pass

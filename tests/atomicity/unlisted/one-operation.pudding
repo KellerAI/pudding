@@ -1,0 +1,30 @@
+# D52. An undeclared action of Clerk may clear the flag and release the agent before anything is committed. The
+# guard of release reads the moment in which release begins.
+entity Agent:
+    attribute ~flagged(self) := opaque "Active flag"
+    attribute ~held(self) := opaque "In quarantine"
+
+    ensures ~cleanStart := (!self.~flagged() and !self.~held()) if (first or new(self))
+    requires ~containment := self.~held() if self.~flagged()
+    # What release guarantees, seen from its own entry.
+    requires ~licensed := (old(self.~held()) and !old(self.~flagged())) if leaves(self.~held())
+
+    closed action *:
+        action flag():
+            changes only self.~flagged(), self.~held()
+            ensures self.~flagged() and self.~held()
+        action clearFlag():
+            changes only self.~flagged()
+            ensures !self.~flagged()
+        action release():
+            rejects if self.~flagged() or !self.~held()
+            changes only self.~held()
+            ensures !self.~held()
+            requires ~awaiting := old(self.~held()) and !old(self.~flagged())
+
+entity Clerk:
+    static action open():
+        pass
+
+closes entity *(Agent)
+blocks environment invokes Agent.*

@@ -1,0 +1,10 @@
+exit = 1
+note = "pudding_states.ownership: \"positive edge admits extra owner\" (sat). Promising one positive edge leaves the other rows of the new job unknown."
+
+[[claim]]
+id = "Job.hasOwner"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Job.atMostOne"
+verdict = "Violated"

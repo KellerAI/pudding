@@ -1,0 +1,10 @@
+{
+  "id": "solver-push-canceled",
+  "severity": "medium",
+  "fault": "pd",
+  "status": "fixed by 6570d64: the query is undecided (L-solver), and the run goes on",
+  "origin": "generated, seed 2168, focus []",
+  "diagnosis": "original.pudding is the generated model, model.pudding the shrunk one. Up to 008238d pd exits with 3 and \"solver error: ... push canceled\", on an idle machine too: Z3 stops a command that is no check when the time limit of the session runs out, and pd took that for an error of the run. Now the process is started again and the query is Unsupported (L-solver). No verdict was wrong.",
+  "detail": "exit Some(3): pd: solver error: line 136371 column 7: push canceled\n  in: (push 1)\n",
+  "command": "pd check model.pudding --json"
+}

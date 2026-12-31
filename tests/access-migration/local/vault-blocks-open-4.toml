@@ -1,0 +1,12 @@
+entry = "vault-blocks.pudding"
+flags = ["--open-inventories"]
+exit = 1
+note = "D43 and D25: since D73 both restrictions are inventories, so both goals fall without them. While shut rested on a block it stayed."
+
+[[claim]]
+id = "Vault.shut"
+verdict = "Violated"
+
+[[claim]]
+id = "Vault.audited"
+verdict = "Violated"

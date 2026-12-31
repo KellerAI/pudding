@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "sealed"
+note = "spec, Context and disambiguation: a predicate read requires parentheses. Rejected side."

@@ -1,0 +1,4 @@
+entry = "services-unrelated.pudding"
+exit = 2
+error_contains = "E3001"
+note = "D41: services as published."

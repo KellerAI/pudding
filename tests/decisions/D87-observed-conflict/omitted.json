@@ -1,0 +1,19 @@
+{
+  "entities": {
+    "Lamp": {
+      "instances": [
+        "a"
+      ],
+      "coverage": "partial"
+    }
+  },
+  "relations": {
+    "Lamp.lit": {
+      "true": [],
+      "false": [],
+      "coverage": "partial"
+    }
+  },
+  "observed_at": "2026-12-30T00:00:00Z",
+  "provenance": "test corpus"
+}

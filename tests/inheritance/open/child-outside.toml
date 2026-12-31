@@ -1,0 +1,6 @@
+exit = 1
+note = "D94, finite control: a listed descendant outside Bank with a new public action. Closing the family does not hide it."
+
+[[claim]]
+id = "Bank.Account.stays"
+verdict = "Violated"

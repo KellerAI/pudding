@@ -1,0 +1,2 @@
+exit = 0
+note = "check_creation_policy.py. Without `never invokes *` somebody else may introduce the lost key."

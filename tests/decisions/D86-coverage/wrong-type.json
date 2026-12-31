@@ -1,0 +1,27 @@
+{
+  "entities": {
+    "Job": {
+      "instances": [
+        "j1"
+      ],
+      "coverage": "complete"
+    },
+    "BatchJob": {
+      "instances": [],
+      "coverage": "complete"
+    }
+  },
+  "relations": {
+    "BatchJob.queued": {
+      "true": [
+        [
+          "j1"
+        ]
+      ],
+      "false": [],
+      "coverage": "complete"
+    }
+  },
+  "observed_at": "2026-12-30T00:00:00Z",
+  "provenance": "test corpus"
+}

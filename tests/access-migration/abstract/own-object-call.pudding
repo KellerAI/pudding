@@ -1,0 +1,16 @@
+entity Task:
+    attribute ~seen(self) := opaque "Seen"
+    action look():
+        accepts if true
+        changes nothing
+guarded abstract entity Sub(Task):
+    permits * invokes self.hold
+    attribute ~inner(self) := opaque "Inner"
+    abstract action hold():
+        accepts if true
+        invokes self.look()
+        changes nothing
+entity Job(Sub):
+    override action hold():
+        invokes self.look()
+        changes nothing

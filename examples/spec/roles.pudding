@@ -1,0 +1,23 @@
+abstract entity Principal:
+    attribute abstract ~owns(self, j: Job)
+
+abstract entity Job:
+    attribute abstract ~ownerIs(self, p: Principal)
+    requires ~owned := for some unique Principal(p): self.~ownerIs(p)
+    given ~owner: some unique Principal(p) where self.~ownerIs(p)
+
+entity Account(Principal):
+    uses StoredJob as Job
+    attribute ~owns(self, j: Job) := j.~ownerIs(self)
+
+entity StoredJob(Job):
+    uses Account as Principal
+    attribute ~ownerIs(self, p: Principal) := opaque "Owner edge"
+
+    method transfer(target: Principal):
+        changes only self.~ownerIs(*)
+        ensures for all Principal(p): self.~ownerIs(p) = (p = target)
+        requires target.~owns(self)
+
+requires implementation Job
+selects implementation Job = StoredJob

@@ -1,0 +1,6 @@
+model Office:
+    entity Job:
+        pass
+
+    closed enum Kind: Small, Large
+    effect Done(j: Job)

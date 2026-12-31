@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "D12, Q17a/D28: only the directly declaring entity or model may grant access to a private attribute. Well-formed side."

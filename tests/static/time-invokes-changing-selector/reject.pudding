@@ -1,0 +1,12 @@
+entity Peer:
+    action receive():
+        changes nothing
+
+entity Worker:
+    action beat(b: Peer):
+        pass
+
+    attribute ~peerIs(self, b: Peer) := opaque "Peer"
+    ensures ~paired := for some unique Peer(b): self.~peerIs(b)
+    given ~peer: some unique Peer(b) where self.~peerIs(b)
+    attribute contacts(self) := self.beat(self.~peer) invokes self.~peer.receive()

@@ -1,0 +1,14 @@
+exit = 1
+note = "D94: an undeclared public heir of the private Vault turns it by an action of its own. Naming a fact needs nothing (D72)."
+
+[[claim]]
+id = "Clerk.wait#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Clerk.knock#requires[1]"
+verdict = "Violated"
+
+[[claim]]
+id = "still"
+verdict = "Violated"

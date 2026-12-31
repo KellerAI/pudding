@@ -1,0 +1,10 @@
+abstract entity Store:
+    pass
+
+entity Disk(Store):
+    pass
+
+entity Tape(Store):
+    pass
+
+requires implementation Store

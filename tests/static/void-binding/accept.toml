@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Calls and refusal: a void method cannot supply a binding. Well-formed side."

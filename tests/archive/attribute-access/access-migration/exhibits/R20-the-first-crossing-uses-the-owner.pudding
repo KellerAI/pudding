@@ -1,0 +1,27 @@
+# Answer 20, "Local view evaluation". Room.check keeps its identity up to Room's own views. The read of
+# Safe is a crossing, so it needs a grant to Room as a whole. Coming back to Room does not revive the method.
+#: ask stage=4 Room.check | reads | Safe.open = always
+#: guard stage=4 Room.check | Room.unsafe -> Safe.open = never
+#: guard stage=4 Room.tour | Room.secret = always
+#: guard stage=4 Room.tour | Room.tours -> Room.secret = always
+#: guard stage=4 Room.back | Hall.echo -> Room.secret = never
+#: guard stage=4 Room.back | Room.secret = always
+entity Safe:
+    private attribute ~open(self) := opaque "Open"
+    permits Room.check reads self.~open()
+
+entity Room:
+    private attribute ~secret(self) := opaque "Secret"
+    blocks (* except Room.tour, Room.back) reads self.~secret()
+    attribute ~tours(self) := self.~secret()
+    attribute ~unsafe(self, s: Safe) := s.~open()
+    permits Hall reads self.~secret()
+    action check(s: Safe):
+        rejects if self.~unsafe(s)
+    action tour():
+        rejects if self.~tours() or self.~secret()
+    action back(h: Hall):
+        rejects if h.~echo(self) or self.~secret()
+
+entity Hall:
+    attribute ~echo(self, r: Room) := r.~secret()

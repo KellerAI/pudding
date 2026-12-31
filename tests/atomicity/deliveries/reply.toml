@@ -1,0 +1,10 @@
+exit = 0
+note = "D53: the delivery of the delegated call is reply's, and not that of its sibling."
+
+[[claim]]
+id = "Assistant.review#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Assistant.reply#requires[1]"
+verdict = "Satisfied"

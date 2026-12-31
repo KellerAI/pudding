@@ -1,0 +1,6 @@
+exit = 1
+note = "Q6/D18: no selection, so both kinds coexist and the property that held for each selection fails for the mix."
+
+[[claim]]
+id = "uniform"
+verdict = "Violated"

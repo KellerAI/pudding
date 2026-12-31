@@ -1,0 +1,10 @@
+exit = 1
+note = "Q17h/D35: toggle is impossible for a broken door, but succeeds for others. The genuine counterexample on those inputs is preserved."
+
+[[claim]]
+id = "Door.toggle"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Door.toggle#requires[1]"
+verdict = "Violated"

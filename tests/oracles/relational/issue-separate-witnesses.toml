@@ -1,0 +1,6 @@
+exit = 1
+note = "pudding_states.postconditions: \"one old and one new witness do not imply same witness\" (sat). A new job and a matching job may be different jobs."
+
+[[claim]]
+id = "Desk.issue#requires[1]"
+verdict = "Violated"

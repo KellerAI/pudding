@@ -1,0 +1,14 @@
+entity P:
+    attribute ~good(self) := opaque "Good"
+    closed action *:
+        action setGood():
+            changes only self.~good()
+entity A:
+    attribute ~own(self, p: P) := opaque "Owner"
+    ensures ~u := for some unique P(p): self.~own(p)
+    given ~owner: some unique P(p) where self.~own(p)
+    closed action *:
+        action m():
+            changes only self.~owner.~good(), self.~own(*)
+            requires for all P(p): p.~good() = old(p.~good()) if !old(p = self.~owner)
+closes entity *(A)

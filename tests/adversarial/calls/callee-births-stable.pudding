@@ -1,0 +1,11 @@
+entity Item:
+    attribute bad(self) := opaque "Bad"
+    ensures safe := !self.bad()
+entity Mid:
+    action make():
+        accepts if true
+        changes only new Item
+entity Top:
+    action go(m: Mid):
+        accepts if true
+        invokes m.make()

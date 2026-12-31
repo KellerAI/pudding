@@ -1,0 +1,8 @@
+stage = 3
+entry = "state.pudding"
+exit = 1
+note = "Decision 3: a conditional grant is judged on the row that the view reads."
+
+[[claim]]
+id = "Room.hasty"
+verdict = "Conflicted"

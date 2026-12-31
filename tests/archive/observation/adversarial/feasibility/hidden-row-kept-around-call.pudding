@@ -1,0 +1,8 @@
+entity T0:
+    private attribute ~p1(self) := opaque "Observed"
+    permits T0.m2 writes self.~p1()
+    action other():
+        changes nothing
+    action m2():
+        invokes self.other()
+        ensures self.~p1() = old(self.~p1())

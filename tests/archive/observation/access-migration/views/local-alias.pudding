@@ -1,0 +1,14 @@
+# D61, local view evaluation. The block is judged for the row that is really read: a key may look into
+# itself, so peer is denied unless the other key is this one.
+entity Key:
+    private attribute ~held(self) := opaque "Key held"
+    blocks (* except self.*) reads self.~held()
+    attribute ~available(self) := !self.~held()
+
+    action use():
+        rejects if !self.~available()
+    action peer(other: Key):
+        rejects if !other.~available()
+    action twin(other: Key):
+        rejects if other != self
+        rejects if !other.~available()

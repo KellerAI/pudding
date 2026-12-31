@@ -1,0 +1,7 @@
+exit = 1
+entry = "guarantee-on-arrival.pudding"
+flags = ["--world", "empty.json"]
+
+[[claim]]
+id = "Job.g"
+verdict = "Unsupported"

@@ -1,0 +1,3 @@
+command = ["witness", "snapshot", "populated"]
+exit = 0
+note = "pudding_states.ownership: \"initial existing job, no transition\" (sat). An existing job needs no birth."

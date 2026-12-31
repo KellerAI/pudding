@@ -1,0 +1,6 @@
+exit = 0
+note = "Derived by hand from the decisions, before any run. The same with a success that is owed: an acceptance neither helps nor hurts the truth of the view."
+
+[[claim]]
+id = "Door.stays"
+verdict = "Satisfied"

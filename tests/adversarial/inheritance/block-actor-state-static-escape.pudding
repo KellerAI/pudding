@@ -1,0 +1,19 @@
+entity Clerk:
+    attribute ~on(self) := opaque "On"
+    attribute ~x(self) := opaque "X"
+    state ~Off(self) where !self.~on():
+        blocks self invokes Clerk.setX
+    ensures ~k := !self.~on()
+    ensures ~s := !self.~x() if (first or new(self))
+    requires ~g := !self.~x()
+    closed action *:
+        private action setX():
+            accepts if true
+            changes only self.~x()
+        static action m(c: Clerk):
+            accepts if true
+            changes only c.~x()
+            invokes c.setX()
+    closed * changes Clerk.~x():
+        Clerk.setX changes Clerk.~x()
+closes entity *(Clerk)

@@ -1,0 +1,17 @@
+entity Worker:
+    pass
+
+entity Job:
+    attribute ~owner(self, w: Worker) := opaque "Owned by"
+
+    action transfer(w: Worker):
+        changes only self.~owner(*)
+        ensures self.~owner(w)
+
+entity Reporter:
+    closes action *
+
+    action report():
+        blocks tree invokes Job.transfer
+        requires for all Job(j):
+                for all Worker(w): j.~owner(w) = old(j.~owner(w)) if !new(j) and !new(w)

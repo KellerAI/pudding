@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "D54: beside the older allowlists, which are another clause."

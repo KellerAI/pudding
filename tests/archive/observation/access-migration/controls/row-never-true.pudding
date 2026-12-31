@@ -1,0 +1,10 @@
+# Group B. As adversarial/feasibility/hidden-row-never-true, promised by another entity.
+entity T0:
+    private attribute ~p1(self) := opaque "Observed"
+    ensures ~c8 := !self.~p1() if first
+    closes action *
+closes entity *(T0)
+entity Asker:
+    action m2(x: T0):
+        ensures !x.~p1()
+blocks * creates T0

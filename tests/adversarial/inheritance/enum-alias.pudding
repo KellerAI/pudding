@@ -1,0 +1,9 @@
+closed enum K: A, B
+entity J:
+    attribute ~loc(self, k: K) := opaque "At"
+    closed action *:
+        action mv2(k: K, l: K):
+            accepts if true
+            changes only self.~loc(k), self.~loc(l)
+            ensures self.~loc(k) and !self.~loc(l)
+closes entity *(J)

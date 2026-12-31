@@ -1,0 +1,24 @@
+entity Agent:
+    attribute ~flagged(self) := opaque "Active flag"
+
+    ensures ~cleanStart := !self.~flagged() if (first or new(self))
+
+    action raise():
+        accepts if true
+        changes only self.~flagged()
+        ensures self.~flagged()
+
+entity Factory:
+    action make() returns Agent:
+        accepts if true
+        changes only new(result)
+        ensures new(result)
+        ensures !result.~flagged()
+        requires !result.~flagged()
+
+entity Intake:
+    action admit(f: Factory):
+        accepts if true
+        binds a: invokes f.make()
+        invokes a.raise()
+        ensures a.~flagged()

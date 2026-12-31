@@ -1,0 +1,25 @@
+{
+  "id": "oracle-ignores-unmentioned-choice",
+  "severity": "low",
+  "fault": "pudding-ref",
+  "status": "fixed: the interpreter answers `holds`",
+  "origin": "diff: seed 40001365",
+  "diagnosis": "The same as oracle-ignores-unmentioned-self, for a quantified variable outside the temporal claim.",
+  "command": "pd check model.pudding --json",
+  "pd_3c56feb": {
+    "exit": 0,
+    "verdicts": "consistency passed; feasibility passed; c14 Satisfied",
+    "stderr": ""
+  },
+  "pd_d166223": {
+    "exit": 0,
+    "verdicts": "consistency passed; feasibility passed; c14 Satisfied",
+    "stderr": ""
+  },
+  "pd_5c546a9": {
+    "exit": 0,
+    "verdicts": "consistency passed; feasibility passed; c14 Satisfied",
+    "stderr": ""
+  },
+  "oracle_exit": 0
+}

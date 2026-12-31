@@ -1,0 +1,6 @@
+exit = 1
+note = "Only one of the three worlds is a start. Histories lead to the others."
+
+[[claim]]
+id = "Dispatcher.choose"
+verdict = "Conflicted"

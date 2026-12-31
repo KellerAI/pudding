@@ -1,0 +1,11 @@
+entity Lamp:
+    attribute ~lit(self) := opaque "Lit"
+
+    ensures ~on := self.~lit()
+    requires ~shining := self.~lit()
+
+entity Box:
+    attribute ~fastened(self) := opaque "Fastened"
+
+    ensures ~kept := self.~fastened()
+    requires ~shut := self.~fastened()

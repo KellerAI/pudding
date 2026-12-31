@@ -1,0 +1,17 @@
+# F05, control. A grant limited to the lamp removes the route and the warning.
+#: ask stage=4 Robot.go | writes | Door.lamp = always
+#: ask stage=4 Robot.go | writes | Door.Trusted = never
+#: rules stage=4
+entity Robot:
+    action go(d: Door):
+        pass
+
+guarded entity Door:
+    attribute ~lamp(self) := opaque "Lamp"
+    permits Robot writes self.~lamp()
+
+    private action unlock():
+        pass
+
+    state ~Trusted(self):
+        permits Robot invokes self.unlock

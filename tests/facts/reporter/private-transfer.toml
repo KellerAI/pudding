@@ -1,0 +1,6 @@
+exit = 1
+note = "D94: an undeclared heir of Job may override a private action and let in whom it wants. With final the result is that of the -final case."
+
+[[claim]]
+id = "Reporter.report#requires[1]"
+verdict = "Violated"

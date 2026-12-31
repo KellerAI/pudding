@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Types and refinement: reject incomplete selections. Well-formed side."

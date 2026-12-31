@@ -1,0 +1,13 @@
+entity A:
+    attribute ~x(self) := opaque "X"
+    ensures ~s := !self.~x() if (first or new(self))
+    ensures ~inv := !self.~x()
+        :: assumption "Trust me"
+    requires ~g := !self.~x()
+    closed action *:
+        action m():
+            changes only self.~x()
+            ensures !self.~x()
+        action n():
+            changes nothing
+closes entity *(A)

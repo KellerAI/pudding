@@ -1,0 +1,4 @@
+imports audit as a
+
+model Main:
+    includes a.Audit

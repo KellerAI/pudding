@@ -1,0 +1,9 @@
+entity Door:
+    attribute ~open(self) := opaque "Open"
+
+    closes action *
+
+    action push():
+        changes nothing
+
+    requires ~stays := self.~open() = old(self.~open()) if !new(self)

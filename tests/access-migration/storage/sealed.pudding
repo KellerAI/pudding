@@ -1,0 +1,12 @@
+# D61, answer 2. As open.pudding with every kind of lock listed.
+abstract entity Lock:
+    abstract attribute ~shut(self)
+
+entity Bolt(Lock):
+    attribute ~shut(self) := opaque "Bolt position"
+    closed * changes Bolt.~shut():
+        pass
+
+closes entity *(Lock)
+
+requires ~staysShut := for all Lock(l): l.~shut() if old(l.~shut())

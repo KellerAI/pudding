@@ -1,0 +1,8 @@
+root = "Production"
+exit = 1
+goals = 0
+note = "Conformance row 1 and P07 with D41: Access composes both ends of its grant. Importing the module still does not activate it."
+
+[[claim]]
+id = "services.Reports.run"
+verdict = "Conflicted"

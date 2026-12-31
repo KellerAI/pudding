@@ -1,0 +1,5 @@
+T0.c11: counterexample
+    start: 
+    where self = T0#0
+3 starts, 3 worlds. {"scope":{"T0":2},"steps":2,"children":2,"depth":2,"complete":true}
+

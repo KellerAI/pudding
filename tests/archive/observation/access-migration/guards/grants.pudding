@@ -1,0 +1,18 @@
+# D44 with a grant that depends on the state.
+entity Room:
+    state ~Shown(self):
+        permits Client reads self.~open()
+    private attribute ~open(self) := opaque "Open"
+
+entity Client:
+    action blind(r: Room):
+        rejects if r.~open()
+
+    # Whoever gets to the second guard may read it.
+    action careful(r: Room):
+        rejects if !r.~Shown()
+        rejects if r.~open()
+
+    # `or` does not protect.
+    action hasty(r: Room):
+        rejects if !r.~Shown() or r.~open()

@@ -1,0 +1,6 @@
+entity Office:
+    action run():
+        invokes self.close()
+
+    action close():
+        invokes self.run()

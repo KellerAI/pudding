@@ -1,0 +1,8 @@
+stage = 1
+entry = "banking-block.pudding"
+exit = 0
+note = "D50: a block wins."
+
+[[claim]]
+id = "frozenStays"
+verdict = "Satisfied"

@@ -1,0 +1,12 @@
+stage = 4
+entry = "local.pudding"
+exit = 1
+note = "D61, answer 20: within the entity the reader reads."
+
+[[claim]]
+id = "Key.look"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Client.ask"
+verdict = "Conflicted"

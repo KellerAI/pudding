@@ -1,0 +1,9 @@
+entity Office:
+    action run():
+        invokes self.primary() otherwise self.recover()
+
+    action primary():
+        changes nothing
+
+    action recover():
+        invokes self.run()

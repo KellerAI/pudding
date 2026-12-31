@@ -1,0 +1,6 @@
+exit = 0
+note = "Derived by hand from the decisions, before any run. check_reachability.py: closed in closure(open, [prepare, close])."
+
+[[claim]]
+id = "Door.shuts"
+verdict = "Satisfied"

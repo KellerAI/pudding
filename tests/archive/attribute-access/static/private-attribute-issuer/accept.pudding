@@ -1,0 +1,6 @@
+entity Account:
+    private attribute ~held(self) := opaque "Held"
+    permits Account.hold writes self.~held()
+
+    action hold():
+        changes only self.~held()

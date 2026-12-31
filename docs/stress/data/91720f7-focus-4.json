@@ -1,0 +1,134 @@
+{
+  "models": 300,
+  "valid": 296,
+  "oracle_complete": 153,
+  "oracle_incomplete": 118,
+  "oracle_no_answer": 25,
+  "seconds": 163,
+  "pd_ms": {
+    "p50": 553,
+    "p95": 13173,
+    "max": 30018
+  },
+  "oracle_ms": {
+    "p50": 257,
+    "p95": 3664,
+    "max": 10917
+  },
+  "agreement": {
+    "Satisfied / counterexample": 1,
+    "Satisfied / holds": 130,
+    "Satisfied / holds (incomplete)": 104,
+    "Satisfied / none": 30,
+    "Satisfied / witness": 19,
+    "Unsupported / holds": 47,
+    "Unsupported / holds (incomplete)": 35,
+    "Unsupported / no_start": 11,
+    "Unsupported / no_witness": 9,
+    "Unsupported / no_witness (incomplete)": 20,
+    "Unsupported / none": 6,
+    "Unsupported / undefined": 3,
+    "Unsupported / witness": 16,
+    "Violated / counterexample": 628,
+    "Violated / holds": 1,
+    "Violated / holds (incomplete)": 1,
+    "Violated / none": 41
+  },
+  "limitations": {
+    "L-binding / undefined": 3,
+    "L-bound / holds": 2,
+    "L-bound / no_witness": 8,
+    "L-bound / no_witness (incomplete)": 18,
+    "L-bound / none": 1,
+    "L-bound / witness": 16,
+    "L-conflict / holds": 29,
+    "L-conflict / holds (incomplete)": 23,
+    "L-conflict / no_start": 11,
+    "L-conflict / none": 3,
+    "L-induction / holds": 16,
+    "L-induction / holds (incomplete)": 12,
+    "L-induction / none": 1,
+    "L-steps / no_witness": 1,
+    "L-steps / no_witness (incomplete)": 2,
+    "L-steps / none": 1
+  },
+  "findings": {
+    "critical: satisfied-refuted": 1,
+    "low: oracle-dies": 19,
+    "medium: pd-signal-6": 1,
+    "medium: pd-timeout": 5
+  },
+  "finding_seeds": {
+    "critical: satisfied-refuted": [
+      151
+    ],
+    "low: oracle-dies": [
+      10,
+      20,
+      33,
+      51,
+      59,
+      61,
+      78,
+      119,
+      140,
+      146,
+      150,
+      166,
+      170,
+      230,
+      231,
+      258,
+      261,
+      286,
+      293
+    ],
+    "medium: pd-signal-6": [
+      154
+    ],
+    "medium: pd-timeout": [
+      75,
+      124,
+      142,
+      228,
+      247
+    ]
+  },
+  "details": [
+    "154: pd-signal-6: memory allocation of 174131482 bytes failed"
+  ],
+  "slowest": [
+    {
+      "seed": 75,
+      "pd_ms": 30018
+    },
+    {
+      "seed": 124,
+      "pd_ms": 30013
+    },
+    {
+      "seed": 142,
+      "pd_ms": 30012
+    },
+    {
+      "seed": 228,
+      "pd_ms": 30008
+    },
+    {
+      "seed": 247,
+      "pd_ms": 30004
+    },
+    {
+      "seed": 96,
+      "pd_ms": 28477
+    },
+    {
+      "seed": 57,
+      "pd_ms": 25010
+    },
+    {
+      "seed": 13,
+      "pd_ms": 20810
+    }
+  ]
+}

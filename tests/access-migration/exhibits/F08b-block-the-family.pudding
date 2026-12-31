@@ -1,0 +1,12 @@
+# F08, control. A block on creating Key covers the family, heirs without a mark included.
+#: ask stage=4 external actors | creates | Key = never
+#: ask stage=4 external actors | creates | SpareKey = never
+#: rules stage=4
+blocks * creates Key
+
+private entity Key:
+    action turn():
+        pass
+
+entity SpareKey(Key):
+    pass

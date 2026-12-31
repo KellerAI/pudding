@@ -1,0 +1,6 @@
+exit = 1
+note = "A direct outside block and a route through a broker coexist. The caller of powerLoss is the broker."
+
+[[claim]]
+id = "Server.kept"
+verdict = "Violated"

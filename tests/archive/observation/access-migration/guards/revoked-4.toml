@@ -1,0 +1,16 @@
+stage = 4
+entry = "revoked.pudding"
+exit = 1
+note = "D61, answer 17: values of the entry, permission of the moment of evaluation."
+
+[[claim]]
+id = "Client.revoked"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Client.hasty"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Client.granted"
+verdict = "Unsupported"

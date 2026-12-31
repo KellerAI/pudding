@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 2
+note = "D54: a Boolean condition."

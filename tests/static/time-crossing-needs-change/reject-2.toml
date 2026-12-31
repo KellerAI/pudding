@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "enters"
+note = "spec, Structural time checking row 4: a crossing requires a changing predicate. Rejected side."

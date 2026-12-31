@@ -1,0 +1,28 @@
+closed enum Route: North, South, West, East
+
+entity Map:
+    private attribute ~north(self) := opaque "North is closed"
+    private attribute ~south(self) := opaque "South is closed"
+    private attribute ~late(self) := opaque "It is late"
+    permits Map.isLate reads self.~late()
+    closes action *
+
+    action isLate() returns Route:
+        changes nothing
+        never invokes *
+        ensures (result = Route.North) = self.~late()
+
+entity Dispatcher:
+    closes action *
+
+    action choose(m: Map) returns Route:
+        changes nothing
+        binds told: invokes m.isLate()
+        ensures result != Route.North if m.~north()
+        ensures result != Route.South if (!m.~north() and m.~south())
+        ensures result != Route.West if (!m.~north() and !m.~south())
+        ensures result != Route.East
+
+closes entity *(Map)
+closes entity *(Dispatcher)
+ensures ~seed := (some Map and some Dispatcher) if first

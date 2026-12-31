@@ -1,0 +1,6 @@
+abstract entity Task:
+    attribute ~done(self) := opaque "Done"
+    abstract action run():
+        accepts if true
+        changes nothing
+        ensures self.~done()

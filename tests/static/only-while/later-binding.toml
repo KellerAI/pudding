@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "known only later"
+note = "D54: no later binding decides an earlier attempt."

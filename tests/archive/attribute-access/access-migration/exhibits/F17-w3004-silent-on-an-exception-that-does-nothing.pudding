@@ -1,0 +1,13 @@
+# D56.9, the sharper case behind F16. The author excepts reset. It writes anyway, by local
+# admission and ownership. The grant is mixed, so nothing is reported.
+#: ask Queue.reset | writes | Queue.full = always
+#: rules
+# Reviewed: changed, answer 16.
+#: rules stage=4 Queue#permits[1] ineffective-exception
+#: ask stage=4 Queue.reset | writes | Queue.full = always
+entity Queue:
+    private attribute ~full(self) := opaque "Full"
+    permits (* except Queue.reset) writes self.~full()
+
+    action reset():
+        pass

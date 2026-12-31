@@ -1,0 +1,46 @@
+# D54. A refused attempt is an attempt. try always delivers its note and then refuses, so careful and careless
+# differ only in when that may happen.
+private effect Tried(d: Desk):
+    permits Desk.try generates self
+
+private effect Probed(d: Desk):
+    permits Desk.probe generates self
+
+entity Desk:
+    attribute ~open(self) := opaque "Desk is open"
+
+    closed action *:
+        private action refuse():
+            rejects if self.~open()
+            rejects if !self.~open()
+
+        private action try():
+            generates Tried(self)
+            generates only Tried(self)
+            invokes fallible self.refuse()
+
+        private action probe():
+            generates Probed(self)
+            generates only Probed(self)
+            invokes fallible self.refuse()
+
+        private action skip():
+            changes nothing
+            never generates *
+
+        action careful():
+            changes nothing
+            invokes fallible self.try() otherwise self.skip()
+            generates Tried(*) only while self.~open()
+
+        action careless():
+            changes nothing
+            invokes fallible self.probe() otherwise self.skip()
+
+    blocks (* except self.careful) invokes self.try
+    blocks (* except self.careless) invokes self.probe
+
+requires triedOpen := for all event e of Tried(d): d.~open() before e
+requires probedOpen := for all event e of Probed(d): d.~open() before e
+
+closes entity *(Desk)

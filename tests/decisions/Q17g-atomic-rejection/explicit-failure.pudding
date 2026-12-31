@@ -1,0 +1,17 @@
+closed enum Outcome: Sent, Failed
+
+entity Job:
+    attribute ok(self) := opaque "Processing can finish"
+
+private effect Mail(j: Job):
+    permits Mailer.send generates self
+
+entity Mailer:
+    action send(j: Job) returns Outcome:
+        changes nothing
+        generates only Mail(j)
+        generates Mail(j)
+        returns some o: Outcome where o = Outcome.Sent if j.ok()
+        returns some o: Outcome where o = Outcome.Failed if !j.ok()
+
+requires noFailedMail := never (for some Job(j): (generated Mail(j)) and !j.ok())

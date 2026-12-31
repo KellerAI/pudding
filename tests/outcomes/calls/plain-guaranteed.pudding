@@ -1,0 +1,17 @@
+entity Clerk:
+    attribute ~busy(self) := opaque "Busy"
+
+    action help():
+        accepts if true
+        changes nothing
+
+    action stand_in():
+        changes nothing
+
+entity Desk:
+    action serve(c: Clerk):
+        changes nothing
+        invokes c.help()
+
+closes entity *(Clerk)
+closes entity *(Desk)

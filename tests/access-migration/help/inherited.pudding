@@ -1,0 +1,13 @@
+# D80. reactivate changes the fact that it inherits. Before, only a method of Account could, and none
+# was known to.
+entity Account:
+    attribute ~suspended(self) := opaque "Account is suspended"
+
+    action suspend():
+        changes only self.~suspended()
+        ensures self.~suspended()
+
+entity PremiumAccount(Account):
+    action reactivate():
+        changes only self.~suspended()
+        ensures !self.~suspended()

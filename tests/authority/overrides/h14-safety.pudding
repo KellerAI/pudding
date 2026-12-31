@@ -1,0 +1,12 @@
+abstract entity Task:
+    attribute ~done(self) := opaque "Done"
+    guarded abstract action prepare():
+        accepts if true
+    action go():
+        accepts if true
+        invokes self.prepare()
+
+    ensures ~start := !self.~done() if (first or new(self))
+    closes action *
+
+requires ~untouched := for all Task(t): !t.~done()

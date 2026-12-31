@@ -1,0 +1,14 @@
+exit = 1
+note = "With open actions of Grid the power may come and go, and Server still keeps its own fact. check_change_sources, open power."
+
+[[claim]]
+id = "Server.keptEnabled"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Server.kept"
+verdict = "Violated"
+
+[[claim]]
+id = "Server.noRecovery"
+verdict = "Violated"

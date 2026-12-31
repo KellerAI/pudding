@@ -1,0 +1,6 @@
+exit = 1
+note = "Generated. Eight hidden worlds are needed."
+
+[[claim]]
+id = "Dispatcher.choose"
+verdict = "Conflicted"

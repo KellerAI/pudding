@@ -1,0 +1,7 @@
+exit = 1
+goals = 1
+note = "D80: save of Store runs as an implementation to come, which changes what it inherits, so it can finish. The goal falls as before."
+
+[[claim]]
+id = "User.go#requires[1]"
+verdict = "Violated"

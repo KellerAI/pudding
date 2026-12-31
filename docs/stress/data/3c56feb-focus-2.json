@@ -1,0 +1,134 @@
+{
+  "models": 300,
+  "valid": 271,
+  "oracle_complete": 166,
+  "oracle_incomplete": 63,
+  "oracle_no_answer": 42,
+  "seconds": 238,
+  "pd_ms": {
+    "p50": 1539,
+    "p95": 13598,
+    "max": 30073
+  },
+  "oracle_ms": {
+    "p50": 424,
+    "p95": 30021,
+    "max": 30596
+  },
+  "agreement": {
+    "Satisfied / holds": 96,
+    "Satisfied / holds (incomplete)": 58,
+    "Satisfied / no_witness": 1,
+    "Satisfied / no_witness (incomplete)": 1,
+    "Satisfied / none": 48,
+    "Satisfied / witness": 2,
+    "Unsupported / counterexample": 1,
+    "Unsupported / holds": 5,
+    "Unsupported / holds (incomplete)": 4,
+    "Unsupported / no_start": 8,
+    "Unsupported / no_witness": 9,
+    "Unsupported / no_witness (incomplete)": 4,
+    "Unsupported / none": 20,
+    "Unsupported / undefined": 41,
+    "Unsupported / witness": 24,
+    "Violated / counterexample": 458,
+    "Violated / holds (incomplete)": 2,
+    "Violated / none": 108
+  },
+  "limitations": {
+    "L-binding / none": 8,
+    "L-binding / undefined": 41,
+    "L-bound / no_witness": 9,
+    "L-bound / no_witness (incomplete)": 4,
+    "L-bound / none": 11,
+    "L-bound / witness": 24,
+    "L-conflict / holds (incomplete)": 2,
+    "L-conflict / no_start": 8,
+    "L-induction / counterexample": 1,
+    "L-induction / holds": 5,
+    "L-induction / holds (incomplete)": 2,
+    "L-induction / none": 1
+  },
+  "findings": {
+    "critical: satisfied-on-empty": 2,
+    "high: conflicted-feasible": 1,
+    "low: oracle-dies": 24,
+    "medium: pd-timeout": 4
+  },
+  "finding_seeds": {
+    "critical: satisfied-on-empty": [
+      54,
+      237
+    ],
+    "high: conflicted-feasible": [
+      61
+    ],
+    "low: oracle-dies": [
+      17,
+      32,
+      33,
+      52,
+      67,
+      72,
+      73,
+      86,
+      88,
+      93,
+      154,
+      156,
+      166,
+      169,
+      201,
+      220,
+      243,
+      249,
+      258,
+      261,
+      277,
+      286,
+      288,
+      296
+    ],
+    "medium: pd-timeout": [
+      50,
+      133,
+      170,
+      212
+    ]
+  },
+  "details": [],
+  "slowest": [
+    {
+      "seed": 212,
+      "pd_ms": 30073
+    },
+    {
+      "seed": 50,
+      "pd_ms": 30025
+    },
+    {
+      "seed": 133,
+      "pd_ms": 30021
+    },
+    {
+      "seed": 170,
+      "pd_ms": 30016
+    },
+    {
+      "seed": 93,
+      "pd_ms": 23544
+    },
+    {
+      "seed": 201,
+      "pd_ms": 21793
+    },
+    {
+      "seed": 277,
+      "pd_ms": 20494
+    },
+    {
+      "seed": 138,
+      "pd_ms": 19688
+    }
+  ]
+}

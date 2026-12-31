@@ -1,0 +1,14 @@
+entity A:
+    attribute ~ok(self) := opaque "Ok"
+    attribute ~lead(self) := opaque "Lead"
+    ensures ~s := !self.~lead() if (first or new(self))
+    requires ~uniq := for all A(b): (!(self.~lead() and b.~lead())) if b != self
+    closed action *:
+        action take():
+            rejects if for some A(b): b.~lead()
+            changes only self.~lead()
+        action takeTwo(b: A):
+            rejects if for some A(c): c.~lead()
+            changes only self.~lead(), b.~lead()
+            ensures !b.~lead() if b != self
+closes entity *(A)

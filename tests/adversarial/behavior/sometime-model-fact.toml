@@ -1,0 +1,6 @@
+exit = 1
+note = "If enabled() is false it stays false and the plant never runs. Q7: every fixed configuration needs its own witness."
+
+[[claim]]
+id = "Plant.runs"
+verdict = "Unsupported"

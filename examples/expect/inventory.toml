@@ -1,0 +1,5 @@
+exit = 1
+
+[[claim]]
+id = "Warehouse.coverage"
+verdict = "Violated"

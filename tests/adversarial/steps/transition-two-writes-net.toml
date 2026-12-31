@@ -1,0 +1,7 @@
+exit = 0
+goals = 1
+note = "D43: m is declared in A and may call the private helper. x falls and rises within one step. access-migration/controls/transition-net calls it from outside."
+
+[[claim]]
+id = "A.h"
+verdict = "Satisfied"

@@ -1,0 +1,6 @@
+exit = 1
+note = "Q8/D20: differs from framed in stability only. A stable fact on a newly live tuple may already hold, even on an existing receiver."
+
+[[claim]]
+id = "Office.open#requires[1]"
+verdict = "Violated"

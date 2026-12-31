@@ -1,0 +1,6 @@
+exit = 1
+note = "pudding_next.migration: guards force the order retire then switch then prepare and nothing else. Reaches the target but interrupts service on the way."
+
+[[claim]]
+id = "Route.continuity"
+verdict = "Violated"

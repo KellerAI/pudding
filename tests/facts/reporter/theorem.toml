@@ -1,0 +1,6 @@
+exit = 0
+note = "D74, the canonical theorem: the Reporter cannot transfer ownership, whatever report() does. It rests on the restriction on calls and on the closed list of Job. No permission for the fact is involved."
+
+[[claim]]
+id = "Reporter.report#requires[1]"
+verdict = "Satisfied"

@@ -1,0 +1,6 @@
+exit = 0
+note = "Issue 11. Human is the worker of this design."
+
+[[claim]]
+id = "allLicensed"
+verdict = "Satisfied"

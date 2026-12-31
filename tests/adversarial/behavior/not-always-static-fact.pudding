@@ -1,0 +1,11 @@
+entity Door:
+    static attribute enabled() := opaque "Doors work"
+    attribute ~open(self) := opaque "Open"
+    ensures ~s := !self.~open() if (first or new(self))
+    requires openable := !(always !self.~open())
+    closed action *:
+        action push():
+            rejects if !Door.enabled()
+            changes only self.~open()
+            ensures self.~open()
+closes entity *(Door)

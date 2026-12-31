@@ -1,0 +1,8 @@
+entry = "step-switch-unguarded.pudding"
+flags = ["--start", "start-001.json"]
+exit = 1
+note = "Control for the 13 pairs: from 001 the guard is what stops switch from routing to an endpoint that is not ready."
+
+[[claim]]
+id = "Route.continuity"
+verdict = "Violated"

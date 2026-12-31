@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "self"
+note = "Q17b/D29: a static entity method has no implicit receiver. Rejected side."

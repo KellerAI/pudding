@@ -1,0 +1,24 @@
+# D53. As guarantees: reply can keep its promise through the call, review cannot keep the opposite one.
+
+entity Blob:
+    pass
+
+private effect DatabaseStorage(b: Blob):
+    permits Sink.persist generates self
+
+entity Sink:
+    action persist(b: Blob):
+        accepts if true
+        generates DatabaseStorage(b)
+
+entity Assistant:
+    action review(b: Blob):
+        accepts if true
+        never generates DatabaseStorage(*)
+        ensures generated DatabaseStorage(b)
+
+    action reply(b: Blob, sink: Sink):
+        accepts if true
+        invokes sink.persist(b)
+        ensures generated DatabaseStorage(b)
+        requires generated DatabaseStorage(b)

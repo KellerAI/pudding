@@ -1,0 +1,7 @@
+exit = 1
+goals = 0
+note = "Conformance row 7: the population may be empty and no birth is permitted. Acceptance is infeasible; no refusal is invented."
+
+[[claim]]
+id = "Desk.pick"
+verdict = "Conflicted"

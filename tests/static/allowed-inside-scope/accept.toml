@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Restrict the smallest relevant family: every allowed pattern must be inside the scope. Well-formed side."

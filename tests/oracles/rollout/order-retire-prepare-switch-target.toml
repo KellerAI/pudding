@@ -1,0 +1,4 @@
+entry = "order-retire-prepare-switch.pudding"
+command = ["witness", "reach", "Route.target"]
+exit = 0
+note = "pudding_next.migration: the order retire then prepare then switch reaches new ready, routed new, old retired."

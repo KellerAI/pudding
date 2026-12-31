@@ -1,0 +1,8 @@
+# D45. A state speaks for its own entity. One of Robot opens nothing of Door.
+entity Robot:
+    state ~Bold(self):
+        permits self invokes Door.unlock
+
+entity Door:
+    private action unlock():
+        pass

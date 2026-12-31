@@ -1,0 +1,6 @@
+exit = 1
+note = "Issue 11. Some other worker need not have a license."
+
+[[claim]]
+id = "allLicensed"
+verdict = "Violated"

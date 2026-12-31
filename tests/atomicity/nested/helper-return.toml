@@ -1,0 +1,10 @@
+exit = 1
+note = "D51: open fails its own goal, deposit keeps the same goal at its own exit."
+
+[[claim]]
+id = "Vault.open#requires[1]"
+verdict = "Violated"
+
+[[claim]]
+id = "Vault.deposit#requires[1]"
+verdict = "Satisfied"

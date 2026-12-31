@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Starts and new objects: reject new inside old. Well-formed side."

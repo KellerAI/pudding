@@ -1,0 +1,4 @@
+entity T0:
+    attribute ~p1(self) := opaque "Observed"
+    ensures ~c8 := !self.~p1()
+    requires c11 := never (for all T0(x): x.~p1())

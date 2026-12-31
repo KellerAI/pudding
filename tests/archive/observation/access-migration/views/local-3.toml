@@ -1,0 +1,16 @@
+stage = 3
+entry = "local.pudding"
+exit = 1
+note = "Decision 2: the owner as a whole reads."
+
+[[claim]]
+id = "Key.use"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Key.look"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Client.ask"
+verdict = "Conflicted"

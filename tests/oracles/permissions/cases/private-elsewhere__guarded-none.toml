@@ -1,0 +1,3 @@
+exit = 2
+error_contains = "private"
+note = "pudding_next.grants: outer gate private with grants from elsewhere; inner gate guarded with grants from nobody; no block. Malformed."

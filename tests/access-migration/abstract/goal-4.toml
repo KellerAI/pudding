@@ -1,0 +1,7 @@
+entry = "goal.pudding"
+exit = 1
+note = "D80: an implementation of run may invoke Task.mark, which its heir inherits, and mark may clear the flag."
+
+[[claim]]
+id = "flagStays"
+verdict = "Violated"

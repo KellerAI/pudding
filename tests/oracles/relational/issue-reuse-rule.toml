@@ -1,0 +1,14 @@
+exit = 0
+note = "pudding_states.postconditions: \"retry returns original\" (sat); \"first issue possible\" (sat); \"retry creates nothing\" (unsat); \"exactly one match after either case\" (unsat). The reuse rule: a retry returns an old job and creates nothing; the first issue is feasible. At most one entry match gives exactly one exit match."
+
+[[claim]]
+id = "Desk.issue#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Desk.issue#requires[2]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Desk.issue#requires[3]"
+verdict = "Satisfied"

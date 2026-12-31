@@ -1,0 +1,21 @@
+uses Cash as Store
+blocks Store invokes Yard.open
+
+abstract model Store:
+    abstract action pay(y: Yard):
+        accepts if true
+    action keep(y: Yard):
+        accepts if true
+
+model Cash:
+    action pay(y: Yard):
+        accepts if true
+
+entity Yard:
+    action open():
+        accepts if true
+
+model Other:
+    action look(y: Yard):
+        accepts if true
+        invokes y.open()

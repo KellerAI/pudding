@@ -1,0 +1,3 @@
+command = ["witness", "snapshot", "Queue.enabled"]
+exit = 0
+note = "check_semantics.py, query \"pop has live input\" (sat). A consistent queue exists on which the guard does not fire."

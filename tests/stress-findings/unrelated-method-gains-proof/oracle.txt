@@ -1,0 +1,4 @@
+c16: witness
+    start: T1#0
+3 starts, 3 worlds. {"scope":{"T1":2},"steps":2,"children":2,"depth":2,"complete":true}
+

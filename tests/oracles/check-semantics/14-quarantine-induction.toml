@@ -1,0 +1,6 @@
+exit = 0
+note = "check_semantics.py, query \"quarantine induction\" (unsat). Containment is preserved by every step."
+
+[[claim]]
+id = "Agent.containment"
+verdict = "Satisfied"

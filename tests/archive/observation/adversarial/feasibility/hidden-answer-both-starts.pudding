@@ -1,0 +1,7 @@
+closed enum Lamp: On, Off
+entity T0:
+    private attribute ~p1(self) := opaque "Observed"
+    action ask() returns Lamp:
+        changes nothing
+        ensures (result = Lamp.On) = self.~p1()
+blocks * creates T0

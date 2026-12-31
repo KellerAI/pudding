@@ -1,0 +1,8 @@
+entry = "step-prepare.pudding"
+flags = ["--start", "start-111.json"]
+exit = 0
+note = "pudding_next.migration: one of the 13 enabled pairs. From new/routed/old = 111, prepare preserves availability."
+
+[[claim]]
+id = "Route.continuity"
+verdict = "Satisfied"

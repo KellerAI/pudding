@@ -1,0 +1,11 @@
+entry = "vault-grant.pudding"
+exit = 1
+note = "D43 on Q14: an undeclared method of Vault needs no grant any more, so shut fails. Predicted in plan.md."
+
+[[claim]]
+id = "Vault.shut"
+verdict = "Violated"
+
+[[claim]]
+id = "Vault.audited"
+verdict = "Satisfied"

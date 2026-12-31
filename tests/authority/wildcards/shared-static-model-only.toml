@@ -1,0 +1,6 @@
+exit = 1
+note = "Access 34, the same for a grant."
+
+[[claim]]
+id = "Box.report"
+verdict = "Conflicted"

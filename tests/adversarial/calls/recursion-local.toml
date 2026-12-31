@@ -1,0 +1,6 @@
+exit = 1
+note = "No recursion (review, replay detail for A): a method may not run beneath itself, not even on another object, so this history is not legal and nothing else was found. The proof is out of reach. access-migration/controls/recursion-local-second has a second method that makes the nested call, and there it is Violated."
+
+[[claim]]
+id = "Tool.alone"
+verdict = "Unsupported"

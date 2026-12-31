@@ -1,0 +1,6 @@
+exit = 0
+note = "Q7/D19: identities stay fixed and each latch may have its own witness history. No common history or common closed latch is required."
+
+[[claim]]
+id = "eachCanClose"
+verdict = "Satisfied"

@@ -1,0 +1,11 @@
+# Decision 9. What the grant was meant to say.
+entity Queue:
+    attribute ~empty(self) := opaque "Empty"
+    closed * changes Queue.~empty():
+        Queue.push changes Queue.~empty()
+
+    action push():
+        pass
+    action reset():
+        never invokes *
+        requires ~keeps := self.~empty() = old(self.~empty())

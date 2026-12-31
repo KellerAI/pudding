@@ -1,0 +1,3 @@
+exit = 2
+note = "The order of declarations does not matter."
+error_contains = "is final"

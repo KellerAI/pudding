@@ -1,0 +1,14 @@
+exit = 0
+note = "check_semantics.py, query \"edge disagreement from 00\" (unsat). From flagged=0, quarantined=0 each operation has exactly the successor of the enumerated graph. release refuses here, so its goal is vacuous on this input."
+
+[[claim]]
+id = "Agent.flag#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Agent.clearFlag#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Agent.release#requires[1]"
+verdict = "Satisfied"

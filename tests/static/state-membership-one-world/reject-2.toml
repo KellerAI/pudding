@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "where"
+note = "spec, Named states, and D11: no first, new, old, crossings or temporal tests in where, even indirectly. Rejected side."

@@ -1,0 +1,10 @@
+exit = 1
+goals = 2
+
+[[claim]]
+id = "C.go#requires[1]"
+verdict = "Violated"
+
+[[claim]]
+id = "C.go2#requires[1]"
+verdict = "Violated"

@@ -1,0 +1,618 @@
+[
+  {
+    "name": "10 entities",
+    "exit": "0",
+    "ms": 610,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Satisfied Satisfied Satisfied Satisfied"
+  },
+  {
+    "name": "20 entities",
+    "exit": "0",
+    "ms": 4626,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Satisfied Satisfied Satisfied Satisfied"
+  },
+  {
+    "name": "30 entities",
+    "exit": "0",
+    "ms": 18033,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Satisfied Satisfied Satisfied Satisfied"
+  },
+  {
+    "name": "50 entities",
+    "exit": "0",
+    "ms": 116371,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Satisfied Satisfied Satisfied Satisfied"
+  },
+  {
+    "name": "method with 8 parameters",
+    "exit": "0",
+    "ms": 26,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Satisfied"
+  },
+  {
+    "name": "method with 30 parameters",
+    "exit": "0",
+    "ms": 37,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Satisfied"
+  },
+  {
+    "name": "4 nested quantifiers",
+    "exit": "1",
+    "ms": 8,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Violated"
+  },
+  {
+    "name": "8 nested quantifiers",
+    "exit": "1",
+    "ms": 241,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Unsupported"
+  },
+  {
+    "name": "30 nested quantifiers",
+    "exit": "1",
+    "ms": 197,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Unsupported"
+  },
+  {
+    "name": "150 nested quantifiers",
+    "exit": "2",
+    "ms": 0,
+    "bad": null,
+    "note": "E0115 nested too deeply"
+  },
+  {
+    "name": "90 nested parentheses",
+    "exit": "1",
+    "ms": 9,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Violated"
+  },
+  {
+    "name": "5000 nested parentheses",
+    "exit": "2",
+    "ms": 0,
+    "bad": null,
+    "note": "E0115 nested too deeply"
+  },
+  {
+    "name": "200000 nested parentheses",
+    "exit": "2",
+    "ms": 8,
+    "bad": null,
+    "note": "E0115 nested too deeply"
+  },
+  {
+    "name": "100000 negations",
+    "exit": "2",
+    "ms": 2,
+    "bad": null,
+    "note": "E0115 nested too deeply"
+  },
+  {
+    "name": "2000 conjuncts",
+    "exit": "1",
+    "ms": 16,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Violated"
+  },
+  {
+    "name": "50000 conjuncts",
+    "exit": "1",
+    "ms": 198,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Unsupported"
+  },
+  {
+    "name": "200 claims",
+    "exit": "0",
+    "ms": 271,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Satisfied Satisfied Satisfied Satisfied"
+  },
+  {
+    "name": "200 independent goals over writes",
+    "exit": "1",
+    "ms": 201,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Violated Violated Violated Violated"
+  },
+  {
+    "name": "60 ternary relations",
+    "exit": "1",
+    "ms": 16,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Violated"
+  },
+  {
+    "name": "chain of 60 required calls",
+    "exit": "0",
+    "ms": 5225,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, "
+  },
+  {
+    "name": "binary tree of required calls, depth 13",
+    "exit": "0",
+    "ms": 292,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, "
+  },
+  {
+    "name": "60 nested models",
+    "exit": "0",
+    "ms": 4,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, "
+  },
+  {
+    "name": "long name",
+    "exit": "0",
+    "ms": 58,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, "
+  },
+  {
+    "name": "empty file",
+    "exit": "0",
+    "ms": 4,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, "
+  },
+  {
+    "name": "only comments",
+    "exit": "0",
+    "ms": 4,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, "
+  },
+  {
+    "name": "chain of 300 imports",
+    "exit": "0",
+    "ms": 17,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, "
+  },
+  {
+    "name": "cycle of imports",
+    "exit": "0",
+    "ms": 8,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, "
+  },
+  {
+    "name": "cycle of inclusions",
+    "exit": "2",
+    "ms": 0,
+    "bad": null,
+    "note": "E1007 inclusion cycle: `A` already contains this model"
+  },
+  {
+    "name": "file that imports itself",
+    "exit": "0",
+    "ms": 8,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, "
+  },
+  {
+    "name": "--scope 12",
+    "exit": "1",
+    "ms": 8,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Violated"
+  },
+  {
+    "name": "--scope 1000",
+    "exit": "1",
+    "ms": 49,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Violated"
+  },
+  {
+    "name": "--scope 4294967295",
+    "exit": "1",
+    "ms": 4,
+    "bad": null,
+    "note": "consistency inconclusive, feasibility inconclusive, Unsupported"
+  },
+  {
+    "name": "--scope 0",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "pd: `--scope` needs a whole number of at least 1 in range, not `0`"
+  },
+  {
+    "name": "--scope 99999999999999999999",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "pd: `--scope` needs a whole number of at least 1 in range, not `99999999999999999999`"
+  },
+  {
+    "name": "--steps 0",
+    "exit": "1",
+    "ms": 9,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Violated"
+  },
+  {
+    "name": "--steps 30",
+    "exit": "1",
+    "ms": 8,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Violated"
+  },
+  {
+    "name": "--steps 4294967295",
+    "exit": "1",
+    "ms": 7,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Violated"
+  },
+  {
+    "name": "--timeout 1",
+    "exit": "1",
+    "ms": 8,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Violated"
+  },
+  {
+    "name": "--seed 4294967295",
+    "exit": "1",
+    "ms": 8,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Violated"
+  },
+  {
+    "name": "--without no.such.claim",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "no constraint, clause, policy, inventory or seal `no.such.claim` in this design"
+  },
+  {
+    "name": "40 checks at once in one directory",
+    "exit": "1",
+    "ms": 8,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Violated"
+  },
+  {
+    "name": "30 checks with receipts at once",
+    "exit": "0",
+    "ms": 27,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Satisfied"
+  },
+  {
+    "name": "receipts after them",
+    "exit": "0",
+    "ms": 0,
+    "bad": null,
+    "note": ""
+  },
+  {
+    "name": "no z3 on PATH",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "cannot run the SMT solver `z3`: program not found; install Z3 and make sure it is on PATH"
+  },
+  {
+    "name": "z3 is not executable",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "cannot run the SMT solver `z3`: Permission denied (os error 13)"
+  },
+  {
+    "name": "z3 exits at once",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "cannot run the SMT solver `z3`: `--version` failed (exit status: 1): "
+  },
+  {
+    "name": "z3 is silent and exits 0",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "cannot run the SMT solver `z3`: `--version` failed (exit status: 0): "
+  },
+  {
+    "name": "z3 prints garbage",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "cannot run the SMT solver `z3`: `--version` failed (exit status: 0): "
+  },
+  {
+    "name": "z3 says sat to everything",
+    "exit": "3",
+    "ms": 120014,
+    "bad": null,
+    "note": "solver process failed: no answer within 120s\n  in: (set-option :produce-models true)"
+  },
+  {
+    "name": "z3 says unsat to everything",
+    "exit": "3",
+    "ms": 120008,
+    "bad": null,
+    "note": "solver process failed: no answer within 120s\n  in: (set-option :produce-models true)"
+  },
+  {
+    "name": "z3 hangs",
+    "exit": "3",
+    "ms": 120008,
+    "bad": null,
+    "note": "solver process failed: no answer within 120s\n  in: (set-option :produce-models true)"
+  },
+  {
+    "name": "z3 is another program",
+    "exit": "3",
+    "ms": 2,
+    "bad": null,
+    "note": "solver process failed: exit status: 0; last output: Hello 1.0\n  in: (set-option :produce-models true)"
+  },
+  {
+    "name": "z3 is a broken binary",
+    "exit": "3",
+    "ms": 2,
+    "bad": null,
+    "note": "cannot run the SMT solver `z3`: Exec format error (os error 8)"
+  },
+  {
+    "name": "world: valid",
+    "exit": "1",
+    "ms": 27,
+    "bad": null,
+    "note": "consistency passed, feasibility not_applicable, Violated"
+  },
+  {
+    "name": "start: valid",
+    "exit": "1",
+    "ms": 16,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Violated"
+  },
+  {
+    "name": "world: empty file",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: 1:1: expected a JSON value, found end of input"
+  },
+  {
+    "name": "start: empty file",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: 1:1: expected a JSON value, found end of input"
+  },
+  {
+    "name": "world: not JSON",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: 1:14: expected a JSON value, found end of input"
+  },
+  {
+    "name": "start: not JSON",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: 1:14: expected a JSON value, found end of input"
+  },
+  {
+    "name": "world: not UTF-8",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: not UTF-8 text"
+  },
+  {
+    "name": "start: not UTF-8",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: not UTF-8 text"
+  },
+  {
+    "name": "world: a list",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: the file: expected an object, found array"
+  },
+  {
+    "name": "start: a list",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: the file: expected an object, found array"
+  },
+  {
+    "name": "world: empty object",
+    "exit": "1",
+    "ms": 17,
+    "bad": null,
+    "note": "consistency passed, feasibility not_applicable, Unsupported"
+  },
+  {
+    "name": "start: empty object",
+    "exit": "1",
+    "ms": 8,
+    "bad": null,
+    "note": "consistency passed, feasibility passed, Violated"
+  },
+  {
+    "name": "world: null members",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: `entities`: expected an object, found null"
+  },
+  {
+    "name": "start: null members",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: `entities`: expected an object, found null"
+  },
+  {
+    "name": "world: unknown entity",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: no entity `Window` in this design"
+  },
+  {
+    "name": "start: unknown entity",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: no entity `Window` in this design"
+  },
+  {
+    "name": "world: unknown relation",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: no relation `Door.closed` in this design"
+  },
+  {
+    "name": "start: unknown relation",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: no relation `Door.closed` in this design"
+  },
+  {
+    "name": "world: unknown instance",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: relation `Door.open`, row [\"d9\"]: `d9` is not among the instances of Door under `entities`"
+  },
+  {
+    "name": "start: unknown instance",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: relation `Door.open`, row [\"d9\"]: `d9` is not among the instances of Door under `entities`"
+  },
+  {
+    "name": "world: wrong arity",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: relation `Door.open`, row [\"d1\",\"d1\"]: 2 names, but the relation has 1 arguments"
+  },
+  {
+    "name": "start: wrong arity",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: relation `Door.open`, row [\"d1\",\"d1\"]: 2 names, but the relation has 1 arguments"
+  },
+  {
+    "name": "world: row both true and false",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: relation `Door.open`: row [\"d1\"] is listed as both true and false"
+  },
+  {
+    "name": "start: row both true and false",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: relation `Door.open`: row [\"d1\"] is listed as both true and false"
+  },
+  {
+    "name": "world: duplicate instance",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: entity `Door`: `d1` is listed twice"
+  },
+  {
+    "name": "start: duplicate instance",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: entity `Door`: `d1` is listed twice"
+  },
+  {
+    "name": "world: bad coverage",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: entity `Door`: `coverage` must be \"partial\" or \"complete\""
+  },
+  {
+    "name": "start: bad coverage",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: entity `Door`: `coverage` must be \"partial\" or \"complete\""
+  },
+  {
+    "name": "world: numbers for names",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: entity `Door`: instances are named by nonempty strings"
+  },
+  {
+    "name": "start: numbers for names",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: entity `Door`: instances are named by nonempty strings"
+  },
+  {
+    "name": "world: 20000 instances",
+    "exit": "1",
+    "ms": 158,
+    "bad": null,
+    "note": "consistency inconclusive, feasibility inconclusive, Unsupported"
+  },
+  {
+    "name": "start: 20000 instances",
+    "exit": "1",
+    "ms": 148,
+    "bad": null,
+    "note": "consistency inconclusive, feasibility inconclusive, Unsupported"
+  },
+  {
+    "name": "world: 100000 nested lists",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: 1:257: nesting deeper than 256 levels"
+  },
+  {
+    "name": "start: 100000 nested lists",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "w.json: 1:257: nesting deeper than 256 levels"
+  },
+  {
+    "name": "world: missing file",
+    "exit": "3",
+    "ms": 0,
+    "bad": null,
+    "note": "missing.json: no such file or directory"
+  }
+]

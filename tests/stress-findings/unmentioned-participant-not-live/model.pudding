@@ -1,0 +1,4 @@
+entity T1:
+    attribute p2(self) := opaque "Observed"
+    requires c10 := reachable (for all T1(x9): !x9.p2())
+closes entity *(T1)

@@ -1,0 +1,6 @@
+exit = 1
+note = "check_semantics.py, query \"push no write to promised bit\" (sat). The frame excludes the flag push must clear, so some enabled input has no legal success."
+
+[[claim]]
+id = "Queue.push"
+verdict = "Conflicted"

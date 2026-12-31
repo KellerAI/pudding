@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "shell"
+note = "spec, Context and disambiguation: a shell command needs a nonempty executable and string arguments. Rejected side."

@@ -1,0 +1,16 @@
+entity Queue:
+    attribute ~empty(self) := opaque "Nothing is waiting"
+
+    closed * changes Queue.~empty():
+        Queue.pop changes Queue.~empty()
+
+    action push():
+        accepts if true
+        changes only self.~empty()
+        ensures !self.~empty()
+
+    action pop():
+        accepts if true
+        changes only self.~empty()
+
+    closes action *

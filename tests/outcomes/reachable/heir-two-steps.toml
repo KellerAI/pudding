@@ -1,0 +1,6 @@
+exit = 0
+note = "Derived by hand from the decisions, before any run. D77, D94: a door of an undeclared kind keeps what both actions owe, so the way of two steps is there for it as well."
+
+[[claim]]
+id = "Door.shuts"
+verdict = "Satisfied"

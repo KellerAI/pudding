@@ -1,0 +1,12 @@
+# D61. As sealed.pudding with a second method, which may call cycle and repair what that left.
+entity Valve:
+    attribute ~open(self) := opaque "Valve position"
+    ensures ~steady := self.~open()
+
+    action cycle():
+        requires self.~open()
+    action restore():
+        pass
+
+    closes action *
+closes entity *(Valve)

@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "unique"
+note = "spec, Context and disambiguation and Q16: unique modifies an ordinary existential binder only. Rejected side."

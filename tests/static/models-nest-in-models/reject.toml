@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "model"
+note = "spec, Context and disambiguation: models nest at file or model scope. Rejected side."

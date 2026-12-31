@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "cycl"
+note = "spec, Types and refinement: inheritance is acyclic. Rejected side."

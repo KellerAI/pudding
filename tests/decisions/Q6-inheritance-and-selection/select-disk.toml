@@ -1,0 +1,6 @@
+exit = 0
+note = "Q6/D18: selecting one realization binds the role throughout. All selected stores agree. This says nothing about a mix."
+
+[[claim]]
+id = "uniform"
+verdict = "Satisfied"

@@ -1,0 +1,3 @@
+exit = 2
+note = "An abstract child is a child."
+error_contains = "is final"

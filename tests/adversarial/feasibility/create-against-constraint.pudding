@@ -1,0 +1,8 @@
+entity A:
+    ensures ~solo := for all A(b): b = self
+    closed action *:
+        static action mk() returns A:
+            accepts if true
+            changes only new(result)
+            ensures new(result)
+closes entity *(A)

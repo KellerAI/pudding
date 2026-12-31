@@ -1,0 +1,2 @@
+finite entity Site:
+    static attribute public() := true

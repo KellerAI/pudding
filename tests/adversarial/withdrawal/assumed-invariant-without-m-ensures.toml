@@ -1,0 +1,7 @@
+exit = 0
+entry = "assumed-invariant.pudding"
+flags = ["--without", "A.m#ensures[1]"]
+
+[[claim]]
+id = "A.g"
+verdict = "Satisfied"

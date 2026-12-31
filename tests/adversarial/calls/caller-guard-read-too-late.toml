@@ -1,0 +1,6 @@
+exit = 1
+note = "Relay.go calls Assistant.work while nobody is busy; work sets busy and calls Sink.send, which delivers beneath the assistant."
+
+[[claim]]
+id = "Assistant.quiet"
+verdict = "Violated"

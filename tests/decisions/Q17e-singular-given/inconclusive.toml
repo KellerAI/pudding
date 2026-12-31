@@ -1,0 +1,7 @@
+exit = 1
+goals = 1
+note = "Q17e/D32: the binding holds in every reachable world (armed starts false and has no writer), but it is not inductive alone: from an unreachable armed world steal breaks it. v0.1 does no invariant strengthening, so the honest result is Unsupported. A stronger prover may report Satisfied; Violated is always wrong."
+
+[[claim]]
+id = "Job.owner#given"
+verdict = "Unsupported"

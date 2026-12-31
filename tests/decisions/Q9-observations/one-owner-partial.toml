@@ -1,0 +1,8 @@
+entry = "jobs.pudding"
+flags = ["--world", "one-owner-partial.json"]
+exit = 1
+note = "Q9/D21: one observed owner and an unknown second candidate leave uniqueness unresolved. A solver completion is not an observation."
+
+[[claim]]
+id = "Job.oneOwner"
+verdict = "Unsupported"

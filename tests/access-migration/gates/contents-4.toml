@@ -1,0 +1,7 @@
+entry = "contents.pudding"
+exit = 1
+note = "D61, answer 9: it is, on the objects of the model."
+
+[[claim]]
+id = "Robot.crack"
+verdict = "Conflicted"

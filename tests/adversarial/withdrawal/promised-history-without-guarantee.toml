@@ -1,0 +1,7 @@
+exit = 1
+entry = "promised-history.pudding"
+flags = ["--without", "Lamp.switch#ensures[1]"]
+
+[[claim]]
+id = "Lamp.can_light"
+verdict = "Unsupported"

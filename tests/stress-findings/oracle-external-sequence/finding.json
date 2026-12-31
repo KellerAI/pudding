@@ -1,0 +1,9 @@
+{
+  "id": "oracle-external-sequence",
+  "severity": "low",
+  "fault": "pudding-ref",
+  "status": "fixed: the interpreter answers `holds`",
+  "origin": "diff: seed 60000487 (reported as critical)",
+  "diagnosis": "pd is right. The interpreter let one external action introduce an object, call m4 twice and write p1 in the same step. An external step is exactly one direct action (semantics B4); a sequence needs an undeclared method, and here `blocks self invokes T0.*` keeps those from calling m4.",
+  "command": "pd check model.pudding --json"
+}

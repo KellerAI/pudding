@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Access and authority: the private declaration controls admission to itself. Well-formed side."

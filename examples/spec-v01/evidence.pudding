@@ -1,0 +1,26 @@
+entity Job:
+    pass
+
+abstract entity Directory:
+    abstract attribute ~listed(self, j: Job)
+        :: requires evidence shell("verify-index", *, ...)
+
+private entity Catalog(Directory):
+    attribute ~listed(self, j: Job) := opaque "Catalog membership"
+        :: evidence shell("verify-index", "catalog.json", "--jobs")
+        :: evidence citation("catalog.py", 42, "job_id", "catalog")
+
+    guarded action lookup(j: Job) returns Job:
+        accepts if true
+        changes nothing
+        ensures result = j
+            :: evidence shell("check-result", "Catalog.lookup")
+
+        :: evidence shell("check-action", "Catalog.lookup")
+
+    closes action *
+        :: evidence exhaustive shell("list-api", "Catalog")
+
+    :: evidence shell("check-entity", "Catalog")
+
+requires implementation Directory

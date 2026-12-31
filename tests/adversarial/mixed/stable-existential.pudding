@@ -1,0 +1,12 @@
+entity Key:
+    attribute master(self) := opaque "Master"
+    closes action *
+model M:
+    attribute ~on() := opaque "On"
+    ensures ~s := !~on() if first
+    requires canOn := reachable ~on()
+    closed action *:
+        action go():
+            rejects if !(for some Key(k): k.master())
+            changes only self.~on()
+            ensures ~on()

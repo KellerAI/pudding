@@ -1,0 +1,10 @@
+exit = 1
+note = "D96: one lost key blocks Desk from creating any, and with none lost the new one may be lost."
+
+[[claim]]
+id = "Desk.issue#requires[1]"
+verdict = "Violated"
+
+[[claim]]
+id = "Desk.issue"
+verdict = "Conflicted"

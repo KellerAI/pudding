@@ -1,0 +1,8 @@
+entry = "step-shut.pudding"
+flags = ["--start", "start-11-01.json"]
+exit = 0
+note = "check_semantics.evidence, two-file study: opened/approved per file = 11-01; only shut may happen. Covers 2 of the 66 transitions, 0 bad."
+
+[[claim]]
+id = "File.authorized"
+verdict = "Satisfied"

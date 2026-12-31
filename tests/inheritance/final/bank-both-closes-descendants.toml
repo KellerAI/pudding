@@ -1,0 +1,8 @@
+entry = "bank-both.pudding"
+flags = ["--without", "Bank.Account#closes-descendants"]
+exit = 0
+note = "Each of the two is enough."
+
+[[claim]]
+id = "Bank.Account.stays"
+verdict = "Satisfied"

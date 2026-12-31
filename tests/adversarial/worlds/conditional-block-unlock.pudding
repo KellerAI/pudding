@@ -1,0 +1,12 @@
+entity Job:
+    attribute ~bad(self) := opaque "Bad"
+    state ~Locked(self):
+        blocks * invokes self.spoil
+    ensures ~s := (!self.~bad() and self.~Locked()) if (first or new(self))
+    requires ~g := !self.~bad() if self.~Locked()
+    requires ~h := !self.~bad()
+    closed action *:
+        action spoil():
+            changes only self.~bad()
+        action turn():
+            changes only self.~Locked()

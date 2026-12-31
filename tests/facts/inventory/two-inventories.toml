@@ -1,0 +1,10 @@
+exit = 1
+note = "Overlapping inventories intersect: pop is left."
+
+[[claim]]
+id = "Queue.push#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Queue.pop#requires[1]"
+verdict = "Violated"

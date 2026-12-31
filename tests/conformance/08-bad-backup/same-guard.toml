@@ -1,0 +1,6 @@
+exit = 1
+note = "Conformance row 8: both arms refuse an archived parcel, so the backup obligation is impossible there."
+
+[[claim]]
+id = "Kiosk.lookup"
+verdict = "Conflicted"

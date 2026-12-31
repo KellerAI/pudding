@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "command": "check",
+  "source": {
+    "entry": "model.pudding",
+    "root": null,
+    "claim": null,
+    "files": [
+      {
+        "path": "model.pudding",
+        "sha256": "8039011058664847b2cf68bb777bc48c2d39675dcff343686f7df29765cb35e3"
+      }
+    ],
+    "selections": [
+      {
+        "role": "Job",
+        "realization": "StoredJob"
+      }
+    ],
+    "observations": null,
+    "without": [],
+    "open_inventories": false
+  },
+  "diagnostics": [],
+  "checks": {
+    "link": {
+      "status": "passed",
+      "detail": null
+    },
+    "consistency": {
+      "status": "passed",
+      "detail": "a start exists, for example with no objects"
+    },
+    "feasibility": {
+      "status": "inconclusive",
+      "detail": "Job.note: no accepted input was found, with up to 2 objects per type before (L-scope)"
+    },
+    "dependencies": null,
+    "goals": 0,
+    "stuck": [],
+    "no_success": [],
+    "not_applicable": []
+  },
+  "claims": [],
+  "assumptions": [],
+  "inventories": [],
+  "evidence": {
+    "items": [],
+    "gaps": [
+      {
+        "id": "Job.note#changes[1]",
+        "required": false,
+        "detail": "no evidence supplied"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "Job.note#changes[1]",
+        "status": "missing",
+        "detail": "no check is attached"
+      }
+    ]
+  },
+  "solver": {
+    "name": "z3",
+    "version": "4.13.3 - 64 bit",
+    "seed": null,
+    "scope": 3,
+    "depth": null,
+    "steps": null,
+    "timeout_ms": 10000
+  },
+  "acceptance": {
+    "accepted": false,
+    "mode": {
+      "no_assumptions": false,
+      "require_evidence": false,
+      "offline": false
+    },
+    "reasons": [
+      "feasibility is inconclusive"
+    ]
+  },
+  "exit": 1
+}

@@ -1,0 +1,8 @@
+stage = 4
+entry = "banking-star.pudding"
+exit = 1
+note = "D50: writes self.* is the same."
+
+[[claim]]
+id = "frozenStays"
+verdict = "Violated"

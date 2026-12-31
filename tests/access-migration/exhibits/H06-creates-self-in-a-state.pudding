@@ -1,0 +1,12 @@
+# D50 calls `creates self` in an entity a literal target, the family. Answer 10 calls `self` in a state value-bound.
+# state_creates=some: while any key is lost, Desk creates no key. new: Desk creates no key that is lost at its birth.
+# pd (d15be36) reads "new" here and "some" where the actor is `self` too.
+#: ask stage=4 Desk.cut | creates | Key = when
+#: ask stage=4 state_creates=new Desk.cut | creates | Key = when
+#: rules stage=4
+entity Key:
+    state Lost(self):
+        blocks Desk creates self
+entity Desk:
+    action cut():
+        pass

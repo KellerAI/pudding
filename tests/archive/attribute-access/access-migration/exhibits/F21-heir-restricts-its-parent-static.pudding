@@ -1,0 +1,15 @@
+# D56.8 with D41. Whole-entity groups include statics, and an heir's members include inherited ones.
+# So the heir's `writes self` reaches a static of its parent, which it does not control: invalid.
+#: rules Premium#blocks[1] ISSUER
+#: rules inherited_static=no
+# Reviewed: confirmed, answer 9. E3002. Narrowed to vip the block is valid: F21b.
+#: rules stage=4 Premium#blocks[1] ISSUER
+entity Account:
+    static attribute ~frozenAll() := opaque "All frozen"
+
+entity Premium(Account):
+    attribute ~vip(self) := opaque "Vip"
+    blocks Clerk writes self
+
+entity Clerk:
+    pass

@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "given"
+note = "Q16/D27: reject access modifiers on a given. Rejected side."

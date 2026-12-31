@@ -1,0 +1,17 @@
+# D61, group C. As inherited.pudding, but only suspend may write the flag, and it sets it. A suspended
+# account is a start, so reactivate cannot finish there.
+entity Account:
+    attribute ~suspended(self) := opaque "Account is suspended"
+    closed * changes Account.~suspended():
+        Account.suspend changes Account.~suspended()
+
+    action suspend():
+        accepts if true
+        changes only self.~suspended()
+        ensures self.~suspended()
+
+entity PremiumAccount(Account):
+    action reactivate():
+        accepts if true
+        changes only self.~suspended()
+        ensures !self.~suspended()

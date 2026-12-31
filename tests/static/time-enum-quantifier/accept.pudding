@@ -1,0 +1,5 @@
+closed enum Kind: Small, Large
+
+entity Box:
+    attribute kind(self, k: Kind) := opaque "Kind"
+    requires sized := for some unique Kind(k): self.kind(k)

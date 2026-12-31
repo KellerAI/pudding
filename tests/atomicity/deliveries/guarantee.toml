@@ -1,0 +1,10 @@
+exit = 1
+note = "D53: an action that may not deliver cannot promise to have delivered."
+
+[[claim]]
+id = "Assistant.review"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Assistant.reply#requires[1]"
+verdict = "Satisfied"

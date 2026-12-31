@@ -1,0 +1,6 @@
+exit = 1
+note = "Issue 11. Another choice, another answer."
+
+[[claim]]
+id = "allLicensed"
+verdict = "Violated"

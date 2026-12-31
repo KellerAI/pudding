@@ -1,0 +1,13 @@
+entity Safe:
+    attribute ~open(self) := opaque "Door is open"
+
+    private action unlock():
+        changes only self.~open()
+        ensures self.~open()
+
+    action inspect():
+        permits Clerk invokes self.unlock
+        changes nothing
+
+entity Clerk:
+    pass

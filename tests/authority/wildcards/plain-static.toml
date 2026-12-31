@@ -1,0 +1,2 @@
+exit = 0
+note = "D95: a shared static action belongs to the scope that declares it, whoever inherits it. Bank.* leaves it out."

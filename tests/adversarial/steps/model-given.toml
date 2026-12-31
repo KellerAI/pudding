@@ -1,0 +1,10 @@
+exit = 1
+goals = 2
+
+[[claim]]
+id = "M.boss#given"
+verdict = "Violated"
+
+[[claim]]
+id = "M.g"
+verdict = "Unsupported"

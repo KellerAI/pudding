@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "cannot appear in"
+note = "D53: a condition of a call is evaluated before the call."

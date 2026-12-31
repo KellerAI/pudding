@@ -1,0 +1,7 @@
+entity Door:
+    attribute ~shut(self) := opaque "Shut"
+    attribute ~r(self, a0: Door, a1: Door, a2: Door, a3: Door, a4: Door, a5: Door, a6: Door, a7: Door, a8: Door, a9: Door, a10: Door, a11: Door, a12: Door, a13: Door, a14: Door, a15: Door, a16: Door, a17: Door, a18: Door, a19: Door) := opaque "R"
+    action close():
+        changes only self.~shut()
+        ensures self.~shut()
+requires ~g := (some Door) or !(some Door)

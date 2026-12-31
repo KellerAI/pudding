@@ -1,0 +1,16 @@
+closed enum K: One, Two
+entity T1:
+    attribute ~p(self) := opaque "Observed"
+    ensures ~safe := !self.~p()
+entity A:
+    attribute ~busy(self) := opaque "Busy"
+    action one():
+        accepts if !self.~busy()
+        rejects if self.~busy()
+        changes nothing
+    action second(t: T1):
+        accepts if true
+        changes only t.~p()
+    action top(t: T1):
+        accepts if true
+        invokes self.one() otherwise self.second(t)

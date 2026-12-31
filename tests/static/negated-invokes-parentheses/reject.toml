@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "invokes"
+note = "spec, Context and disambiguation and Q16: parenthesize a negated relational invokes. Rejected side."

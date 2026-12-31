@@ -1,0 +1,2 @@
+exit = 0
+note = "Door.close may change the fact that realizes the slot of Door, without a helper of Latch (D80)."

@@ -1,0 +1,6 @@
+exit = 1
+note = "If allowed(k) is false for every k, nothing ever turns on."
+
+[[claim]]
+id = "M.canOn"
+verdict = "Unsupported"

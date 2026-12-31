@@ -1,0 +1,12 @@
+effect Listen(s: Server)
+
+entity Server:
+    attribute ~ready(self) := opaque "Ready for traffic"
+
+    method start():
+        changes only self.~ready()
+        generates Listen(self) while self.~ready()
+        ensures self.~ready()
+
+requires safeOpening :=
+    for all event e of Listen(s): (s.~ready() before e)

@@ -1,0 +1,20 @@
+entity Auth:
+    action check():
+        accepts if true
+        changes nothing
+
+    action reset():
+        accepts if true
+        changes nothing
+
+entity Log:
+    action write():
+        accepts if true
+        changes nothing
+
+entity Portal:
+    action submit(auth: Auth, log: Log):
+        accepts if true
+        invokes auth.check()
+        invokes log.write()
+        invokes only auth.check() among auth.*

@@ -1,0 +1,13 @@
+entity Key:
+    attribute ~used(self) := opaque "Used"
+
+    action use():
+        accepts if true
+        changes nothing
+
+entity Desk:
+    action take(k: Key):
+        accepts if true
+        invokes k.use()
+
+ensures ~none := !(some Key)

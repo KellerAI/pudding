@@ -1,0 +1,6 @@
+exit = 1
+note = "check_semantics.py, query \"weak start\" (sat). A start that fixes only empty admits a queue that is also full."
+
+[[claim]]
+id = "Queue.consistent"
+verdict = "Violated"

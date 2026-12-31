@@ -1,0 +1,4 @@
+entry = "unguarded.pudding"
+command = ["witness", "reach", "Route.target"]
+exit = 0
+note = "pudding_next.migration: the target stays reachable without guards. Reachability says nothing about safety."

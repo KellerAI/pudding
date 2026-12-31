@@ -1,0 +1,6 @@
+exit = 1
+note = "The shortest history has four steps; three are searched."
+
+[[claim]]
+id = "finishes"
+verdict = "Unsupported"

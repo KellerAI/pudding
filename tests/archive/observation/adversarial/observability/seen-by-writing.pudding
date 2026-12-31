@@ -1,0 +1,19 @@
+closed enum Answer: Yes, No
+
+entity Vault:
+    private attribute ~armed(self) := opaque "Armed"
+    private attribute ~probed(self) := opaque "Probe is on"
+    attribute ~lit(self) := self.~armed() and self.~probed()
+    permits Guard.look writes self.~probed()
+    closes action *
+
+entity Guard:
+    closes action *
+
+    action look(v: Vault) returns Answer:
+        changes only v.~probed()
+        never invokes *
+        ensures (result = Answer.Yes) = v.~armed()
+
+closes entity *(Vault)
+closes entity *(Guard)

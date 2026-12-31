@@ -1,0 +1,1 @@
+{"entities":{"Job":{"instances":["j1"],"coverage":"partial"}},"relations":{"Job.bad":{"true":[],"coverage":"complete"}}}

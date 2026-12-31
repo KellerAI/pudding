@@ -1,0 +1,7 @@
+entity Node:
+    attribute ~up(self) := opaque "Up"
+    ensures ~s := !self.~up() if (first or new(self))
+    requires low := always !self.~up()
+    closed action *:
+        action raise():
+            changes only self.~up()

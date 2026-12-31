@@ -1,0 +1,22 @@
+closed enum Route: North, South, West
+
+entity Map:
+    private attribute ~north(self) := opaque "North is closed"
+    private attribute ~south(self) := opaque "South is closed"
+    ensures ~start := (!self.~north() and !self.~south()) if (first or new(self))
+    requires ~open := !self.~north() and !self.~south()
+    closes action *
+
+entity Dispatcher:
+    closes action *
+
+    action choose(m: Map) returns Route:
+        changes nothing
+        never invokes *
+        ensures result != Route.North if m.~north()
+        ensures result != Route.South if (!m.~north() and m.~south())
+        ensures result != Route.West if (!m.~north() and !m.~south())
+
+closes entity *(Map)
+closes entity *(Dispatcher)
+ensures ~seed := (some Map and some Dispatcher) if first

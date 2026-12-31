@@ -1,0 +1,20 @@
+# D61, answer 9. What the objects of a model inherit is part of the model, on them only.
+entity Box:
+    action unlock():
+        accepts if true
+        changes nothing
+entity Crate(Box):
+    pass
+
+model Bank:
+    blocks Robot invokes self
+    entity Safe(Box):
+        pass
+
+entity Robot:
+    action crack(s: Bank.Safe):
+        accepts if true
+        invokes s.unlock()
+    action unpack(c: Crate):
+        accepts if true
+        invokes c.unlock()

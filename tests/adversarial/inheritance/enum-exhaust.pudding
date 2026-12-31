@@ -1,0 +1,9 @@
+closed enum K: A, B, C, D
+model M:
+    attribute ~on(k: K) := opaque "On"
+    ensures ~s := (for all K(k): !~on(k)) if first
+    requires ~g := !(~on(K.A) and ~on(K.B) and ~on(K.C) and ~on(K.D))
+    closed action *:
+        action go(k: K):
+            rejects if for some K(j): j != k and ~on(j) and (for some K(i): i != j and i != k and ~on(i))
+            changes only self.~on(k)

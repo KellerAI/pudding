@@ -1,0 +1,6 @@
+exit = 1
+note = "The action exists and Clerk may not call it."
+
+[[claim]]
+id = "Clerk.finish"
+verdict = "Conflicted"

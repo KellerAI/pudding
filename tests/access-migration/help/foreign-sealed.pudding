@@ -1,0 +1,10 @@
+# D61, group C. As foreign.pudding, but Worker has no methods, so a busy worker stays busy.
+entity Worker:
+    attribute ~busy(self) := opaque "Controlled by the worker"
+    closes action *
+closes entity *(Worker)
+
+entity Planner:
+    action assign(w: Worker):
+        accepts if true
+        ensures !w.~busy()

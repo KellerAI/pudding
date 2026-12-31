@@ -1,0 +1,6 @@
+exit = 1
+note = "D96, finite control: without never invokes * somebody else introduces the key."
+
+[[claim]]
+id = "Desk.issue#requires[1]"
+verdict = "Violated"

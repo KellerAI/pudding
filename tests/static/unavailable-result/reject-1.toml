@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "result"
+note = "spec, Context and disambiguation: reject unavailable results. Rejected side."

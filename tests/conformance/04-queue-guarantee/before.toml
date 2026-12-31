@@ -1,0 +1,6 @@
+exit = 0
+note = "Conformance row 4: the queue proof with both update guarantees."
+
+[[claim]]
+id = "Queue.consistent"
+verdict = "Satisfied"

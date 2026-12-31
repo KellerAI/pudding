@@ -1,0 +1,6 @@
+exit = 0
+note = "D94: nothing extends Account and Bank lets nobody in. The bank example of spec.txt without its population."
+
+[[claim]]
+id = "Bank.Account.stays"
+verdict = "Satisfied"

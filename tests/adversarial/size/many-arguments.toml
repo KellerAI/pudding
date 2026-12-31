@@ -1,0 +1,6 @@
+exit = 1
+note = "One relation with 21 arguments has two million rows for two objects."
+
+[[claim]]
+id = "g"
+verdict = "Satisfied"

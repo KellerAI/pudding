@@ -1,0 +1,6 @@
+exit = 1
+note = "pudding_states.postconditions: \"freshness alone can duplicate logical work\" (sat). Always creating leaves two matches when one already existed."
+
+[[claim]]
+id = "Desk.issue#requires[1]"
+verdict = "Violated"

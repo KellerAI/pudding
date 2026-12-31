@@ -1,0 +1,8 @@
+entry = "step-switch.pudding"
+flags = ["--start", "start-101.json"]
+exit = 0
+note = "pudding_next.migration: one of the 13 enabled pairs. From new/routed/old = 101, switch preserves availability."
+
+[[claim]]
+id = "Route.continuity"
+verdict = "Satisfied"

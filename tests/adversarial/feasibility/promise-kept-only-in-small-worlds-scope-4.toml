@@ -1,0 +1,11 @@
+exit = 1
+entry = "promise-kept-only-in-small-worlds.pudding"
+flags = ["--scope", "4"]
+
+[[claim]]
+id = "Lamp.can_light"
+verdict = "Unsupported"
+
+[[claim]]
+id = "Lamp.light"
+verdict = "Conflicted"

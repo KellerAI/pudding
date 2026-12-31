@@ -1,0 +1,8 @@
+stage = 0
+entry = "write-hidden-itself.pudding"
+exit = 1
+note = "Before D43 and D61. It may write what it may not read, but the value to write depends on the value before."
+
+[[claim]]
+id = "Lamp.toggle"
+verdict = "Conflicted"

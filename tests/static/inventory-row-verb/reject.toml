@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "changes"
+note = "spec, Inventorying direct actions: each row uses the same verb. Rejected side."

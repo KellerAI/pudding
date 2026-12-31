@@ -1,0 +1,5 @@
+entity A:
+    attribute ~x(self) := opaque "X"
+    requires ~solo := (for all A(b): b = self) if new(self)
+    closes action *
+closes entity *(A)

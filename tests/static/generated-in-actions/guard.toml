@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "cannot appear in `rejects if`"
+note = "D53: a guard is evaluated at the entry."

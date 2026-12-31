@@ -1,0 +1,17 @@
+entity Blob:
+    pass
+
+private effect Stored(b: Blob):
+    permits Sink.persist generates self
+
+entity Sink:
+    action persist(b: Blob):
+        generates Stored(b)
+
+entity Assistant:
+    requires quiet := never (for some Blob(b): generated Stored(b))
+
+    action reply(b: Blob, sink: Sink):
+        pass
+
+    closes action *

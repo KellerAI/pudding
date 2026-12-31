@@ -1,0 +1,13 @@
+entity Actor1:
+    pass
+entity Sub1(Actor1):
+    pass
+entity Job:
+    attribute ~bad(self) := opaque "Bad"
+    blocks Actor1 invokes self.spoil
+    ensures ~s := !self.~bad() if (first or new(self))
+    requires ~g := !self.~bad()
+    closed action *:
+        action spoil():
+            changes only self.~bad()
+closes entity *(Job)

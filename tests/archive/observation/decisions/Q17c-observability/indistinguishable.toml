@@ -1,0 +1,7 @@
+exit = 1
+goals = 0
+note = "Q17c/D30: each world alone has a legal answer, but two worlds that look identical to the clerk need opposite answers. No common choice exists."
+
+[[claim]]
+id = "Clerk.decide"
+verdict = "Conflicted"

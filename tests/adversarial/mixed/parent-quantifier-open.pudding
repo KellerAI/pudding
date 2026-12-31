@@ -1,0 +1,7 @@
+abstract entity P:
+    attribute ~w(self) := opaque "W"
+    closes action *
+entity C1(P):
+    ensures ~s := self.~w() if (first or new(self))
+    closes action *
+requires ~all1 := for all P(p): p.~w()

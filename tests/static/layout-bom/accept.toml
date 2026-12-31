@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "Q16: one leading UTF-8 BOM is accepted. Well-formed side."

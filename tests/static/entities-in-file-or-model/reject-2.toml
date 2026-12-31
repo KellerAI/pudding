@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "entity"
+note = "spec, Context and disambiguation: entities, enums and effects belong to a file or model. Rejected side."

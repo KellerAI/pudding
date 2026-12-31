@@ -1,0 +1,6 @@
+exit = 0
+note = "Conformance row 8: the backup accepts exactly when the primary refuses and returns the same parcel."
+
+[[claim]]
+id = "Kiosk.lookup#requires[1]"
+verdict = "Satisfied"

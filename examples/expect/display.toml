@@ -1,0 +1,5 @@
+exit = 0
+
+[[claim]]
+id = "Viewer.display#requires[1]"
+verdict = "Satisfied"

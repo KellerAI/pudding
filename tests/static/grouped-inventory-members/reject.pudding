@@ -1,0 +1,3 @@
+entity Door:
+    closed action *:
+        attribute open(self) := opaque "Open"

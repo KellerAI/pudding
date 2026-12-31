@@ -1,0 +1,17 @@
+closed enum R: Y, N
+entity A:
+    attribute ~x(self) := opaque "X"
+    attribute ~y(self) := opaque "Y"
+    closed action *:
+        action m() returns R:
+            accepts if true
+            changes nothing
+            returns some r: R where r = R.Y if self.~x()
+            returns some r: R where r = R.N if self.~y()
+        action k() returns R:
+            accepts if !(!self.~x() and !self.~y())
+            changes nothing
+            rejects if !self.~x() and !self.~y()
+            returns some r: R where r = R.Y if self.~x()
+            returns some r: R where r = R.N if self.~y() and !self.~x()
+closes entity *(A)

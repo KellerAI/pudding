@@ -1,0 +1,33 @@
+entity Agent:
+    attribute ~flagged(self) := opaque "Active flag"
+
+    state ~Quarantined(self):
+        pass
+
+    state ~AwaitingRelease(self) where self.~Quarantined() and !self.~flagged():
+        pass
+
+    ensures ~cleanStart :=
+        (!self.~flagged() and !self.~Quarantined()) if (first or new(self))
+    requires ~containment := self.~Quarantined() if self.~flagged()
+
+    closed * changes Agent.~Quarantined():
+        Agent.flag changes Agent.~Quarantined()
+        Agent.release changes Agent.~Quarantined()
+    closed * changes Agent.~flagged():
+        Agent.flag changes Agent.~flagged()
+        Agent.clearFlag changes Agent.~flagged()
+
+    action flag():
+        changes only self.~flagged(), self.~Quarantined()
+        ensures self.~flagged()
+        ensures self.~Quarantined()
+
+    action clearFlag():
+        changes only self.~flagged()
+        ensures !self.~flagged()
+
+    action release():
+        rejects if !self.~AwaitingRelease()
+        changes only self.~Quarantined()
+        ensures leaves(self.~Quarantined())

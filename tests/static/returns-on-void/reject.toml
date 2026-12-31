@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "return"
+note = "spec, Context and disambiguation: reject return clauses on void methods. Rejected side."

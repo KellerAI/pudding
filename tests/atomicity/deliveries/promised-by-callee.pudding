@@ -1,0 +1,28 @@
+# D53. What a call promises of its own deliveries counts for its caller, whoever made them, and a promise of
+# silence does not hold for the caller, who may deliver itself.
+effect Sent():
+    permits Desk.work generates self
+    permits Desk.day generates self
+
+entity Desk:
+    closed action *:
+        action work():
+            accepts if true
+            ensures generated Sent()
+
+        action idle():
+            accepts if true
+            never generates Sent()
+
+        action day():
+            accepts if true
+            invokes self.idle()
+            invokes self.work()
+            requires generated Sent()
+
+        action holiday():
+            accepts if true
+            invokes self.idle()
+            requires !generated Sent()
+
+closes entity *(Desk)

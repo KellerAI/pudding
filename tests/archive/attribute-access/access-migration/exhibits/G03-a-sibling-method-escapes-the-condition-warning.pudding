@@ -1,0 +1,17 @@
+# The reverse of G02. The warning asks for one actor that both writes the condition and is governed by it.
+# Two methods of the same robot, one trusting and one unlocking, have the route of F05 and no warning.
+#: ask stage=4 Robot.plan | writes | Door.Trusted = always
+#: ask stage=4 Robot.go | invokes | Door.unlock = when
+#: rules stage=4
+entity Robot:
+    action plan(d: Door):
+        pass
+    action go(d: Door):
+        pass
+
+entity Door:
+    permits Robot.plan writes self.~Trusted()
+    private action unlock():
+        pass
+    state ~Trusted(self):
+        permits Robot.go invokes self.unlock

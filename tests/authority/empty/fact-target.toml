@@ -1,0 +1,3 @@
+exit = 2
+note = "D97: a target of the wrong kind comes before the gate."
+error_contains = "action"

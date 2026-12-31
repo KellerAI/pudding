@@ -1,0 +1,2 @@
+exit = 0
+note = "D95: Box.open on a Safe is an action of Bank, although it is declared outside. The upper bound admits the call."

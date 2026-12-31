@@ -1,0 +1,12 @@
+entity Account:
+    attribute ~frozen(self) := opaque "Frozen"
+
+    action withdraw():
+        rejects if self.~frozen()
+
+entity Premium(Account):
+    override action withdraw():
+        accepts if !self.~frozen()
+
+closes entity *(Account)
+closes entity *(Premium)

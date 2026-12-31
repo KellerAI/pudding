@@ -1,0 +1,6 @@
+exit = 1
+note = "check_semantics.py, query \"missing hold guarantee\" (sat). flag no longer promises quarantine, so a flagged agent may stay free."
+
+[[claim]]
+id = "Agent.containment"
+verdict = "Violated"

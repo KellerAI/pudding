@@ -1,0 +1,3 @@
+entity Lamp:
+    attribute ~on(self) := opaque "On"
+    requires ~g := self.~on() if !first

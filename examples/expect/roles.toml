@@ -1,0 +1,13 @@
+exit = 1
+
+[[claim]]
+id = "StoredJob.transfer#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Job.owned"
+verdict = "Violated"
+
+[[claim]]
+id = "Job.owner#given"
+verdict = "Violated"

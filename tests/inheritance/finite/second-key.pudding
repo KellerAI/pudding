@@ -1,0 +1,10 @@
+entity Key:
+    state ~Lost(self):
+        blocks self creates Key
+
+    action copy(lost: Key) returns Key:
+        rejects if !lost.~Lost()
+        rejects if self.~Lost()
+        never invokes *
+        changes only new(result)
+        ensures new(result)

@@ -1,0 +1,7 @@
+entry = "broker.pudding"
+exit = 1
+note = "D61, answer 1: the step begins with a method that somebody outside may invoke, and gets to the flag by a call."
+
+[[claim]]
+id = "frozenStays"
+verdict = "Violated"

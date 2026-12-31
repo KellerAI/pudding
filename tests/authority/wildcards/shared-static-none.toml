@@ -1,0 +1,10 @@
+exit = 1
+note = "Access 34, before any rule. Neither is let in."
+
+[[claim]]
+id = "Box.report"
+verdict = "Conflicted"
+
+[[claim]]
+id = "M.Crate.pack"
+verdict = "Conflicted"

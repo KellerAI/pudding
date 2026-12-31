@@ -1,0 +1,6 @@
+exit = 1
+note = "pudding_states.hidden_outcomes: \"exclusive use permits losing an entitlement\" (sat). Exclusive use alone lets the entitlement vanish."
+
+[[claim]]
+id = "Right.held"
+verdict = "Violated"

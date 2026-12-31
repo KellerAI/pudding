@@ -1,0 +1,20 @@
+exit = 0
+evidence_doubles = ["check-ticket"]
+receipts_from = "before.toml"
+note = "Q11/D23: a new first requirement moves the old clause to requires[2]. The old receipt follows the claim and never supports the inserted one, although the ordinal requires[1] is reused."
+
+[[claim]]
+id = "Queue.submit#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Queue.submit#requires[2]"
+verdict = "Satisfied"
+
+[[receipt]]
+id = "Queue.submit#requires[1]"
+status = "missing"
+
+[[receipt]]
+id = "Queue.submit#requires[2]"
+status = "matched"

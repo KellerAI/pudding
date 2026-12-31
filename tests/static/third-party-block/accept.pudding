@@ -1,0 +1,6 @@
+entity Door:
+    attribute ~open(self) := opaque "Door is open"
+    attribute sealed(self) := opaque "Door is sealed"
+
+entity Robot:
+    blocks self creates Door

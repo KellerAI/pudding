@@ -1,0 +1,4 @@
+entry = "start.pudding"
+flags = ["--start", "bare-value.json"]
+exit = 3
+note = "D84: the same names under --start."

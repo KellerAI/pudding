@@ -1,0 +1,6 @@
+exit = 1
+note = "check_semantics.py, query \"push without guarantee\" (sat). Dropping the promise lets a successful update set both flags."
+
+[[claim]]
+id = "Queue.consistent"
+verdict = "Violated"

@@ -1,0 +1,14 @@
+private entity Vault:
+    attribute ~open(self) := opaque "Open"
+    attribute ~shut(self) := !self.~open()
+
+entity Clerk:
+    action direct(v: Vault):
+        rejects if v.~open()
+        ensures !v.~open()
+        changes nothing
+
+    action via(v: Vault):
+        rejects if !v.~shut()
+        ensures v.~shut()
+        changes nothing

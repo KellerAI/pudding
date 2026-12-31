@@ -1,0 +1,6 @@
+exit = 1
+note = "The choice is what to write, not what to return."
+
+[[claim]]
+id = "Dispatcher.choose"
+verdict = "Conflicted"

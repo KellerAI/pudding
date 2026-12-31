@@ -1,0 +1,6 @@
+exit = 1
+note = "Q6/D18: human and automated workers coexist in one analysis. The parent query sees both, so the robot refutes it."
+
+[[claim]]
+id = "allLicensed"
+verdict = "Violated"

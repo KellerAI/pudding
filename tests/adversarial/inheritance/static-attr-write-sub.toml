@@ -1,0 +1,6 @@
+exit = 1
+goals = 1
+
+[[claim]]
+id = "J.g"
+verdict = "Violated"

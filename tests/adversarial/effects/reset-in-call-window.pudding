@@ -1,0 +1,25 @@
+private effect Ping():
+    permits Sink.send generates self
+entity Sink:
+    attribute ~open(self) := opaque "Open"
+    permits Box.tryit invokes self.unlock
+    permits Box.tryit invokes self.lock
+    closed action *:
+        private action unlock():
+            changes only self.~open()
+            ensures self.~open()
+        private action lock():
+            changes only self.~open()
+            ensures !self.~open()
+        action send():
+            rejects if !self.~open()
+            changes nothing
+            generates Ping()
+entity Box:
+    requires quiet := never generated Ping()
+    closed action *:
+        action tryit(s: Sink):
+            rejects if s.~open()
+            changes only s.~open()
+            ensures !s.~open()
+closes entity *(Box)

@@ -1,0 +1,5 @@
+entity Job:
+    attribute ~bad(self) := opaque "Bad"
+    ensures ~s := !self.~bad() if first
+    requires ~g := !self.~bad()
+    closes action *

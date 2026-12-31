@@ -1,0 +1,11 @@
+# Does W3004 apply to a local grant that has no gate to open?
+#: rules
+#: rules w3004_open=warn Queue#permits[1] W3004
+# Reviewed: answer 15, changed. An open member makes the grant ineffective for everyone.
+#: rules stage=4 Queue#permits[1] ineffective-grant
+entity Queue:
+    attribute ~empty(self) := opaque "Empty"
+    permits Queue.push reads self.~empty()
+
+    action push():
+        pass

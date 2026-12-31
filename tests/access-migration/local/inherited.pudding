@@ -1,0 +1,9 @@
+entity Account:
+    attribute ~frozen(self) := opaque "Frozen"
+    action freeze():
+        changes only self.~frozen()
+        ensures self.~frozen()
+entity Premium(Account):
+    action thaw():
+        changes only self.~frozen()
+        ensures !self.~frozen()

@@ -1,0 +1,4 @@
+exit = 0
+goals = 0
+no_success = ["Door.toggle"]
+note = "Q17h/D35: a method that legitimately rejects every input is consistent. The report flags the missing success without inventing a conflict."

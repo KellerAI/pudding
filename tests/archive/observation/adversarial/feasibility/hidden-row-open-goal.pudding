@@ -1,0 +1,19 @@
+closed enum Lamp: On, Off
+entity T0:
+    attribute ~armed(self) := opaque "Armed"
+    private attribute ~p1(self) := opaque "Observed"
+    permits T0.put writes self.~p1()
+    ensures ~c8 := (!self.~p1() and !self.~armed()) if first
+    requires ~fine := !self.~p1()
+    closed action *:
+        action ask() returns Lamp:
+            changes nothing
+            ensures (result = Lamp.On) = self.~p1()
+        action put():
+            rejects if !self.~armed()
+            changes only self.~p1()
+            ensures self.~p1()
+blocks * creates T0
+blocks * writes T0.~armed()
+blocks T0.ask invokes *
+closes entity *(T0)

@@ -1,0 +1,14 @@
+# Answer 14: "A new method declared by an heir is foreign to the parent's private member". Every implementation of
+# Task.run is one. pd (d15be36) has rows for Task.run as a method of Task: it reads and writes the secret.
+# Without Job, and with `closes method *` in Task, `ensures self.~secret()` on run is then "proved for any number of objects".
+#: ask stage=4 Job.run | reads | Task.secret = never
+#: ask stage=4 Job.run | writes | Task.secret = never
+#: ask stage=4 unknown methods of Task | writes | Task.secret = always
+#: rules stage=4
+abstract entity Task:
+    private attribute ~secret(self) := opaque "Secret"
+    abstract action run():
+        pass
+entity Job(Task):
+    override action run():
+        pass

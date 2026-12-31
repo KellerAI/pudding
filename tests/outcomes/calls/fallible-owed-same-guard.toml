@@ -1,0 +1,2 @@
+exit = 0
+note = "Derived by hand from the decisions, before any run. As `quick` in the example lookup: where the caller owes a success, the callee does too."

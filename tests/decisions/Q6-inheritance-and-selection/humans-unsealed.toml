@@ -1,0 +1,6 @@
+exit = 1
+note = "Q6/D18: without the seal, unknown descendants are covered only by the common contract, which says nothing about licensing. An unlicensed unknown worker is an admitted snapshot."
+
+[[claim]]
+id = "allLicensed"
+verdict = "Violated"

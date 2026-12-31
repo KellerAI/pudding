@@ -1,0 +1,7 @@
+entry = "lamp.pudding"
+exit = 1
+note = "D74: an action of Lamp may change any lamp, not only its own."
+
+[[claim]]
+id = "House.off"
+verdict = "Violated"

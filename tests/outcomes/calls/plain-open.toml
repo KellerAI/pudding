@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the decisions, before any run. The specification on calls: a plain call asks for a success, and a refusal that nobody handles breaks the contract even if the caller has no acceptance. check_refusal.py: an open callee may refuse a plain call."
+
+[[claim]]
+id = "Desk.serve"
+verdict = "Conflicted"

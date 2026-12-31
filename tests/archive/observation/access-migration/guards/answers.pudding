@@ -1,0 +1,40 @@
+# D61, answer 18. In which order answers come is open, and each order is legal.
+entity Vault:
+    private attribute ~secret(self) := opaque "Hidden"
+    action peek() returns Vault:
+        returns some x: Vault where x = self
+        changes nothing
+    action echo() returns Vault:
+        returns some x: Vault where x = self
+        changes nothing
+    closes action *
+
+entity Client:
+    # If peek answers first the method ends there. If echo does, it looks.
+    action either(v: Vault):
+        binds a: invokes v.peek()
+        binds b: invokes v.echo()
+        rejects if a = v
+        rejects if b = v and v.~secret()
+
+    # The same clauses, but echo is asked of whom peek names. The method always ends before it looks.
+    # Nobody proves that.
+    action skips(v: Vault):
+        binds a: invokes v.peek()
+        binds b: invokes a.echo()
+        rejects if a = v
+        rejects if b = v and v.~secret()
+
+    # One answer makes both ready, and the first in the text ends it.
+    action drains(v: Vault):
+        binds a: invokes v.peek()
+        rejects if a = v
+        rejects if a = v and v.~secret()
+
+    # The other way round it looks, although it refuses in any case.
+    action looks(v: Vault):
+        binds a: invokes v.peek()
+        rejects if a = v and v.~secret()
+        rejects if a = v
+    closes action *
+closes entity *(Vault)

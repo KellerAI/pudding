@@ -1,0 +1,7 @@
+entry = "statics-value.pudding"
+exit = 1
+note = "Decision 8: a rule about one Key does not."
+
+[[claim]]
+id = "Worker.issue"
+verdict = "Conflicted"

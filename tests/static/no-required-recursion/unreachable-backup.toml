@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "`Office.run` requires `Office.recover` (as the backup), which requires `Office.run`; v0.1 rejects every such cycle, whether or not"
+note = "D60, issue 17: primary always accepts, so recover never runs. The structural check rejects the cycle all the same and does not say that it runs forever."

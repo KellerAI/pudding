@@ -1,0 +1,12 @@
+# Answer 7: an override has a gate of its own. Task.go calls the guarded `prepare` of whatever heir runs it, and that one is
+# closed to Task. slot: until an heir is declared the call is judged by the gate that Task declares, "as written".
+# own: it is judged by the gate the heir will have. pd reads "slot" (choices.md, 37); with a declared Job, Job.go is refused.
+#: ask stage=4 Task.go | invokes | Task.prepare = always
+#: ask stage=4 abstract_gate=own Task.go | invokes | Task.prepare = never
+#: ask stage=4 Task.prepare | invokes | Task.go = always
+#: rules stage=4
+abstract entity Task:
+    guarded abstract action prepare():
+        pass
+    action go():
+        invokes self.prepare()

@@ -1,0 +1,26 @@
+entity Queue:
+    attribute ~empty(self) := opaque "No elements"
+    attribute ~full(self) := opaque "No room"
+
+    assumes ~start := (self.~empty() and !self.~full()) if first
+    requires ~consistent := !(self.~empty() and self.~full())
+
+    closed * writes Queue.~empty():
+        Queue.push writes Queue.~empty()
+        Queue.pop writes Queue.~empty()
+    closed * writes Queue.~full():
+        Queue.push writes Queue.~full()
+        Queue.pop writes Queue.~full()
+
+    method push():
+        rejects if self.~full()
+        changes only self.~empty(), self.~full()
+        ensures !self.~empty()
+
+    method pop():
+        rejects if self.~empty()
+        changes only self.~empty(), self.~full()
+        ensures !self.~full()
+
+assumes ~seed := some Queue if first
+blocks * creates Queue

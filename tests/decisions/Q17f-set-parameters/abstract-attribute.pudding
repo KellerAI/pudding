@@ -1,0 +1,5 @@
+entity Job:
+    pass
+
+abstract entity Office:
+    abstract attribute validBatch(self, jobs: Set[Job])

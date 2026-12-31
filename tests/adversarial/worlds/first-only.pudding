@@ -1,0 +1,7 @@
+entity Lamp:
+    attribute ~on(self) := opaque "On"
+    ensures ~begin := !self.~on() if first
+    requires ~g := !self.~on()
+    closed action *:
+        action flip():
+            pass

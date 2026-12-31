@@ -1,0 +1,8 @@
+exit = 1
+flags = ["--scope", "4"]
+entry = "bounded-feasibility.pudding"
+note = "The same with four objects per type: a third lamp cannot be lit."
+
+[[claim]]
+id = "Lamp.light"
+verdict = "Conflicted"

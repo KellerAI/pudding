@@ -1,0 +1,8 @@
+stage = 1
+entry = "banking-wide.pudding"
+exit = 0
+note = "D50: writes self."
+
+[[claim]]
+id = "frozenStays"
+verdict = "Satisfied"

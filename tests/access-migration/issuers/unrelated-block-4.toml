@@ -1,0 +1,4 @@
+entry = "unrelated-block.pudding"
+exit = 2
+error_contains = "E3002"
+note = "D41: the same for blocks."

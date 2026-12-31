@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Context and disambiguation and spec, Overriding a contract: duplicate slots need an explicit override. Well-formed side."

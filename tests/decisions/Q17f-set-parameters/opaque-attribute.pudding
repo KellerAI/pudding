@@ -1,0 +1,5 @@
+entity Job:
+    pass
+
+entity Office:
+    attribute validBatch(self, jobs: Set[Job]) := opaque "Approved batch"

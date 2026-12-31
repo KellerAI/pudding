@@ -1,0 +1,4 @@
+stage = 1
+entry = "close-delegated.pudding"
+exit = 0
+note = "D49: the owner may lend it."

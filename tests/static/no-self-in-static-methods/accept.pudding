@@ -1,0 +1,5 @@
+entity Door:
+    attribute ~open(self) := opaque "Door is open"
+    attribute sealed(self) := opaque "Door is sealed"
+    static action make(d: Door):
+        rejects if d.~open()

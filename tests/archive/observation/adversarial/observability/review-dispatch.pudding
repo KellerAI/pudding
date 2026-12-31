@@ -1,0 +1,22 @@
+# Three private conditions produce three overlapping sets of legal answers.
+# The method cannot distinguish the three conditions. No common answer exists.
+closed enum Route: North, South, West
+
+entity Map:
+    private attribute ~northClosed(self) := opaque "North is closed"
+    private attribute ~southClosed(self) := opaque "South is closed"
+    closes action *
+
+entity Dispatcher:
+    closes action *
+
+    action choose(m: Map) returns Route:
+        changes nothing
+        never invokes *
+        ensures result != Route.North if m.~northClosed()
+        ensures result != Route.South if (!m.~northClosed() and m.~southClosed())
+        ensures result != Route.West if (!m.~northClosed() and !m.~southClosed())
+
+closes entity *(Map)
+closes entity *(Dispatcher)
+ensures ~seed := (some Map and some Dispatcher) if first

@@ -1,0 +1,2 @@
+exit = 0
+note = "A7: m2 may leave p1 as it is whatever its value, before and after its call. It was Conflicted because the second input was not followed past the call."

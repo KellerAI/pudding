@@ -1,0 +1,7 @@
+entity Principal:
+    pass
+
+entity Job:
+    attribute ~ownerIs(self, p: Principal) := opaque "Owner"
+    given ~owner: some unique Principal(p) where self.~ownerIs(p)
+    requires ~known := self.~ownerIs(self.~owner())

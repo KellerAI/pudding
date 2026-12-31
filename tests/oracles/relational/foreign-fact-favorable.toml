@@ -1,0 +1,4 @@
+entry = "foreign-fact.pudding"
+command = ["witness", "snapshot", "Worker.claimable"]
+exit = 0
+note = "pudding_states.representation: \"favorable foreign relation\" (sat). One favorable world exists. It proves nothing about the others."

@@ -1,0 +1,12 @@
+# Decision 3. The view looks as Room, not as the method that asks. The grant is for one method.
+entity Safe:
+    private attribute ~open(self) := opaque "Open"
+    permits Room.check reads self.~open()
+
+entity Room:
+    attribute ~unsafe(self, s: Safe) := s.~open()
+    action direct(s: Safe):
+        rejects if s.~open()
+    action check(s: Safe):
+        rejects if self.~unsafe(s)
+    closes action *

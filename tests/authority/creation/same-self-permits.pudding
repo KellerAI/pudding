@@ -1,0 +1,12 @@
+entity Key:
+    state ~Lost(self):
+        permits self creates self
+
+    action copy():
+        pass
+
+entity Desk:
+    action issue() returns Key:
+        never invokes *
+        changes only new(result)
+        ensures new(result)

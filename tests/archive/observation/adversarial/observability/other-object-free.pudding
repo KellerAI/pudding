@@ -1,0 +1,19 @@
+closed enum Route: North, South, West
+
+entity Ledger:
+    private attribute ~north(self) := opaque "North is closed"
+    private attribute ~south(self) := opaque "South is closed"
+    closes action *
+
+entity Dispatcher:
+    closes action *
+
+    action choose() returns Route:
+        changes nothing
+        never invokes *
+        ensures result != Route.North if (for some Ledger(l): l.~north())
+        ensures result != Route.South if (for some Ledger(l): l.~south())
+
+closes entity *(Ledger)
+closes entity *(Dispatcher)
+ensures ~seed := (some Ledger and some Dispatcher) if first

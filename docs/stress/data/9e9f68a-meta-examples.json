@@ -1,0 +1,31 @@
+{
+  "cases": 29,
+  "runs": 628,
+  "seconds": 11,
+  "applied": {
+    "fmt": 28,
+    "rename": 28,
+    "reorder": 28,
+    "scope": 29,
+    "seed": 87,
+    "split": 27,
+    "steps": 29,
+    "unlisted-writer": 9,
+    "unrelated-attribute": 26,
+    "unrelated-entity": 24,
+    "unrelated-method": 26,
+    "without": 44
+  },
+  "skipped": {
+    "fmt": 1,
+    "rename": 1,
+    "reorder": 1,
+    "split": 2,
+    "unlisted-writer": 1,
+    "unrelated-attribute": 3,
+    "unrelated-entity": 5,
+    "unrelated-method": 3
+  },
+  "kinds": {},
+  "findings": []
+}

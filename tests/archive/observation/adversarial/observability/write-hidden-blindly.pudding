@@ -1,0 +1,18 @@
+entity Lamp:
+    private attribute ~lit(self) := opaque "Lit"
+    private attribute ~warm(self) := opaque "Warm"
+    permits Lamp.light writes self.~lit()
+    permits Lamp.leave writes self.~lit()
+    closes action *
+
+    action light():
+        changes only self.~lit()
+        never invokes *
+        ensures self.~lit()
+
+    action leave():
+        changes only self.~lit()
+        never invokes *
+        ensures self.~lit() = old(self.~lit())
+
+closes entity *(Lamp)

@@ -1,0 +1,10 @@
+exit = 0
+note = "The constraint reads a binding. Consistency is judged again once the binding is proved, so the model is accepted."
+
+[[claim]]
+id = "Job.owner#given"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Job.someActive"
+verdict = "Satisfied"

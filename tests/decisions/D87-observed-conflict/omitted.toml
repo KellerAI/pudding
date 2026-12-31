@@ -1,0 +1,12 @@
+entry = "lamps.pudding"
+flags = ["--world", "omitted.json"]
+exit = 0
+note = "D87: a row that is left out of a partial export is unknown, not false; the guarantee supplies the fact."
+
+[[claim]]
+id = "Lamp.shining"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Box.shut"
+verdict = "Satisfied"

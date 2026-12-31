@@ -1,0 +1,4 @@
+entry = "agent.pudding"
+command = ["witness", "reach", "Agent.held"]
+exit = 0
+note = "check_semantics.states: from a clean start exactly three of the four valuations are reachable. held is one of them."

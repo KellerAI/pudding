@@ -1,0 +1,9 @@
+# pd ways route-through-itself.pudding Tool.fire --routes.
+# Tool.fire is private and the only method, so by D61 nothing can ever invoke it: a running method is not
+# entered again. The report used to list Tool.fire -> invokes Tool.fire and say that nothing excludes it.
+# Fixed before the cutover; `no_route_enters_a_running_method` in crates/pd/tests/explain.rs checks it.
+entity Tool:
+    closed action *:
+        private action fire(o: Tool):
+            pass
+closes entity *(Tool)

@@ -1,0 +1,13 @@
+# The two flags are set by one action, which promises both.
+entity Server:
+    attribute ~primary(self) := opaque "This server is the primary."
+    attribute ~draining(self) := opaque "This server is draining."
+
+    ensures ~fresh := (!self.~primary() and !self.~draining()) if (first or new(self))
+    requires ~oneAtATime := !(enters(self.~primary()) and enters(self.~draining()))
+
+    closes action *
+    action hand():
+        changes only self.~primary(), self.~draining()
+        ensures self.~primary()
+        ensures self.~draining()

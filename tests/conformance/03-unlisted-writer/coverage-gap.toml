@@ -1,0 +1,5 @@
+entry = "before.pudding"
+flags = ["--require-evidence"]
+exit = 1
+goals = 0
+note = "Conformance row 3 and Q10: missing evidence for the inventory is a coverage gap, not a model violation. No claim changes verdict."

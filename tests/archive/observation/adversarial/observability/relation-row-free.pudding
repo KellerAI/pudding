@@ -1,0 +1,18 @@
+closed enum Route: North, South, West
+
+entity Map:
+    private attribute ~bans(self, r: Route) := opaque "Route is closed"
+    ensures ~oneOpen := !self.~bans(Route.West)
+    closes action *
+
+entity Dispatcher:
+    closes action *
+
+    action choose(m: Map) returns Route:
+        changes nothing
+        never invokes *
+        ensures !m.~bans(result)
+
+closes entity *(Map)
+closes entity *(Dispatcher)
+ensures ~seed := (some Map and some Dispatcher) if first

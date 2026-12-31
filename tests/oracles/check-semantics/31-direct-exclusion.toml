@@ -1,0 +1,3 @@
+goals = 0
+exit = 0
+note = "check_semantics.py, query \"direct block permits broker\" (sat). never invokes bounds direct attempts only; the brokered call remains possible."

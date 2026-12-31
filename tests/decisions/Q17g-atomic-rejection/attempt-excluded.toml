@@ -1,0 +1,11 @@
+exit = 0
+note = "Q17g/D34: never generates covers attempts on refusing paths too, so both goals hold."
+no_success = ["Gate.check", "Mailer.send"]
+
+[[claim]]
+id = "undelivered"
+verdict = "Satisfied"
+
+[[claim]]
+id = "unattempted"
+verdict = "Satisfied"

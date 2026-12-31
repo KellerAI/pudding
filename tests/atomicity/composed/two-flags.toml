@@ -1,0 +1,14 @@
+exit = 1
+note = "D57: one operation of the outside caller sets both flags, though no action does. Hand-derived: promote needs nothing, drain needs nothing, and nothing puts a commit between them."
+
+[[claim]]
+id = "Server.oneAtATime"
+verdict = "Violated"
+
+[[claim]]
+id = "Server.keepsPrimary"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Server.promoted"
+verdict = "Satisfied"

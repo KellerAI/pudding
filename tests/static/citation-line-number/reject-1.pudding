@@ -1,0 +1,6 @@
+entity Catalog:
+    action list():
+        pass
+
+    closes action *
+        :: evidence citation("api.txt", 042, "list")

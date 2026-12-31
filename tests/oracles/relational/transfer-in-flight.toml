@@ -1,0 +1,6 @@
+exit = 1
+note = "pudding_states.hidden_outcomes: \"in-flight state makes the gap possible\" (sat). Counting only the two endpoints misses the right in flight."
+
+[[claim]]
+id = "Right.held"
+verdict = "Violated"

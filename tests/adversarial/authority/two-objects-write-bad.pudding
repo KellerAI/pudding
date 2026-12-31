@@ -1,0 +1,9 @@
+entity A:
+    attribute ~lead(self) := opaque "Lead"
+    ensures ~s := !self.~lead() if (first or new(self))
+    requires ~uniq := for all A(b): (!(self.~lead() and b.~lead())) if b != self
+    closed action *:
+        action take(b: A):
+            rejects if b.~lead()
+            changes only self.~lead()
+closes entity *(A)

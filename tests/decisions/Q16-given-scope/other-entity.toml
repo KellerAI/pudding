@@ -1,0 +1,3 @@
+exit = 2
+error_contains = "owner"
+note = "Q16/D27: Dispatch cannot read j.~owner, a name that belongs to the actions of Job. Qualification does not export a given."

@@ -1,0 +1,3 @@
+exit = 2
+note = "The extension example of the specification without its accepts clauses. A child cannot open the private action of its parent to others."
+error_contains = "is private"

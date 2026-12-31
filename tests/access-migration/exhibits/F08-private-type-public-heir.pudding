@@ -1,0 +1,17 @@
+# Private on a type protects one declaration. Anybody may create a SpareKey, which is a Key,
+# and may enter the method that Key declares only through Key's gate.
+#: ask external actors | creates | Key = never
+#: ask external actors | creates | SpareKey = always
+#: ask external actors | invokes | SpareKey.turn = never
+#: rules
+# Reviewed: confirmed, answer 5. Creation looks at the concrete declaration.
+#: ask stage=4 external actors | creates | Key = never
+#: ask stage=4 external actors | creates | SpareKey = always
+#: ask stage=4 external actors | invokes | SpareKey.turn = never
+#: rules stage=4
+private entity Key:
+    action turn():
+        pass
+
+entity SpareKey(Key):
+    pass

@@ -1,0 +1,10 @@
+exit = 1
+note = "A.m can never succeed, so that every success makes the call is vacuous (Q17h)."
+
+[[claim]]
+id = "A.calls"
+verdict = "Unsupported"
+
+[[claim]]
+id = "A.m"
+verdict = "Conflicted"

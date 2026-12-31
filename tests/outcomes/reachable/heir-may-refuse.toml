@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the decisions, before any run. One that may refuse need not."
+
+[[claim]]
+id = "Lamp.lit"
+verdict = "Unsupported"

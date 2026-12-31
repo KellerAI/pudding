@@ -1,0 +1,14 @@
+# In a state `self` is the object in that state. `(* except self)` leaves out that object, not every object of its type.
+#: ask stage=4 Job.work | reads | Task.secret = when
+#: ask stage=4 Robot.go | reads | Task.secret = when
+#: ask stage=4 unknown methods of Task | reads | Task.secret = always
+entity Task:
+    state ~S(self):
+        permits (* except self) reads Task
+    guarded attribute ~secret(self) := opaque "Secret"
+entity Job(Task):
+    action work():
+        pass
+entity Robot:
+    action go():
+        pass

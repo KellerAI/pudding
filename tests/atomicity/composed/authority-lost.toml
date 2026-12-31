@@ -1,0 +1,10 @@
+exit = 1
+note = "D57: drain and then promote, in this order: promote is always open to outsiders, drain only before. The second goal holds in fact, but the proof does not use the permission of the outside caller."
+
+[[claim]]
+id = "Server.oneAtATime"
+verdict = "Violated"
+
+[[claim]]
+id = "Server.primariesDoNotDrain"
+verdict = "Unsupported"

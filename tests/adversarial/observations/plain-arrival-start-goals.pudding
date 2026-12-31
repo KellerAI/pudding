@@ -1,0 +1,7 @@
+entity Job:
+    attribute ~bad(self) := opaque "Bad"
+    requires ~g := !self.~bad()
+    requires ~arrive := !self.~bad() if new(self)
+    requires ~start := !self.~bad() if first
+    closes action *
+closes entity *(Job)

@@ -1,0 +1,26 @@
+# D53. Each invocation answers for itself. look comes after a delivery of the same letter by the same desk and
+# may not claim it; twice may claim both.
+entity Letter:
+    pass
+
+effect Sent(l: Letter):
+    permits Desk.send generates self
+    permits Desk.maybe generates self
+
+entity Desk:
+    closed action *:
+        action send(l: Letter):
+            accepts if true
+            generates Sent(l)
+
+        action maybe(l: Letter):
+            accepts if true
+            requires generated Sent(l)
+
+        action twice(l: Letter):
+            accepts if true
+            invokes self.send(l)
+            invokes self.maybe(l)
+            requires generated Sent(l)
+
+closes entity *(Desk)

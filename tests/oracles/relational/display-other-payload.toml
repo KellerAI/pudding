@@ -1,0 +1,6 @@
+exit = 1
+note = "pudding_states.original_examples: \"authorization for requested job misses shown job\" (sat). The requested job is authorized. The method may also show another one."
+
+[[claim]]
+id = "authorized"
+verdict = "Violated"

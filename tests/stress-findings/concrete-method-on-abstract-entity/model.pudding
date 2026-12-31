@@ -1,0 +1,6 @@
+abstract entity Job:
+    action note():
+        changes nothing
+entity StoredJob(Job):
+    pass
+requires implementation Job

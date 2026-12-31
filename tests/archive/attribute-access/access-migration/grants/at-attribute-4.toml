@@ -1,0 +1,8 @@
+stage = 4
+entry = "at-attribute.pudding"
+exit = 1
+note = "D61, answer 3: it lends the attribute that it names, and a container is none."
+
+[[claim]]
+id = "Regulator.close"
+verdict = "Conflicted"

@@ -1,0 +1,8 @@
+abstract entity B:
+    attribute ~x(self) := opaque "X"
+    abstract action m():
+        accepts if true
+        ensures self.~x() and !self.~x()
+entity S(B):
+    override action m():
+        pass

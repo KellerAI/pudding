@@ -1,0 +1,7 @@
+entry = "direct.pudding"
+exit = 0
+note = "D74 replaces D61, answer 1: a fact changes only through an action of its owner. Lamp has none, so nothing puts a lamp out, whoever is outside. Was Violated by a direct act."
+
+[[claim]]
+id = "litStays"
+verdict = "Satisfied"

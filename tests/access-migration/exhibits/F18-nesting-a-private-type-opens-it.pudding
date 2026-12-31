@@ -1,0 +1,16 @@
+# D43. The same private entity at file level admits only itself. Inside a model every sibling
+# can create one, and can read its unmarked facts. The modifier did not change.
+#: ask Bank.Kiosk.serve | creates | Bank.Account = always
+#: ask Bank.Kiosk.serve | creates | Alone = never
+# Reviewed: confirmed.
+#: ask stage=4 Bank.Kiosk.serve | creates | Bank.Account = always
+#: ask stage=4 Bank.Kiosk.serve | creates | Alone = never
+model Bank:
+    private entity Account:
+        attribute owner(self) := opaque "Owner"
+    entity Kiosk:
+        action serve():
+            pass
+
+private entity Alone:
+    pass

@@ -1,0 +1,6 @@
+exit = 1
+note = "Access 23, 24. One declaration runs on all the tools, so none runs beneath another, on whatever object. No history breaks the goal, and the proof is out of reach."
+
+[[claim]]
+id = "Tool.alone"
+verdict = "Unsupported"

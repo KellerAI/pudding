@@ -1,0 +1,12 @@
+# D28 with D41. The rule is valid because Regulator controls the actor. It opens nothing and
+# delegates nothing, and neither W3001 nor W3004 applies. The author sees no diagnostic.
+#: ask unknown methods of Regulator | writes | Account.frozen = never
+#: rules
+# Reviewed: the denial stays, and is reported.
+#: ask stage=4 unknown methods of Regulator | writes | Account.frozen = never
+#: rules stage=4 Regulator#permits[1] ineffective-grant
+entity Regulator:
+    permits self writes Account.~frozen()
+
+entity Account:
+    attribute ~frozen(self) := opaque "Frozen"

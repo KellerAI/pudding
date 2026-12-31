@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the decisions, before any run. The control: nobody is granted the private action."
+
+[[claim]]
+id = "Server.fails"
+verdict = "Unsupported"

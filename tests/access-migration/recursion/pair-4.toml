@@ -1,0 +1,7 @@
+entry = "pair.pudding"
+exit = 1
+note = "D61: another method may repair the state after the call returns. The witness is that one, not cycle in cycle."
+
+[[claim]]
+id = "Valve.cycle#requires[1]"
+verdict = "Violated"

@@ -1,0 +1,3 @@
+entry = "permissions.pudding"
+exit = 0
+note = "D43: `use` needs no grant and stays the only reader."

@@ -1,0 +1,10 @@
+exit = 1
+note = "D93, 22: the case is chosen by the facts at entry and stays chosen, although the action changes the fact that it tests."
+
+[[claim]]
+id = "Lamp.toggle#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Lamp.toggle#requires[2]"
+verdict = "Violated"

@@ -1,0 +1,6 @@
+exit = 1
+note = "D74: with an open list an unlisted action of Door may change it."
+
+[[claim]]
+id = "Door.stays"
+verdict = "Violated"

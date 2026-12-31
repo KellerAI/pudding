@@ -1,0 +1,6 @@
+exit = 0
+note = "The gate keeps the Reporter out as well as the block does."
+
+[[claim]]
+id = "Reporter.report#requires[1]"
+verdict = "Satisfied"

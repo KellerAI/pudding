@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Structural time checking row 7: relational invokes is behavioral for fixed selectors. Well-formed side."

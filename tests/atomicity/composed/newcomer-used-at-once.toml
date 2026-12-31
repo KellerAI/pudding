@@ -1,0 +1,10 @@
+exit = 1
+note = "An implementation choice: a later call may use what an earlier one introduced."
+
+[[claim]]
+id = "Job.seenOpen"
+verdict = "Violated"
+
+[[claim]]
+id = "Job.staysDone"
+verdict = "Satisfied"

@@ -1,0 +1,2 @@
+exit = 0
+note = "Derived by hand from the decisions, before any run. Issue 25: the parent leaves both outcomes open, so an override may refuse. check_refusal.py: pass on frozen input."

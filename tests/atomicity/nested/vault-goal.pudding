@@ -1,0 +1,15 @@
+# D51. inspect keeps the state and promises that the vault is locked when it returns. deposit calls it between.
+entity Vault:
+    attribute ~locked(self) := opaque "Vault is locked"
+    ensures ~secure := self.~locked()
+
+    action inspect():
+        accepts if true
+        changes nothing
+        requires self.~locked()
+
+    action deposit():
+        accepts if true
+        changes only self.~locked()
+        invokes self.inspect() while !self.~locked()
+        ensures self.~locked()

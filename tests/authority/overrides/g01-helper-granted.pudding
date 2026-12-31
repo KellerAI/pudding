@@ -1,0 +1,13 @@
+entity Box:
+    attribute ~label(self) := opaque "Label"
+    action bump():
+        accepts if true
+        invokes self.mark()
+    action mark():
+        accepts if true
+        ensures self.~label()
+
+guarded model Bank:
+    permits Box invokes self
+    entity Safe(Box):
+        pass

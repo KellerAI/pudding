@@ -1,0 +1,10 @@
+exit = 1
+note = "Decided on its merits: with a grant the call is possible, and the goals are false."
+
+[[claim]]
+id = "Clerk.knock#requires[1]"
+verdict = "Violated"
+
+[[claim]]
+id = "still"
+verdict = "Violated"

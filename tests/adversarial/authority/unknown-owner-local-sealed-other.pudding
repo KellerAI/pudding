@@ -1,0 +1,7 @@
+guarded effect Ping(t: Tool)
+entity Tool:
+    permits self generates Ping(self)
+entity Boss:
+    requires quiet := never (for some Tool(t): generated Ping(t))
+    closes action *
+closes entity *(Boss)

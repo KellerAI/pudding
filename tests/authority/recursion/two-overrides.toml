@@ -1,0 +1,6 @@
+exit = 1
+note = "Access 24. Drill.fire and Saw.fire are two declarations. One may run beneath the other."
+
+[[claim]]
+id = "Tool.alone"
+verdict = "Violated"

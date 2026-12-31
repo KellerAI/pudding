@@ -1,0 +1,28 @@
+model Fleet:
+    ensures ~seed := some Server if first
+        :: assumption "At least one server exists when observation starts."
+    requires ~available := (for some Server(s): s.~online()) if first
+
+    entity Server:
+        attribute ~online(self) := opaque "Accepting traffic"
+        attribute ~ready(self) := opaque "Dependencies available"
+
+        requires ~coldArrival := !self.~online() if new(self)
+
+        static action initialize() returns Server:
+            accepts if true
+            changes only new(result)
+            ensures new(result)
+            ensures result.~ready() and !result.~online()
+
+        static action restore(s: Server) returns Server:
+            accepts if true
+            changes only new(result)
+            ensures result = s or new(result)
+            ensures !result.~online() if new(result)
+
+        action start():
+            rejects if !self.~ready()
+            accepts if self.~ready()
+            changes only self.~online()
+            ensures self.~online()

@@ -1,0 +1,15 @@
+entity Job:
+    attribute ~ok(self) := opaque "Ok"
+    ensures ~s := self.~ok() if (first or new(self))
+    requires ~g := self.~ok()
+    closed action *:
+        action brk():
+            accepts if true
+            changes only self.~ok()
+            ensures !self.~ok()
+        action m():
+            accepts if true
+            changes only self.~ok()
+            invokes self.brk()
+            ensures self.~ok()
+blocks (* except Job.m) invokes Job.brk

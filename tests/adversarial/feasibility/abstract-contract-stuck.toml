@@ -1,0 +1,6 @@
+exit = 1
+note = "run may change nothing and has to make ~done true, so for a task that is not done no override has a legal result (A7)."
+
+[[claim]]
+id = "Task.run"
+verdict = "Conflicted"

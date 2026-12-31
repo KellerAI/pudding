@@ -1,0 +1,11 @@
+guarded model V:
+    blocks V.E1.pull invokes V.E2.push
+    private entity E0:
+        attribute ~on(self) := opaque "On"
+        private action pull():
+            pass
+    entity E1(V.E0):
+        pass
+    private entity E2(V.E0):
+        action push():
+            ensures self.~on()

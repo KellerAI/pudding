@@ -1,0 +1,13 @@
+abstract entity Task:
+    guarded abstract action prepare():
+        accepts if true
+        changes nothing
+    action go():
+        accepts if true
+        invokes self.prepare()
+
+entity Job(Task):
+    guarded override action prepare():
+        changes nothing
+
+closes entity *(Task)

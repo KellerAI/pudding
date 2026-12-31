@@ -1,0 +1,30 @@
+exit = 1
+note = "D55: a later birth is new. It is no crossing for the newcomer, with the predicate or its negation, because it was not there at entry. A predicate about the population names no newcomer, and a birth can make it true."
+
+[[claim]]
+id = "nobodyEnters"
+verdict = "Satisfied"
+
+[[claim]]
+id = "populationNeverStarts"
+verdict = "Violated"
+
+[[claim]]
+id = "Server.isNever"
+verdict = "Violated"
+
+[[claim]]
+id = "Server.noEntry"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Server.noEntryNegated"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Server.noExit"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Server.noExitNegated"
+verdict = "Satisfied"

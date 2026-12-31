@@ -1,0 +1,8 @@
+exit = 1
+entry = "theorem.pudding"
+flags = ["--open-inventories"]
+note = "Without the closed list of Job an unlisted action of Job may be what report calls."
+
+[[claim]]
+id = "Reporter.report#requires[1]"
+verdict = "Violated"

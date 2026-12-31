@@ -1,0 +1,8 @@
+entry = "main.pudding"
+flags = ["--world", "imported.json"]
+exit = 0
+note = "D84: keys are canonical IDs, with the path of the imported module."
+
+[[claim]]
+id = "audit.Audit.Use.web"
+verdict = "Satisfied"

@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the decisions, before any run. check_reachability.py: they are none for both at once. There is no history at all."
+
+[[claim]]
+id = "Signal.goal"
+verdict = "Unsupported"

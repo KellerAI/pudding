@@ -1,0 +1,8 @@
+entry = "jobs.pudding"
+flags = ["--world", "no-owner-complete.json"]
+exit = 1
+note = "Q9/D21: a complete ownership export with no owner for an observed job refutes existence, whatever other principals exist."
+
+[[claim]]
+id = "Job.oneOwner"
+verdict = "Violated"

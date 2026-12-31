@@ -1,0 +1,13 @@
+entity File:
+    attribute ~opened(self) := opaque "Writer is open"
+    attribute ~approved(self) := opaque "Writing is approved"
+
+    requires ~authorized := self.~approved() if self.~opened()
+
+    action revoke():
+        changes only self.~approved()
+        ensures !self.~approved()
+
+    closes action *
+
+blocks * creates File

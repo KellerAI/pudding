@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Named states, and D11: no first, new, old, crossings or temporal tests in where, even indirectly. Well-formed side."

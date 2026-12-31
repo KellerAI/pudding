@@ -1,0 +1,16 @@
+uses Disk as Storage
+
+abstract entity Storage:
+    blocks self invokes Yard.open
+
+entity Disk(Storage):
+    pass
+
+entity Tape(Storage):
+    action load(y: Yard):
+        accepts if true
+        invokes y.open()
+
+entity Yard:
+    action open():
+        accepts if true

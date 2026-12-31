@@ -1,0 +1,12 @@
+# Answer 14, 8. An abstract method runs in an heir that nobody has declared, here on an object of that heir. The gate in
+# front of this object is the heir's own, whatever its access is, and `~seen` is declared outside Sub. So every
+# implementation may read it. pd (e6653d4) puts the gate of Sub in between and reports that Sub.hold has no legal result.
+# With `requires implementation Sub` and a declared Job it accepts the same contract.
+#: rules stage=4
+entity Task:
+    attribute ~seen(self) := opaque "Seen"
+guarded abstract entity Sub(Task):
+    permits * invokes self
+    attribute ~inner(self) := opaque "Inner"
+    abstract action hold():
+        rejects if self.~seen()

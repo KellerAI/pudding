@@ -1,0 +1,6 @@
+exit = 0
+note = "Q3/D15: the same design without the start operation. Every arrival comes from initialize and nothing can turn a server on before commit, so the arrival goal holds."
+
+[[claim]]
+id = "Server.coldArrival"
+verdict = "Satisfied"

@@ -1,0 +1,2 @@
+exit = 1
+note = "It may read the hidden conditions only of some maps. The tool does not combine what is read under a condition with a choice. Inconclusive (L-bound), never passed."

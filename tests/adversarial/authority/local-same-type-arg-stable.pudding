@@ -1,0 +1,6 @@
+guarded effect Ping(t: Tool)
+entity Tool:
+    attribute loud(self) := opaque "Loud"
+    permits self generates Ping(self)
+    ensures k := self.loud()
+    requires quiet := never (for some Tool(t): generated Ping(t))

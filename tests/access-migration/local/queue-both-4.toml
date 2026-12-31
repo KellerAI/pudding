@@ -1,0 +1,3 @@
+entry = "queue-both.pudding"
+exit = 0
+note = "D43 and D13: reset is authorized and not listed."

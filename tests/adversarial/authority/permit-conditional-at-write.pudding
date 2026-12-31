@@ -1,0 +1,15 @@
+entity A:
+    attribute ~ok(self) := opaque "Ok"
+    attribute ~gate(self) := opaque "Gate"
+    state ~Shut(self) where !self.~gate():
+        blocks * invokes self.setOk
+    ensures ~s := (self.~ok() and !self.~gate()) if (first or new(self))
+    requires ~g := self.~ok() if !self.~gate()
+    closed * changes A.~ok():
+        A.setOk changes A.~ok()
+    closed action *:
+        action setOk():
+            changes only self.~ok()
+        action flick():
+            changes only self.~gate(), self.~ok()
+            ensures !self.~gate()

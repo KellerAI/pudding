@@ -1,0 +1,8 @@
+entity Worker:
+    attribute ~baazesWith(self) := opaque "Controlled by the worker"
+    attribute ~claimable(self) := !self.~baazesWith()
+
+entity Planner:
+    action foo(w: Worker):
+        accepts if true
+        ensures !w.~baazesWith()

@@ -1,0 +1,11 @@
+closed enum K: A
+entity T0:
+    private attribute p1(self) := opaque "Observed"
+    state S8(self) where !(!self.p1()):
+        ensures !self.p1()
+    static action m4():
+        pass
+entity T1(T0):
+    action m7(a6: K):
+        invokes T0.m4()
+        changes nothing

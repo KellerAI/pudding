@@ -1,0 +1,6 @@
+exit = 0
+note = "The closed list and the contracts of all actions prove it."
+
+[[claim]]
+id = "Door.stays"
+verdict = "Satisfied"

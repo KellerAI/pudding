@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "line"
+note = "Q16: reject leading zeros in citation line numbers; the number is positive. Rejected side."

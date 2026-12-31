@@ -1,0 +1,6 @@
+exit = 1
+note = "Conformance row 8: the backup accepts but promises nothing about identity. Activation is fine, the result goal fails."
+
+[[claim]]
+id = "Kiosk.lookup#requires[1]"
+verdict = "Violated"

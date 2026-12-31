@@ -1,0 +1,8 @@
+stage = 4
+entry = "banking-no-outer.pudding"
+exit = 0
+note = "D50: the way in is missing."
+
+[[claim]]
+id = "frozenStays"
+verdict = "Satisfied"

@@ -1,0 +1,10 @@
+abstract entity Job:
+    attribute ~a(self) := opaque "A"
+    action advance():
+        accepts if true
+        changes nothing
+        ensures self.~a() = !old(self.~a())
+entity StoredJob(Job):
+    override action advance():
+        ensures self.~a()
+closes entity *(Job)

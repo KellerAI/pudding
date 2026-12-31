@@ -1,0 +1,10 @@
+private effect Ping(a: A):
+    permits A.m generates self
+entity A:
+    attribute ~ok(self) := opaque "Ok"
+    closed action *:
+        action m():
+            changes only self.~ok()
+            generates Ping(self) while self.~ok()
+            requires self.~ok()
+closes entity *(A)

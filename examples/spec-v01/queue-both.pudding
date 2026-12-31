@@ -1,0 +1,17 @@
+entity Queue:
+    attribute ~empty(self) := opaque "No elements"
+    blocks Client invokes self.reset
+
+    closed * changes Queue.~empty():
+        Queue.push changes Queue.~empty()
+        Queue.pop changes Queue.~empty()
+
+    action push():
+        pass
+    action pop():
+        pass
+    action reset():
+        changes nothing
+
+entity Client:
+    pass

@@ -1,0 +1,11 @@
+entity Request:
+    pass
+
+entity Job:
+    attribute forRequest(self, r: Request) := opaque "Accepted work"
+
+entity Desk:
+    action issue(r: Request) returns Job:
+        changes nothing
+        rejects if !(for some Job(o): o.forRequest(r))
+        ensures result.forRequest(r)

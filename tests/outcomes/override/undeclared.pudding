@@ -1,0 +1,11 @@
+entity Lamp:
+    action light():
+        accepts if true
+        changes nothing
+
+entity Caller:
+    action go(l: Lamp):
+        accepts if true
+        invokes l.light()
+
+closes entity *(Caller)

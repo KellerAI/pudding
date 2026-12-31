@@ -1,0 +1,14 @@
+# The grant of method-body where it belongs, and an effect that admits one method to itself.
+entity Administrator:
+    action act(a: Account):
+        accepts if true
+        invokes a.suspend()
+
+entity Account:
+    permits Administrator invokes self.suspend
+    guarded action suspend():
+        accepts if true
+        generates Suspended(self)
+
+guarded effect Suspended(a: Account):
+    permits Account.suspend generates self

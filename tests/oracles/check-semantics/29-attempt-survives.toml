@@ -1,0 +1,11 @@
+no_success = ["Gate.check", "Mailer.send"]
+exit = 1
+note = "check_semantics.py, query \"failed attempt survives rollback\" (sat). An attempt can exist without a delivery. check always refuses, so send never commits a delivery but may have attempted one."
+
+[[claim]]
+id = "undelivered"
+verdict = "Satisfied"
+
+[[claim]]
+id = "unattempted"
+verdict = "Violated"

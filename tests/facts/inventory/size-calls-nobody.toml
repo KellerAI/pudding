@@ -1,0 +1,6 @@
+exit = 0
+note = "What size does itself is no source, and it calls nobody. Its frame says nothing about it."
+
+[[claim]]
+id = "Queue.size#requires[1]"
+verdict = "Satisfied"

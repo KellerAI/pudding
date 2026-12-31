@@ -1,0 +1,10 @@
+#: rules
+# Reviewed: confirmed.
+#: rules stage=4
+model Bank:
+    entity Till:
+        attribute ~cash(self) := opaque "Cash"
+        blocks Robot reads Bank
+
+entity Robot:
+    pass

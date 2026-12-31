@@ -1,0 +1,6 @@
+exit = 1
+note = "Access 34. The model M has pack on its crates and not the shared static action, which is declared elsewhere. So the block leaves Box.report alone."
+
+[[claim]]
+id = "M.Crate.pack"
+verdict = "Conflicted"

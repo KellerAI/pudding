@@ -1,0 +1,9 @@
+abstract entity Base:
+    abstract attribute ~x(self)
+    requires ~g := !self.~x()
+    closes action *
+entity Sub(Base):
+    attribute ~x(self) := self.~y()
+    attribute ~y(self) := opaque "Y"
+    ensures ~s := !self.~y() if (first or new(self))
+closes entity *(Base)

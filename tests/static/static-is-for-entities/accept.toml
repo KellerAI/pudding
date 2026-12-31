@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Context and disambiguation: explicit static is for entity members; model members are receiver-free already. Well-formed side."

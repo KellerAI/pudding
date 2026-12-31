@@ -1,0 +1,6 @@
+entity Job:
+    attribute ~isBatch(self) := opaque "Classified as batch"
+
+requires ~someBatch := for some Job(j): j.~isBatch()
+
+requires ~noBatch := for all Job(j): !j.~isBatch()

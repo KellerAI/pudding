@@ -1,0 +1,7 @@
+exit = 1
+flags = ["--world", "L-coverage.json"]
+note = "The second candidate owner was not observed."
+
+[[claim]]
+id = "Job.oneOwner"
+verdict = "Unsupported"

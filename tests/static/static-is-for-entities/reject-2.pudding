@@ -1,0 +1,3 @@
+model Office:
+    static action pause():
+        pass

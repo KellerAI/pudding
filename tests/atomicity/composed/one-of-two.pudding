@@ -1,0 +1,20 @@
+# Two interfaces. The outside caller has only one of them, so it cannot combine them, and the frames of the
+# two alone would not exclude it.
+entity Server:
+    attribute ~primary(self) := opaque "This server is the primary."
+    attribute ~draining(self) := opaque "This server is draining."
+
+    ensures ~fresh := (!self.~primary() and !self.~draining()) if (first or new(self))
+
+    requires ~oneAtATime := !(enters(self.~primary()) and enters(self.~draining()))
+
+    closes action *
+    blocks * invokes self.drain
+
+    action promote():
+        changes only self.~primary()
+        ensures self.~primary()
+
+    action drain():
+        changes only self.~draining()
+        ensures self.~draining()

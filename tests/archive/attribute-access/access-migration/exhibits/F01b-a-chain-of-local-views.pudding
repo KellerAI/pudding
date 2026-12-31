@@ -1,0 +1,22 @@
+# F01, controls. Two local views in a chain keep the reader. Every other reader is still refused.
+#: guard stage=4 Key.use | Key.ready -> Key.available = always
+#: guard stage=4 Key.use | Key.available -> Key.held = always
+#: guard stage=4 Key.check | Key.available -> Key.held = never
+#: through stage=4 unknown methods of Key | Key.ready | Key.available -> Key.held = never
+#: through stage=4 external actors | Key.ready | Key.available -> Key.held = never
+#: through stage=4 Client.look | Key.ready | Key.available -> Key.held = never
+entity Key:
+    private attribute ~held(self) := opaque "Key held"
+    blocks (* except Key.use) reads self.~held()
+    attribute ~available(self) := !self.~held()
+    attribute ~ready(self) := self.~available()
+
+    action use():
+        rejects if !self.~ready()
+
+    action check():
+        rejects if !self.~ready()
+
+entity Client:
+    action look():
+        pass

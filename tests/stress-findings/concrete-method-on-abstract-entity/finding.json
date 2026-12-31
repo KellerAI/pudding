@@ -1,0 +1,25 @@
+{
+  "id": "concrete-method-on-abstract-entity",
+  "severity": "medium",
+  "fault": "pd",
+  "status": "fixed by bb56d02",
+  "origin": "meta: unrelated-method on examples/expect/{evidence,heartbeat,roles}",
+  "diagnosis": "With `requires implementation Job`, a concrete method on the abstract entity makes feasibility inconclusive for ever: \"no accepted input was found\" (L-scope), because Job has no direct instance. The same happens with `closes entity *(Job)` (seed 500057).",
+  "command": "pd check model.pudding --json",
+  "pd_3c56feb": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility inconclusive",
+    "stderr": ""
+  },
+  "pd_d166223": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility inconclusive",
+    "stderr": ""
+  },
+  "pd_5c546a9": {
+    "exit": 0,
+    "verdicts": "consistency passed; feasibility passed",
+    "stderr": ""
+  },
+  "oracle_exit": 0
+}

@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "run"
+note = "spec, Context and disambiguation: names are unique; reject overloading and duplicate slots. Rejected side."

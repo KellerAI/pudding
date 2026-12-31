@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "Bool"
+note = "spec, Context and disambiguation: conditions are Boolean formulas. Rejected side."

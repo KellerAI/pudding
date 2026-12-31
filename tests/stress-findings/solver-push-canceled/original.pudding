@@ -1,0 +1,48 @@
+model M0:
+    attribute ~g0() := opaque "Observed"
+    action n0():
+        changes only self.~g0()
+        ensures self.~g0()
+    ensures ~n1 := self.~g0() if first
+    requires ~n2 := self.~g0()
+    closed * changes self.~g0():
+        self.n0 changes self.~g0()
+abstract entity T0:
+    attribute ~p1(self, y0: T1) := opaque "Observed"
+    attribute ~p2(self, y0: T0) := opaque "Observed"
+    state ~S11(self) where !self.~p2(self):
+        ensures for some T0(x12): !M0.~g0()
+    ensures ~c14 := (for all T1(x13): !self.~p1(x13)) if first
+    ensures ~c16 := (for all T0(x15): !x15.~p2(x15)) if first
+    requires ~c17 := (for all T0(x15): !x15.~p2(x15)) or !self.~p2(self)
+    action m5() returns T0:
+        rejects if for all T0(x18): self.~S11()
+        requires !(!result.~p2(self))
+        ensures !self.~p2(self)
+        changes only self.~p2(self)
+        ensures result = self
+    abstract action m7(a6: T0) returns T1:
+        changes only a6.~p2(*)
+entity T1(T0):
+    attribute ~p3(self, y0: T1) := opaque "Observed"
+    attribute ~p4(self, y0: T0) := opaque "Observed"
+    attribute ~p21(self) := for all T0(x22): (for some unique T1(x23): !x23.~p3(self))
+    state ~S24(self, y0: T0):
+        ensures !self.~p2(self)
+    ensures ~c26 := (for all T1(x25): !self.~p3(x25)) if first
+    ensures ~c28 := (for all T0(x27): self.~p4(self)) if first
+    ensures ~c30 := (for all T0(x29): !self.~S24(self)) if first
+    requires ~c32 := (for all T1(x31): !x31.~p21()) = !self.~p1(self)
+    override action m7(a6: T0) returns T1:
+        ensures new(result)
+        ensures !self.~p3(self)
+        ensures !result.~p21() if new(result)
+        invokes fallible a6.m5()
+        changes only self.~p3(*), new(result), self.~p4(self)
+    action m9(a8: T0) returns Set[T1]:
+        ensures !self.~S24(self)
+        changes only self.~S24(*), self.~p4(a8)
+        returns all T1(x33) where (x33 != x33)
+    static action m10():
+        changes nothing
+        requires !M0.~g0()

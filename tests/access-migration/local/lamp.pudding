@@ -1,0 +1,12 @@
+model House:
+    entity Lamp:
+        attribute ~lit(self) := opaque "Lit"
+        action swap(other: Lamp):
+            changes only self.~lit(), other.~lit()
+            ensures other.~lit()
+        action check():
+            rejects if self.~lit()
+            changes nothing
+    ensures ~dark := for all Lamp(l): !l.~lit() if first
+    ensures ~new_dark := for all Lamp(l): !l.~lit() if new(l)
+    requires ~off := for all Lamp(l): !l.~lit()

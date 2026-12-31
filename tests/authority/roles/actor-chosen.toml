@@ -1,0 +1,6 @@
+exit = 1
+note = "Access 39, actor side. The rule is about the chosen realization as well."
+
+[[claim]]
+id = "Cash.pay"
+verdict = "Conflicted"

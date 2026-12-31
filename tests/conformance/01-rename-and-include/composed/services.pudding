@@ -1,0 +1,14 @@
+guarded model Store:
+    action save():
+        accepts if true
+        changes nothing
+
+model Reports:
+    action run():
+        accepts if true
+        invokes Store.save()
+
+model Access:
+    includes Store
+    includes Reports
+    permits Reports invokes Store

@@ -1,0 +1,8 @@
+stage = 3
+entry = "close-blocked.pudding"
+exit = 1
+note = "D49: a block defeats that."
+
+[[claim]]
+id = "Latch.close"
+verdict = "Conflicted"

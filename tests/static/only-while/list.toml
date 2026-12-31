@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "expected"
+note = "D54: one pattern, so a list is no bound."

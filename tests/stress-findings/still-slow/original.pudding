@@ -1,0 +1,35 @@
+abstract entity T0:
+    attribute p1(self) := opaque "Observed"
+    attribute p2(self, y0: T1) := opaque "Observed"
+    requires ~c15 := (self.p1() != self.p1()) if leaves(for some unique T1(x14): x14.p1())
+    blocks self invokes T2.*
+    action m8(a7: T0) returns Set[T1]:
+        returns all T1(x16) where (x16 = x16)
+entity T1(T0):
+    attribute p3(self, y0: T0) := opaque "Observed"
+    attribute ~p4(self, y0: T0) := opaque "Observed"
+    state ~S17(self, y0: T2) where for all T2(x18): (for some T2(x19): !self.~p4(self)):
+        ensures for all T2(x20): !self.p2(self)
+        blocks * invokes self.*
+    given ~w22: all T0(x21) where self.p3(x21)
+    requires ~c24 := for all T0(x23): !self.~p4(x23)
+    closed * changes T1.~p4(*):
+        T1.m9 changes T1.~p4(*)
+        T1.m11 changes T1.~p4(*)
+    action m9() returns Set[T1]:
+        invokes self.m8(self)
+        changes only self.~p4(self)
+        returns all T1(x25) where (x25 = x25)
+        ensures for some unique T0(x26): !self.~p4(x26)
+        ensures !self.~p4(self)
+    action m11(a10: T0):
+        invokes a10.m8(a10)
+        ensures self.~p4(a10)
+        changes only self.~p4(*)
+entity T2:
+    attribute p5(self, y0: T0) := opaque "Observed"
+    attribute p6(self, y0: T1) := opaque "Observed"
+    state S27(self) where self != self:
+        requires for some T2(x28): (self != x28)
+        ensures (self = self) != (self != self)
+        blocks * invokes self.*

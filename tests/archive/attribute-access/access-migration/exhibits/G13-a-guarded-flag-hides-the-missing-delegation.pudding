@@ -1,0 +1,9 @@
+# F11 with one modifier more. The rule opens the guarded gate, so its contribution is not zero and no warning
+# applies. It still delegates nothing, the write stays refused, and the author sees nothing.
+#: ask stage=4 unknown methods of Regulator | writes | Account.frozen = never
+#: rules stage=4
+entity Regulator:
+    permits self writes Account.~frozen()
+
+entity Account:
+    guarded attribute ~frozen(self) := opaque "Frozen"

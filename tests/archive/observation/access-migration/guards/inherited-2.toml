@@ -1,0 +1,12 @@
+stage = 2
+entry = "inherited.pudding"
+exit = 1
+note = "Decision 6: inherited rejections come first."
+
+[[claim]]
+id = "Heir.safe"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Heir.bare"
+verdict = "Conflicted"

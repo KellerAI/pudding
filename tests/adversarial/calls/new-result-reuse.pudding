@@ -1,0 +1,17 @@
+entity Job:
+    attribute ~ok(self) := opaque "Ok"
+    closed action *:
+        static action make() returns Job:
+            changes only new(result)
+            requires new(result)
+        static action make2() returns Job:
+            changes only new(result)
+            ensures new(result)
+            requires for all Job(j): new(j) = (j = result)
+        static action make3() returns Job:
+            changes only new Job
+            ensures new(result)
+            requires for all Job(j): new(j) = (j = result)
+        static action make4() returns Job:
+            changes only new(result)
+            requires for all Job(j): (j.~ok() = old(j.~ok())) if !new(j)

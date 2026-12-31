@@ -1,0 +1,10 @@
+exit = 0
+note = "D61, D76: Server may call its private action, and no action of Server does. Local authority alone starts nothing. check_environment (no, no) with no entry."
+
+[[claim]]
+id = "Server.kept"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Server.noRecovery"
+verdict = "Satisfied"

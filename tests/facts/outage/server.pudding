@@ -1,0 +1,16 @@
+entity Server:
+    attribute ~online(self) := opaque "Serving traffic"
+
+    closes action *
+    permits environment invokes self.powerLoss
+    blocks (* except environment) invokes self.powerLoss
+
+    private action powerLoss():
+        changes only self.~online()
+        ensures !self.~online()
+
+    action inspect():
+        changes nothing
+
+    requires ~kept := self.~online() if old(self.~online())
+    requires ~noRecovery := old(self.~online()) if self.~online() and !new(self)

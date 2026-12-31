@@ -1,0 +1,7 @@
+entry = "outer.pudding"
+exit = 1
+note = "D94 over D61, answer 1: an undeclared public heir of the private Account changes the flag by an action of its own."
+
+[[claim]]
+id = "frozenStays"
+verdict = "Violated"

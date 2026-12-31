@@ -1,0 +1,10 @@
+entity Person:
+    pass
+
+entity Roster:
+    attribute ~leftRemoved(self, p: Person) := opaque "Removed at the left replica"
+    attribute ~rightRemoved(self, p: Person) := opaque "Removed at the right replica"
+
+    ensures ~leftCovered := for some Person(p): !self.~leftRemoved(p)
+    ensures ~rightCovered := for some Person(p): !self.~rightRemoved(p)
+    requires ~covered := for some Person(p): !self.~leftRemoved(p) and !self.~rightRemoved(p)

@@ -1,0 +1,13 @@
+entity Administrator:
+    action lock(a: Account):
+        invokes a.suspend()
+
+entity Account:
+    attribute ~suspended(self) := opaque "Account is suspended"
+
+    private action suspend():
+        changes only self.~suspended()
+        ensures self.~suspended()
+
+entity PremiumAccount(Account):
+    permits Administrator invokes self.suspend

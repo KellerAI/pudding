@@ -1,0 +1,3 @@
+flags = ["--no-assumptions"]
+exit = 0
+note = "Q4: independent support survives. The goal follows from the unannotated scan guarantee without the assumption."

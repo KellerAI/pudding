@@ -1,0 +1,20 @@
+# Group B. As adversarial/feasibility/hidden-row-open-goal, asked from another entity.
+closed enum Lamp: On, Off
+entity T0:
+    attribute ~armed(self) := opaque "Armed"
+    private attribute ~p1(self) := opaque "Observed"
+    ensures ~c8 := (!self.~p1() and !self.~armed()) if first
+    requires ~fine := !self.~p1()
+    closed action *:
+        action put():
+            rejects if !self.~armed()
+            changes only self.~p1()
+            ensures self.~p1()
+entity Asker:
+    action ask(x: T0) returns Lamp:
+        changes nothing
+        ensures (result = Lamp.On) = x.~p1()
+    blocks self invokes *
+blocks * creates T0
+blocks * writes T0.~armed()
+closes entity *(T0)

@@ -1,0 +1,13 @@
+entity Principal:
+    attribute ~active(self) := opaque "Active"
+
+entity Job:
+    attribute ~ownerIs(self, p: Principal) := opaque "Ownership"
+    given ~owner: some unique Principal(p) where self.~ownerIs(p)
+
+    ensures ~owned := for some unique Principal(p): self.~ownerIs(p)
+    ensures ~ownerActive := self.~owner.~active()
+    ensures ~ownerIdle := !self.~owner.~active()
+    requires ~someActive := for some Principal(p): p.~active()
+
+ensures ~busy := some Job

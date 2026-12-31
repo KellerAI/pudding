@@ -1,0 +1,6 @@
+exit = 1
+note = "Not decided (L-bound): a stored fact about each latch never changes and decides whether it can be shut. A history is needed for each value of it, and there is none for a heavy latch."
+
+[[claim]]
+id = "each"
+verdict = "Unsupported"

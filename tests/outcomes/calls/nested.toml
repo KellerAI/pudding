@@ -1,0 +1,2 @@
+exit = 0
+note = "Derived by hand from the decisions, before any run. D51, D82: what a callee owes it owes at its own entry, which is not that of the operation. The first call frees the clerk."

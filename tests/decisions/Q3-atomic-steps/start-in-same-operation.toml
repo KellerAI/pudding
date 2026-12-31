@@ -1,0 +1,10 @@
+exit = 1
+note = "Q3/D15: the helper returns a cold server and the caller starts it. The commit shows one new, running server, so the entity-level arrival goal fails while the caller's own goal holds."
+
+[[claim]]
+id = "Operator.launch#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Server.coldArrival"
+verdict = "Violated"

@@ -1,0 +1,10 @@
+exit = 0
+note = "D74: the only action changes nothing and nobody else changes the fact, so it stays. check_change_sources, inspection alone."
+
+[[claim]]
+id = "Server.kept"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Server.noRecovery"
+verdict = "Satisfied"

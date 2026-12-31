@@ -1,0 +1,12 @@
+entity Lamp:
+    attribute ~on(self) := opaque "On"
+    ensures ~dark := !self.~on() if (first or new(self))
+    requires lit := reachable self.~on()
+
+    action look():
+        accepts if true
+        changes nothing
+
+closes entity *(Lamp)
+closed * changes Lamp.~on():
+    pass

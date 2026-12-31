@@ -1,0 +1,5 @@
+final finite entity Web:
+    pass
+
+finite entity Browser(Web):
+    pass

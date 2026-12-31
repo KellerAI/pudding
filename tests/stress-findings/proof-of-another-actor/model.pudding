@@ -1,0 +1,12 @@
+entity T0:
+    attribute ~p1(self) := opaque "Observed"
+    ensures ~c11 := self.~p1() if first
+    closed * changes T0.~p1():
+        T0.m4 changes T0.~p1()
+    action m4(a3: T0):
+        changes only self.~p1()
+        rejects if for all T1(x14): self.~p1()
+    action m6(a5: T1):
+        pass
+entity T1(T0):
+    requires ~c18 := for some T0(x17): x17.~p1()

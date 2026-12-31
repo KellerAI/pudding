@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "command": "check",
+  "source": {
+    "entry": "m.pudding",
+    "root": null,
+    "claim": null,
+    "files": [
+      {
+        "path": "m.pudding",
+        "sha256": "2412962ba7bf27d39d97f855f546262efec8bfb27a53d9f9ac20cd9937443063"
+      }
+    ],
+    "selections": [],
+    "observations": null,
+    "without": [],
+    "open_inventories": false
+  },
+  "diagnostics": [],
+  "checks": {
+    "link": {
+      "status": "passed",
+      "detail": null
+    },
+    "consistency": {
+      "status": "passed",
+      "detail": "a start exists, for example with no objects"
+    },
+    "feasibility": {
+      "status": "passed",
+      "detail": "2 methods can finish for every input they accept, with up to 2 objects per type before"
+    },
+    "dependencies": null,
+    "goals": 1,
+    "stuck": [],
+    "no_success": [],
+    "not_applicable": []
+  },
+  "claims": [
+    {
+      "id": "c23",
+      "kind": "constraint",
+      "verdict": null,
+      "statement": "ensures for all T0(x22): x22.~S12()",
+      "judgments": [],
+      "supports": [],
+      "assumptions_relied_on": [],
+      "unestablished": [],
+      "vacuity": null,
+      "limitation": null,
+      "counterexample": null,
+      "span": {
+        "file": "m.pudding",
+        "line": 10,
+        "column": 1,
+        "end_line": 10,
+        "end_column": 44
+      },
+      "open_inventories": null
+    },
+    {
+      "id": "T0.m4#requires[1]",
+      "kind": "goal",
+      "verdict": "Satisfied",
+      "statement": "requires self.~S12()",
+      "judgments": [
+        {
+          "name": "scope",
+          "status": "passed",
+          "detail": "all invocations, given the proved goals"
+        },
+        {
+          "name": "applies",
+          "status": "passed",
+          "detail": "a world exists in which it says something"
+        }
+      ],
+      "supports": [
+        "T0#blocks[1]",
+        "c23"
+      ],
+      "assumptions_relied_on": [],
+      "unestablished": [],
+      "vacuity": null,
+      "limitation": null,
+      "counterexample": null,
+      "span": {
+        "file": "m.pudding",
+        "line": 7,
+        "column": 9,
+        "end_line": 7,
+        "end_column": 29
+      },
+      "open_inventories": null
+    }
+  ],
+  "assumptions": [],
+  "inventories": [],
+  "evidence": {
+    "items": [],
+    "gaps": [
+      {
+        "id": "c23",
+        "required": false,
+        "detail": "no evidence supplied"
+      },
+      {
+        "id": "T0.m4#requires[1]",
+        "required": false,
+        "detail": "rests on T0#blocks[1], c23 without evidence"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "c23",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T0.m4#requires[1]",
+        "status": "missing",
+        "detail": "no check is attached"
+      }
+    ]
+  },
+  "solver": {
+    "name": "z3",
+    "version": "4.13.3 - 64 bit",
+    "seed": null,
+    "scope": 3,
+    "depth": null,
+    "steps": null,
+    "timeout_ms": 10000
+  },
+  "acceptance": {
+    "accepted": true,
+    "mode": {
+      "no_assumptions": false,
+      "require_evidence": false,
+      "offline": false
+    },
+    "reasons": []
+  },
+  "exit": 0
+}

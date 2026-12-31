@@ -1,0 +1,14 @@
+exit = 1
+note = "D58: a fallible pair, and a primary that accepts. Two goals hold in the reference interpreter and are not proved: the proof does not know that only note could undo a note."
+
+[[claim]]
+id = "Desk.visit#requires[1]"
+verdict = "Unsupported"
+
+[[claim]]
+id = "Desk.visit#requires[2]"
+verdict = "Violated"
+
+[[claim]]
+id = "Desk.quiet#requires[1]"
+verdict = "Unsupported"

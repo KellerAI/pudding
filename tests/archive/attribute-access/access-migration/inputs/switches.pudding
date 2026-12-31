@@ -1,0 +1,13 @@
+model Operations:
+    private attribute ~paused() := opaque "Fleet pause"
+
+    blocks (* except Operations.maintenance) writes self.~paused()
+    blocks (* except Operations.schedule) reads self.~paused()
+
+    action maintenance():
+        changes only self.~paused()
+        ensures ~paused()
+
+    action schedule():
+        rejects if ~paused()
+        changes nothing

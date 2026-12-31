@@ -1,0 +1,19 @@
+entity Principal:
+    pass
+
+entity Job:
+    pass
+
+entity Token:
+    attribute recordedFor(self, j: Job) := opaque "Row belongs to this job"
+    attribute resolvesTo(self, p: Principal) := opaque "Decoded owner"
+    requires ~resolved := for some unique Principal(p): self.resolvesTo(p)
+
+entity Audit:
+    requires ~projected :=
+        for all Job(j):
+            for some unique Principal(p):
+                for some Token(t): t.recordedFor(j) and t.resolvesTo(p)
+    requires ~oneToken :=
+        for all Job(j):
+            for some unique Token(t): t.recordedFor(j)

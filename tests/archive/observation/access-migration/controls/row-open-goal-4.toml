@@ -1,0 +1,12 @@
+stage = 4
+entry = "row-open-goal.pudding"
+exit = 1
+note = "Group B: that p1 stays false is not established, and the stranger's choice depends on it."
+
+[[claim]]
+id = "T0.fine"
+verdict = "Unsupported"
+
+[[claim]]
+id = "Asker.ask"
+verdict = "Unsupported"

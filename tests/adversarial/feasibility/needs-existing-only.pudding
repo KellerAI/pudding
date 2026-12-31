@@ -1,0 +1,7 @@
+entity A:
+    closed action *:
+        action m() returns A:
+            accepts if true
+            changes nothing
+            ensures result != self
+closes entity *(A)

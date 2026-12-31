@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "command": "check",
+  "source": {
+    "entry": "model.pudding",
+    "root": null,
+    "claim": null,
+    "files": [
+      {
+        "path": "model.pudding",
+        "sha256": "da6e0978d42803f4db6444f0ee624ab59446030574779d058f09cd17e44c5359"
+      }
+    ],
+    "selections": [],
+    "observations": null,
+    "without": [],
+    "open_inventories": false
+  },
+  "diagnostics": [],
+  "checks": {
+    "link": {
+      "status": "passed",
+      "detail": null
+    },
+    "consistency": {
+      "status": "passed",
+      "detail": "a start exists, for example with no objects"
+    },
+    "feasibility": {
+      "status": "passed",
+      "detail": "no methods"
+    },
+    "dependencies": null,
+    "goals": 1,
+    "stuck": [],
+    "no_success": [],
+    "not_applicable": []
+  },
+  "claims": [
+    {
+      "id": "c16",
+      "kind": "goal",
+      "verdict": "Unsupported",
+      "statement": "requires for all T1(x15): sometime (x15 = x15)",
+      "judgments": [
+        {
+          "name": "steps",
+          "status": "inconclusive",
+          "detail": "an undeclared descendant may narrow what its methods do, and no method was found that promises this for every descendant; close the family or add such a promise"
+        }
+      ],
+      "supports": [],
+      "assumptions_relied_on": [],
+      "unestablished": [],
+      "vacuity": null,
+      "limitation": {
+        "code": "L-bound",
+        "text": "an undeclared descendant may narrow what its methods do, and no method was found that promises this for every descendant; close the family or add such a promise"
+      },
+      "counterexample": null,
+      "span": {
+        "file": "model.pudding",
+        "line": 3,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 57
+      },
+      "open_inventories": null
+    }
+  ],
+  "assumptions": [],
+  "inventories": [],
+  "evidence": {
+    "items": [],
+    "gaps": [
+      {
+        "id": "c16",
+        "required": false,
+        "detail": "no evidence supplied"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "c16",
+        "status": "missing",
+        "detail": "no check is attached"
+      }
+    ]
+  },
+  "solver": {
+    "name": "z3",
+    "version": "4.13.3 - 64 bit",
+    "seed": null,
+    "scope": 3,
+    "depth": null,
+    "steps": null,
+    "timeout_ms": 10000
+  },
+  "acceptance": {
+    "accepted": false,
+    "mode": {
+      "no_assumptions": false,
+      "require_evidence": false,
+      "offline": false
+    },
+    "reasons": [
+      "c16 is Unsupported"
+    ]
+  },
+  "exit": 1
+}

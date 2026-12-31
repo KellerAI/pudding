@@ -1,0 +1,14 @@
+exit = 1
+note = "An implementation choice: a step variable names one invocation of the outside caller, with its own entry and exit."
+
+[[claim]]
+id = "paidWhenSent"
+verdict = "Satisfied"
+
+[[claim]]
+id = "sentAfter"
+verdict = "Satisfied"
+
+[[claim]]
+id = "unpaidBefore"
+verdict = "Violated"

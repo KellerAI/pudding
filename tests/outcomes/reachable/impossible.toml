@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the decisions, before any run. Nobody switches any lamp on. That is a proof that no implementation gets there, but the tool does not turn it into a verdict yet."
+
+[[claim]]
+id = "Lamp.lit"
+verdict = "Unsupported"

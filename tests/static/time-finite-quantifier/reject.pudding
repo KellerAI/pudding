@@ -1,0 +1,7 @@
+abstract finite entity Site:
+    abstract static attribute public()
+
+finite entity Web(Site):
+    static attribute public() := true
+
+requires ~exposed := for some Site(s): s.public()

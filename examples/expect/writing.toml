@@ -1,0 +1,9 @@
+exit = 1
+
+[[claim]]
+id = "Agent.Writing#requires[1]"
+verdict = "Violated"
+
+[[claim]]
+id = "authorizedWrites"
+verdict = "Violated"

@@ -1,0 +1,10 @@
+# The exception applies only while the state holds. In that state reset is excepted and writes all the same. Is that
+# an "uncertain match", which is shown and not claimed?
+#: rules stage=4 Queue.Busy#permits[1] ineffective-exception, Queue.Busy#permits[1] permission-condition-write
+#: rules stage=4 exception_state=quiet Queue.Busy#permits[1] permission-condition-write
+entity Queue:
+    private attribute ~full(self) := opaque "Full"
+    state ~Busy(self):
+        permits (* except Queue.reset) writes self.~full()
+    action reset():
+        pass

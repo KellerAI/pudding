@@ -1,0 +1,6 @@
+exit = 1
+note = "D51: possible unlisted callers are callers."
+
+[[claim]]
+id = "Vault.inspect#requires[1]"
+verdict = "Violated"

@@ -1,0 +1,6 @@
+exit = 1
+note = "D96: a lost key creates no other key. Desk is not affected."
+
+[[claim]]
+id = "Key.copy"
+verdict = "Conflicted"

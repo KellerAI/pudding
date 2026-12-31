@@ -1,0 +1,6 @@
+exit = 1
+note = "D94, finite control: final says nothing about the list of actions. One that nobody has listed unlocks."
+
+[[claim]]
+id = "Account.stays"
+verdict = "Violated"

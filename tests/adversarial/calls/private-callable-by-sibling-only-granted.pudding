@@ -1,0 +1,11 @@
+entity Job:
+    attribute ~ok(self) := opaque "Ok"
+    ensures ~s := self.~ok() if (first or new(self))
+    requires ~g := self.~ok()
+    permits self.go invokes self.brk
+    closed action *:
+        private action brk():
+            changes only self.~ok()
+            ensures !self.~ok()
+        action go():
+            pass

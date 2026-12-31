@@ -1,0 +1,13 @@
+entity Principal:
+    pass
+
+entity Job:
+    attribute ~ownerIs(self, p: Principal) := opaque "Ownership"
+    ensures ~owned := for some unique Principal(p): self.~ownerIs(p)
+
+    given ~owner: some unique Principal(p) where self.~ownerIs(p)
+
+entity Dispatch:
+    action current(j: Job) returns Principal:
+        changes nothing
+        ensures result = j.~owner

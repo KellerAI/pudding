@@ -1,0 +1,8 @@
+effect Ping()
+effect Pong()
+entity A:
+    closed action *:
+        action m():
+            accepts if true
+            generates Ping()
+            generates only Pong

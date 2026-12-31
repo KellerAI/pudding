@@ -1,0 +1,25 @@
+# D53. A refused call delivers nothing: when the sink is full the backup is all that happened.
+entity Blob:
+    pass
+
+private effect DatabaseStorage(b: Blob):
+    permits Sink.persist generates self
+
+entity Sink:
+    attribute ~full(self) := opaque "Sink is full"
+
+    action persist(b: Blob):
+        rejects if self.~full()
+        generates DatabaseStorage(b)
+
+    action skip():
+        never generates DatabaseStorage(*)
+
+entity Assistant:
+    action reply(b: Blob, sink: Sink):
+        invokes fallible sink.persist(b) otherwise sink.skip()
+        requires generated DatabaseStorage(b)
+
+    action store(b: Blob, sink: Sink):
+        invokes fallible sink.persist(b)
+        requires generated DatabaseStorage(b)

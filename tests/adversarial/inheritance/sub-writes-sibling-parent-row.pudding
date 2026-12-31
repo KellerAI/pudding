@@ -1,0 +1,16 @@
+entity Base:
+    attribute ~x(self) := opaque "X"
+    blocks (* except Sub) invokes self.setX
+    closed * changes Base.~x():
+        Base.setX changes Base.~x()
+    action setX():
+        accepts if true
+        changes only self.~x()
+entity Sub(Base):
+    action m(o: Base):
+        accepts if true
+        invokes o.setX()
+entity Other(Base):
+    ensures ~s := !self.~x() if (first or new(self))
+    requires ~g := !self.~x()
+closes entity *(Base)

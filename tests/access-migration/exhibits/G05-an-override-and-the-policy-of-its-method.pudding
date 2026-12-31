@@ -1,0 +1,15 @@
+# Answer 12. The rule in Door.close names Door.close, which covers the override in Latch. Does Door.close
+# control Latch.close, as a parent entity controls its descendants, or does the override make the rule invalid?
+#: rules stage=4
+#: rules stage=4 method_family=own Door.close#permits[1] ISSUER
+entity Door:
+    action close():
+        permits Door.close invokes Motor.run
+
+entity Latch(Door):
+    override action close():
+        pass
+
+entity Motor:
+    guarded action run():
+        pass

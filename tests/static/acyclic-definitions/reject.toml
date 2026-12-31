@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "cycl"
+note = "spec, Structural time checking: check definitional cycles across views. Rejected side."

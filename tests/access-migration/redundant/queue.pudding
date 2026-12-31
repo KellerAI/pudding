@@ -1,0 +1,9 @@
+# Decision 9. The grant looks like a restriction and is none: reset empties the queue as well.
+entity Queue:
+    attribute ~empty(self) := opaque "Empty"
+
+    action push():
+        pass
+    action reset():
+        never invokes *
+        requires ~keeps := self.~empty() = old(self.~empty())

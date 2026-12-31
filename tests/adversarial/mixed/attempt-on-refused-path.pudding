@@ -1,0 +1,9 @@
+effect Ping():
+    permits A.m generates self
+entity A:
+    attribute ~x(self) := opaque "X"
+    requires none := never generated Ping()
+    closed action *:
+        action m():
+            rejects if true
+            generates Ping()

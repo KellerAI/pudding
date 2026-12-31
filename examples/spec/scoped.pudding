@@ -1,0 +1,15 @@
+entity Job:
+    pass
+
+entity Auth:
+    method check(job: Job):
+        changes nothing
+
+    method reset():
+        pass
+
+entity Portal:
+    method submit(job: Job, auth: Auth):
+        invokes auth.check(job)
+        invokes only auth.check(job) among auth.*
+        never invokes Auth.reset

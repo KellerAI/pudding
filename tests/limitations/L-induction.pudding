@@ -1,0 +1,16 @@
+entity Safe:
+    attribute ~armed(self) := opaque "Armed"
+    attribute ~open(self) := opaque "Open"
+
+    ensures ~start := (!self.~armed() and !self.~open()) if (first or new(self))
+    requires ~stays := !self.~open()
+
+    closed * changes Safe.~armed():
+        pass
+    closed * changes Safe.~open():
+        Safe.release changes Safe.~open()
+
+    action release():
+        rejects if !self.~armed()
+        changes only self.~open()
+        ensures self.~open()

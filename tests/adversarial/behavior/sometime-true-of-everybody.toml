@@ -1,0 +1,10 @@
+exit = 1
+note = "Depth zero counts (A8): what is true of everybody at every boundary is reached by everybody, also by undeclared descendants of a type without methods."
+
+[[claim]]
+id = "c16"
+verdict = "Satisfied"
+
+[[claim]]
+id = "other"
+verdict = "Unsupported"

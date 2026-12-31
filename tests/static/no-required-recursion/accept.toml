@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Calls and refusal: reject cycles of required calls. Well-formed side."

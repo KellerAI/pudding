@@ -1,0 +1,8 @@
+exit = 1
+flags = ["--scope", "4"]
+entry = "L-scope.pudding"
+note = "The same with four objects per type."
+
+[[claim]]
+id = "lacking"
+verdict = "Violated"

@@ -1,0 +1,15 @@
+entity Sink:
+    action persist():
+        accepts if true
+        changes nothing
+
+entity Relay:
+    action forward(sink: Sink):
+        accepts if true
+        invokes sink.persist()
+
+entity Assistant:
+    action reply(relay: Relay, sink: Sink):
+        accepts if true
+        never invokes Sink.persist
+        invokes relay.forward(sink)

@@ -1,0 +1,12 @@
+entity A:
+    attribute ~ok(self) := opaque "Ok"
+    closed action *:
+        action m():
+            accepts if true
+            changes only self.~ok()
+            ensures self.~ok()
+        action n():
+            accepts if true
+            changes only self.~ok()
+            invokes self.m()
+requires ~post := for all A(a): for all step s of a.m(): a.~ok() after s

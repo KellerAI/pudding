@@ -1,0 +1,9 @@
+abstract entity Task:
+    attribute ~secret(self) := opaque "Secret"
+    abstract action run():
+        ensures self.~secret()
+    closes action *
+
+entity Job(Task):
+    override action run():
+        pass

@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "inventory of changes"
+note = "D73: only a changing primitive fact has direct sources of change, so only it takes an inventory. Rejected side."

@@ -1,0 +1,10 @@
+exit = 1
+note = "D54: `while` selects one opening and does not exclude a bad one before it."
+
+[[claim]]
+id = "served"
+verdict = "Violated"
+
+[[claim]]
+id = "Server.start"
+verdict = "Unsupported"

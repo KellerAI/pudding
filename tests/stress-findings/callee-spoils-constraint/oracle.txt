@@ -1,0 +1,6 @@
+method T0.m5: feasible
+method T0.m8: stuck input; scope too small for some input
+    start: T0#0, T1#0
+    where self = T0#0, t = T1#0
+9 starts, 9 worlds. {"scope":{"T1":2,"T0":2},"steps":2,"children":2,"depth":2,"complete":true}
+

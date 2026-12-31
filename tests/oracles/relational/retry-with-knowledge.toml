@@ -1,0 +1,3 @@
+goals = 0
+exit = 0
+note = "pudding_states.hidden_outcomes: \"with knowledge each world admits a strategy\" (sat). The promise depends on the outcome directly (D72), so a correct choice exists for each world and can be selected."

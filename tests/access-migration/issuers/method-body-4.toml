@@ -1,0 +1,4 @@
+entry = "method-body.pudding"
+exit = 2
+error_contains = "E3001"
+note = "D61, answer 12: it is one of the method."

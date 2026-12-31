@@ -1,0 +1,10 @@
+exit = 1
+note = "The block concerns modeled callers. The outage stays possible. check_environment (yes, no)."
+
+[[claim]]
+id = "Server.kept"
+verdict = "Violated"
+
+[[claim]]
+id = "Server.noRecovery"
+verdict = "Satisfied"

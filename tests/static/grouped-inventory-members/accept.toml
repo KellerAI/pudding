@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Context and disambiguation: grouped inventory bodies accept only the specified kind. Well-formed side."

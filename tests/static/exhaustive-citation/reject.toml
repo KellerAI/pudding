@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "exhaustive"
+note = "spec, Context and disambiguation and Q16: exhaustive applies to shell checks. Rejected side."

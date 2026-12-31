@@ -1,0 +1,16 @@
+# "The named gate must lie on every selected path", read with a type selector that covers
+# descendants. Adding Premium makes the untouched rule in Account invalid.
+#: rules Account#permits[1] AT
+#: rules at_family=lexical
+#: rules collection_heirs=no
+# Reviewed: confirmed, answer 4.
+#: rules stage=4 Account#permits[1] AT
+entity Auditor:
+    pass
+
+private entity Account:
+    attribute ~balance(self) := opaque "Balance"
+    permits Auditor reads self at self
+
+entity Premium(Account):
+    attribute ~debt(self) := opaque "Debt"

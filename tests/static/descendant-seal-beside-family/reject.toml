@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "entity"
+note = "spec, Context and disambiguation: put descendant seals alongside the family. Rejected side."

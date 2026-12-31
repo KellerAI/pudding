@@ -1,0 +1,6 @@
+exit = 0
+note = "D95: Box.open on a Safe is an action of Bank, although it is declared outside. Every inspection makes the call that the query asks for."
+
+[[claim]]
+id = "protocol"
+verdict = "Satisfied"

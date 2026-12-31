@@ -1,0 +1,9 @@
+# F03, control. Naming the type covers every actor of Vault, whichever vault it runs on.
+#: ask stage=4 unknown methods of Vault | writes | Vault.open = never
+#: ask stage=4 Vault.pry | writes | Vault.open = never
+entity Vault:
+    private attribute ~open(self) := opaque "Open"
+    blocks Vault writes self.~open()
+
+    action pry(other: Vault):
+        pass

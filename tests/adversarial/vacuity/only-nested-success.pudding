@@ -1,0 +1,26 @@
+entity Lamp:
+    attribute ~a(self) := opaque "A"
+    attribute ~b(self) := opaque "B"
+
+    ensures ~start := !self.~a() and !self.~b() if (first or new(self))
+    ensures ~together := self.~a() if self.~b()
+
+    closes action *
+
+    action setB():
+        accepts if !self.~a()
+        rejects if self.~a()
+        changes only self.~b()
+        ensures self.~b()
+        requires ~own := self.~b()
+
+    action both():
+        accepts if !self.~a()
+        rejects if self.~a()
+        invokes self.setB()
+        changes only self.~a(), self.~b()
+        ensures self.~a() and self.~b()
+
+requires ~outer := for all Lamp(d): for all step e of d.setB(): d.~b() after e
+requires ~wrong := for all Lamp(d): for all step e of d.setB(): !d.~b() after e
+closes entity *(Lamp)

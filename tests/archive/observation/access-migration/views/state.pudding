@@ -1,0 +1,13 @@
+# Decision 3. The condition of a grant is about the row that the view reads.
+entity Safe:
+    private attribute ~open(self) := opaque "Open"
+    state ~Glass(self):
+        permits Room reads self.~open()
+
+entity Room:
+    attribute ~unsafe(self, s: Safe) := s.~open()
+    action careful(s: Safe):
+        rejects if !s.~Glass()
+        rejects if self.~unsafe(s)
+    action hasty(s: Safe):
+        rejects if self.~unsafe(s)

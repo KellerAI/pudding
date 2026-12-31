@@ -1,0 +1,27 @@
+closed enum Bit: Yes, No
+
+entity Map:
+    private attribute ~north(self) := opaque "North is closed"
+    permits Map.enter reads self.~north()
+    closes action *
+
+    action enter():
+        rejects if self.~north()
+        changes nothing
+        never invokes *
+
+    action skirt():
+        changes nothing
+        never invokes *
+
+entity Dispatcher:
+    closes action *
+
+    action choose(m: Map) returns Bit:
+        changes nothing
+        invokes m.enter() otherwise m.skirt()
+        ensures (result = Bit.Yes) = m.~north()
+
+closes entity *(Map)
+closes entity *(Dispatcher)
+ensures ~seed := (some Map and some Dispatcher) if first

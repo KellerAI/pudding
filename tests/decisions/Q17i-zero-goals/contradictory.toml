@@ -1,0 +1,7 @@
+exit = 1
+goals = 0
+note = "Q17i/D36: contradictory guarantees on an obligatory success make the method infeasible. The goal count is still zero and the check fails."
+
+[[claim]]
+id = "Door.unlock"
+verdict = "Conflicted"

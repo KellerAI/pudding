@@ -1,0 +1,4 @@
+entity Door:
+    attribute ~shut(self) := opaque "Shut"
+
+requires ~goal := for some Door(d): (reachable d.~shut())

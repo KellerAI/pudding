@@ -1,0 +1,10 @@
+exit = 0
+note = "D57: each call is checked in the world in which it happens. After either flag the other action is blocked, whoever calls it and in the same operation too."
+
+[[claim]]
+id = "Server.oneAtATime"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Server.notBoth"
+verdict = "Satisfied"

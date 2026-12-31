@@ -1,0 +1,8 @@
+stage = 4
+entry = "local-alias.pudding"
+exit = 1
+note = "D61, local view evaluation: the row that is read counts, so peer is denied and twin, which insists on itself, is not."
+
+[[claim]]
+id = "Key.peer"
+verdict = "Conflicted"

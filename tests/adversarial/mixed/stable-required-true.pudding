@@ -1,0 +1,12 @@
+model M:
+    attribute allowed() := opaque "Allowed"
+    attribute ~on() := opaque "On"
+    ensures fixed := allowed()
+    ensures ~s := !~on() if first
+    requires canOn := reachable ~on()
+    closed action *:
+        action go():
+            accepts if allowed()
+            rejects if !allowed()
+            changes only self.~on()
+            ensures ~on()

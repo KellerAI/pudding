@@ -1,0 +1,6 @@
+entity Job:
+    pass
+
+entity Office:
+    action take(j: Job):
+        rejects if j != j

@@ -1,0 +1,8 @@
+stage = 3
+entry = "banking-no-inner.pudding"
+exit = 0
+note = "D50: Banking cannot lend what Account owns."
+
+[[claim]]
+id = "frozenStays"
+verdict = "Satisfied"

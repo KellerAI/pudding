@@ -1,0 +1,2 @@
+entity A:
+    attribute ~w(self) := opaque "W"

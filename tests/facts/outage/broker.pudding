@@ -1,0 +1,20 @@
+entity Server:
+    attribute ~online(self) := opaque "Serving traffic"
+
+    closes action *
+    permits Broker.relay invokes self.powerLoss
+    blocks environment invokes self.powerLoss
+
+    private action powerLoss():
+        accepts if true
+        changes only self.~online()
+        ensures !self.~online()
+
+    requires ~kept := self.~online() if old(self.~online())
+
+entity Broker:
+    closes action *
+
+    action relay(s: Server):
+        accepts if true
+        invokes s.powerLoss()

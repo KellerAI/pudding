@@ -1,0 +1,12 @@
+entity Worker:
+    pass
+
+entity Job:
+    attribute ~assignedTo(self, w: Worker) := opaque "Current worker"
+
+entity Office:
+    action open(w: Worker) returns Job:
+        changes only new(result)
+        ensures new(result)
+        requires for all Job(j): old(j.~assignedTo(w)) if (j.~assignedTo(w) and !new(j))
+        requires for all Job(j): !j.~assignedTo(w) if new(j)

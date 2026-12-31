@@ -1,0 +1,15 @@
+entity Passenger:
+    pass
+
+entity Seat:
+    attribute leftIssues(self) := opaque "Assigned to the left replica"
+    attribute ~left(self, p: Passenger) := opaque "Booked at the left replica"
+    attribute ~right(self, p: Passenger) := opaque "Booked at the right replica"
+    attribute ~booked(self, p: Passenger) := self.~left(p) or self.~right(p)
+
+    ensures ~leftSafe :=
+        for all Passenger(p): for all Passenger(q): p = q if (self.~left(p) and self.~left(q))
+    ensures ~rightSafe :=
+        for all Passenger(p): for all Passenger(q): p = q if (self.~right(p) and self.~right(q))
+    requires ~single :=
+        for all Passenger(p): for all Passenger(q): p = q if (self.~booked(p) and self.~booked(q))

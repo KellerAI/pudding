@@ -1,0 +1,14 @@
+entity Server:
+    attribute ~online(self) := opaque "Serving traffic"
+
+    closes action *
+    permits environment invokes self.powerLoss
+    blocks (* except environment) invokes self.powerLoss
+
+    private action powerLoss():
+        accepts if true
+        changes only self.~online()
+        ensures !self.~online()
+
+    action inspect():
+        changes nothing

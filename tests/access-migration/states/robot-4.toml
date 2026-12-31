@@ -1,0 +1,4 @@
+entry = "robot.pudding"
+exit = 2
+error_contains = "E3001"
+note = "D45: a state of Robot opens no method of Door."

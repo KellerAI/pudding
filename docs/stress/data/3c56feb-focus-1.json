@@ -1,0 +1,131 @@
+{
+  "models": 300,
+  "valid": 294,
+  "oracle_complete": 199,
+  "oracle_incomplete": 71,
+  "oracle_no_answer": 24,
+  "seconds": 254,
+  "pd_ms": {
+    "p50": 2427,
+    "p95": 21146,
+    "max": 30358
+  },
+  "oracle_ms": {
+    "p50": 159,
+    "p95": 16164,
+    "max": 28549
+  },
+  "agreement": {
+    "Satisfied / holds": 138,
+    "Satisfied / holds (incomplete)": 71,
+    "Satisfied / no_witness": 4,
+    "Satisfied / no_witness (incomplete)": 3,
+    "Satisfied / none": 18,
+    "Satisfied / witness": 5,
+    "Unsupported / holds": 22,
+    "Unsupported / holds (incomplete)": 15,
+    "Unsupported / no_witness": 11,
+    "Unsupported / no_witness (incomplete)": 11,
+    "Unsupported / none": 6,
+    "Unsupported / undefined": 1,
+    "Unsupported / witness": 25,
+    "Violated / counterexample": 471,
+    "Violated / holds (incomplete)": 1,
+    "Violated / none": 36
+  },
+  "limitations": {
+    "L-binding / undefined": 1,
+    "L-bound / holds": 2,
+    "L-bound / no_witness": 11,
+    "L-bound / no_witness (incomplete)": 11,
+    "L-bound / none": 4,
+    "L-bound / witness": 25,
+    "L-conflict / holds": 12,
+    "L-conflict / holds (incomplete)": 6,
+    "L-conflict / none": 2,
+    "L-induction / holds": 8,
+    "L-induction / holds (incomplete)": 9
+  },
+  "findings": {
+    "critical: satisfied-on-empty": 6,
+    "low: conflicted-unconfirmed": 1,
+    "low: oracle-dies": 12,
+    "medium: pd-timeout": 12
+  },
+  "finding_seeds": {
+    "critical: satisfied-on-empty": [
+      60,
+      132,
+      143,
+      152,
+      177,
+      221
+    ],
+    "low: conflicted-unconfirmed": [
+      279
+    ],
+    "low: oracle-dies": [
+      20,
+      33,
+      42,
+      52,
+      96,
+      133,
+      140,
+      166,
+      170,
+      237,
+      249,
+      286
+    ],
+    "medium: pd-timeout": [
+      10,
+      29,
+      59,
+      124,
+      169,
+      224,
+      239,
+      241,
+      243,
+      261,
+      277,
+      300
+    ]
+  },
+  "details": [],
+  "slowest": [
+    {
+      "seed": 59,
+      "pd_ms": 30358
+    },
+    {
+      "seed": 224,
+      "pd_ms": 30187
+    },
+    {
+      "seed": 10,
+      "pd_ms": 30035
+    },
+    {
+      "seed": 277,
+      "pd_ms": 30028
+    },
+    {
+      "seed": 300,
+      "pd_ms": 30028
+    },
+    {
+      "seed": 29,
+      "pd_ms": 30027
+    },
+    {
+      "seed": 124,
+      "pd_ms": 30027
+    },
+    {
+      "seed": 241,
+      "pd_ms": 30026
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Close to how the code was written before rustfmt was available.
+max_width = 120
+use_small_heuristics = "Max"

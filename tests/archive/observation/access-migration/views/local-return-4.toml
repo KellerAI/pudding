@@ -1,0 +1,8 @@
+stage = 4
+entry = "local-return.pudding"
+exit = 1
+note = "D61, local view evaluation: whoever comes back to Key by way of Rack is not Key.use any more."
+
+[[claim]]
+id = "Key.use"
+verdict = "Conflicted"

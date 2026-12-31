@@ -1,0 +1,6 @@
+exit = 0
+note = "D94, finite control: the only descendant lies inside Bank. Its new action has Bank on its path."
+
+[[claim]]
+id = "Bank.Account.stays"
+verdict = "Satisfied"

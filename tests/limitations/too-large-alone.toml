@@ -1,0 +1,14 @@
+exit = 1
+note = "Only a goal that needs the search which does not fit is left open; before, this proof was dropped too."
+
+[[claim]]
+id = "Safe.shut"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Safe.calm"
+verdict = "Unsupported"
+
+[[claim]]
+id = "Board.unwired"
+verdict = "Unsupported"

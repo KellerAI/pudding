@@ -1,0 +1,3 @@
+entry = "sealed.pudding"
+exit = 0
+note = "D80: an implementation of a descendant changes the fact that it inherits. The closed list excludes new names only."

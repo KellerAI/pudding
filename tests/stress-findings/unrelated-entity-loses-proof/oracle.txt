@@ -1,0 +1,5 @@
+T0.c8: holds
+T0.m5#requires[1]: holds
+method T0.m5: feasible
+54 starts, 54 worlds. {"scope":{"T0":2,"T1":2,"Unrelated":2},"steps":2,"children":2,"depth":2,"complete":true}
+

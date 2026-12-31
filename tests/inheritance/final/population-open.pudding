@@ -1,0 +1,5 @@
+final entity Account:
+    attribute ~locked(self) := opaque "Locked"
+    closes action *
+
+requires ~empty := !(for some Account(a): new(a))

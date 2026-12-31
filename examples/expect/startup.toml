@@ -1,0 +1,10 @@
+exit = 1
+assumptions = ["Fleet.seed"]
+
+[[claim]]
+id = "Fleet.available"
+verdict = "Violated"
+
+[[claim]]
+id = "Fleet.Server.coldArrival"
+verdict = "Violated"

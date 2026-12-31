@@ -1,0 +1,4 @@
+entity A:
+    closes action *
+ensures ~four := (for some A(a): for some A(b): for some A(c): for some A(d): a != b and a != c and a != d and b != c and b != d and c != d) if first
+requires ~g := some A

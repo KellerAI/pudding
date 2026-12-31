@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "self"
+note = "spec, Context and disambiguation and Q16: file scope has no self. Rejected side."

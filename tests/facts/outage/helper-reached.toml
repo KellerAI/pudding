@@ -1,0 +1,6 @@
+exit = 1
+note = "The same helper with an open action beside it that may call it, or change the fact itself."
+
+[[claim]]
+id = "Server.kept"
+verdict = "Violated"

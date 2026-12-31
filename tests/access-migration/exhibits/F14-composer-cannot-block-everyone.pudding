@@ -1,0 +1,13 @@
+# D56.4. The composing model may forbid Analytics, but not everyone: `*` covers external actors
+# and Production itself composes no external actor. Only Payments or the file can say this.
+#: rules Production#blocks[1] ISSUER
+#: rules wildcard_pairs=filter
+# Reviewed: confirmed, answer 13. E3002.
+#: rules stage=4 Production#blocks[1] ISSUER
+model Payments:
+    action erase():
+        pass
+
+model Production:
+    includes Payments
+    blocks * invokes Payments.erase

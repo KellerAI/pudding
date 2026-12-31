@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Starts and new objects: first is unavailable in an invocation. Well-formed side."

@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Structural time checking: check definitional cycles across views. Well-formed side."

@@ -1,0 +1,19 @@
+entry = "door-blocked.pudding"
+exit = 1
+note = "D45: a block wins over it."
+
+[[claim]]
+id = "staysShut"
+verdict = "Violated"
+
+[[claim]]
+id = "Robot.enter"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Robot.second"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Robot.elsewhere"
+verdict = "Conflicted"

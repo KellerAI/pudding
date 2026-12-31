@@ -1,0 +1,11 @@
+entry = "m5-sealed.pudding"
+exit = 1
+note = "D57: m5 cannot run beneath itself, but someone outside may call it twice in one operation. The first call returns with the fact false, the second repairs it before the commit. Satisfied before D57."
+
+[[claim]]
+id = "T0.c8"
+verdict = "Satisfied"
+
+[[claim]]
+id = "T0.m5#requires[1]"
+verdict = "Violated"

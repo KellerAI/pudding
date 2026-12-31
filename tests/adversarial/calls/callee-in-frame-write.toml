@@ -1,0 +1,6 @@
+exit = 1
+goals = 1
+
+[[claim]]
+id = "Job.outer#requires[1]"
+verdict = "Violated"

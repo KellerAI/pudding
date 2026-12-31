@@ -1,0 +1,19 @@
+# Answer 9. An entity selector reaches the one shared static. A block that names Premium alone also shuts Robot
+# out of Account.audit, for accounts that are not premium.
+#: ask stage=4 unknown methods of Robot | invokes | Account.audit = never
+#: ask stage=4 unknown methods of Robot | invokes | Account.close = always
+#: ask stage=4 unknown methods of Robot | invokes | Premium.close = never
+#: rules stage=4
+blocks Robot invokes Premium
+
+entity Account:
+    static action audit():
+        pass
+    action close():
+        pass
+
+entity Premium(Account):
+    pass
+
+entity Robot:
+    pass

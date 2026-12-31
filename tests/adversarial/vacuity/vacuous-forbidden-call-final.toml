@@ -1,0 +1,10 @@
+exit = 1
+note = "light would turn the lamp on; the goal holds only because its required private call is forbidden, so that it never succeeds (Q17h)."
+
+[[claim]]
+id = "Lamp.safe"
+verdict = "Unsupported"
+
+[[claim]]
+id = "Lamp.light"
+verdict = "Conflicted"

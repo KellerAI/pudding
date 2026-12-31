@@ -1,0 +1,10 @@
+exit = 1
+note = "Q1/D14: differs from helper-then-flag by the entity arrival guarantee. The helper is still fine; the outer admit owes a commit at which a new agent is flagged, which the guarantee excludes."
+
+[[claim]]
+id = "Factory.make#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Intake.admit"
+verdict = "Conflicted"

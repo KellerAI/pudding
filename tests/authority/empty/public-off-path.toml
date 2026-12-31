@@ -1,0 +1,3 @@
+exit = 2
+note = "D97, H07 replacement with a public action."
+error_contains = "does not lie on the way"

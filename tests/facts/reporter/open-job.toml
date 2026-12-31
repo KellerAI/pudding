@@ -1,0 +1,6 @@
+exit = 1
+note = "An unlisted action of Job that the Reporter may call can transfer."
+
+[[claim]]
+id = "Reporter.report#requires[1]"
+verdict = "Violated"

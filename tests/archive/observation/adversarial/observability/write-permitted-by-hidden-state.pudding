@@ -1,0 +1,24 @@
+entity Desk:
+    attribute ~left(self) := opaque "Left tray"
+    attribute ~right(self) := opaque "Right tray"
+    private attribute ~mirrored(self) := opaque "Mirrored"
+    state ~Mirrored(self) where self.~mirrored():
+        permits Clerk.put writes self.~left()
+        blocks Clerk.put writes self.~right()
+    state ~Straight(self) where !self.~mirrored():
+        permits Clerk.put writes self.~right()
+        blocks Clerk.put writes self.~left()
+    blocks Clerk.* reads self.~Mirrored()
+    blocks Clerk.* reads self.~Straight()
+    closes action *
+
+entity Clerk:
+    closes action *
+
+    action put(d: Desk):
+        changes only d.~left(), d.~right()
+        never invokes *
+        ensures d.~left() or d.~right()
+
+closes entity *(Desk)
+closes entity *(Clerk)

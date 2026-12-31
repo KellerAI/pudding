@@ -1,0 +1,6 @@
+exit = 1
+note = "check_semantics.py, query \"pop without guarantee\" (sat). Dropping the promise lets a successful update set both flags. But here every queue starts empty and nobody else writes the flags, so pop always refuses and the state of the query is never reached: Violated would be wrong. The claim is true and not inductive, which is Unsupported in v0.1. 12-pop-without-guarantee-reached has a start from which pop runs."
+
+[[claim]]
+id = "Queue.consistent"
+verdict = "Unsupported"

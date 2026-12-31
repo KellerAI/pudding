@@ -1,0 +1,12 @@
+stage = 4
+entry = "grants.pudding"
+exit = 1
+note = "D44: a grant that depends on the state is judged where the guard is evaluated."
+
+[[claim]]
+id = "Client.blind"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Client.hasty"
+verdict = "Conflicted"

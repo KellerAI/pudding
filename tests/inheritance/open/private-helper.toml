@@ -1,0 +1,6 @@
+exit = 1
+note = "D80: Partner passes the gate of the private action that it inherits, not the gate of Bank, which is independent. Its required call is forbidden."
+
+[[claim]]
+id = "Partner.finish"
+verdict = "Conflicted"

@@ -1,0 +1,43 @@
+entity Route:
+    attribute ~newReady(self) := opaque "New endpoint available"
+    attribute ~routedNew(self) := opaque "Traffic uses new endpoint"
+    attribute ~oldReady(self) := opaque "Old endpoint available"
+
+    attribute ~servingNew(self) := self.~routedNew() and self.~newReady()
+    attribute ~servingOld(self) := !self.~routedNew() and self.~oldReady()
+
+    state ~Available(self) where self.~servingNew() or self.~servingOld():
+        pass
+
+    ensures ~legacy :=
+        (!self.~newReady() and !self.~routedNew() and self.~oldReady()) if first
+        :: assumption "Each route starts on its ready old endpoint while the new one is unavailable."
+    requires ~continuity := self.~Available()
+
+    closed * changes Route.~newReady():
+        Route.prepare changes Route.~newReady()
+    closed * changes Route.~routedNew():
+        Route.switch changes Route.~routedNew()
+    closed * changes Route.~oldReady():
+        Route.retire changes Route.~oldReady()
+
+    action prepare():
+        accepts if true
+        changes only self.~newReady()
+        ensures self.~newReady()
+
+    action switch():
+        rejects if !self.~newReady()
+        accepts if self.~newReady()
+        changes only self.~routedNew()
+        ensures self.~routedNew()
+
+    action retire():
+        rejects if !self.~routedNew()
+        accepts if self.~routedNew()
+        changes only self.~oldReady()
+        ensures !self.~oldReady()
+
+ensures ~present := some Route if first
+    :: assumption "At least one route exists when the rollout starts."
+blocks * creates Route

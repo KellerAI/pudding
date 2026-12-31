@@ -1,0 +1,6 @@
+exit = 0
+note = "check_semantics.py, query \"unauthorized release\" (unsat). A successful release had an eligible entry. Stated on the method: under D15 an outer operation may clear and release in one step, so the same property is false between committed worlds (see quarantine/entity-level-release)."
+
+[[claim]]
+id = "Agent.release#requires[1]"
+verdict = "Satisfied"

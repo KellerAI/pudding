@@ -1,0 +1,3 @@
+entry = "close.pudding"
+exit = 0
+note = "D80 over D49: the inherited action changes the primitive in the place of its own abstract attribute."

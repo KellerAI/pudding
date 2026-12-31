@@ -1,0 +1,12 @@
+{
+  "entities": {
+    "Job": {"instances": ["j1", "j2"], "coverage": "complete"},
+    "Request": {"instances": ["r1"], "coverage": "complete"},
+    "Dispatch": {"instances": ["d1"], "coverage": "complete"}
+  },
+  "relations": {
+    "Job.forRequest": {"true": [["j1", "r1"], ["j2", "r1"]], "false": [], "coverage": "complete"}
+  },
+  "observed_at": "2026-12-29T00:00:00Z",
+  "provenance": "test corpus"
+}

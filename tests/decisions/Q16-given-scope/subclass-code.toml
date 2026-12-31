@@ -1,0 +1,3 @@
+exit = 2
+error_contains = "owner"
+note = "Q16/D27: inheritance alone does not bring the shorthand into scope for newly written subclass code."

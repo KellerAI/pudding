@@ -1,0 +1,14 @@
+exit = 1
+note = "D59: before and after agree at each attempt, and distinct attempts may differ."
+
+[[claim]]
+id = "same"
+verdict = "Satisfied"
+
+[[claim]]
+id = "early"
+verdict = "Violated"
+
+[[claim]]
+id = "neverReady"
+verdict = "Violated"

@@ -1,0 +1,6 @@
+exit = 1
+note = "Q17g/D34: a delivery that precedes a later failure is kept and reported through an explicit failure result. The operation succeeds, the delivery stands, and the goal fails."
+
+[[claim]]
+id = "noFailedMail"
+verdict = "Violated"

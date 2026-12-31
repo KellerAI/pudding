@@ -1,0 +1,6 @@
+exit = 1
+note = "D94: an heir outside Bank overrides unlock. The override lies outside, so nobody has to be let through the gate of Bank."
+
+[[claim]]
+id = "Bank.Account.stays"
+verdict = "Violated"

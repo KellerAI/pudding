@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "name"
+note = "spec, Context and disambiguation and Q16: file claims are named. Rejected side."

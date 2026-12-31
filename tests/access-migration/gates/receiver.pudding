@@ -1,0 +1,24 @@
+# D61, answer 8. A safe is behind the bank's boundary, also for what it inherits from outside.
+entity Box:
+    action unlock():
+        accepts if true
+        changes nothing
+
+guarded model Bank:
+    permits Teller invokes self
+    entity Safe(Box):
+        pass
+
+entity Teller:
+    action serve(s: Bank.Safe):
+        accepts if true
+        invokes s.unlock()
+
+entity Visitor:
+    action force(s: Bank.Safe):
+        accepts if true
+        invokes s.unlock()
+    # Whatever box comes may be a safe.
+    action pack(b: Box):
+        accepts if true
+        invokes b.unlock()

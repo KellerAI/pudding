@@ -1,0 +1,12 @@
+# D46. The wildcard of an unrelated issuer is an error, not a warning.
+model Store:
+    action name():
+        changes nothing
+    private action secret():
+        changes nothing
+
+model Reader:
+    pass
+
+model Observer:
+    permits Reader invokes Store.*

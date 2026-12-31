@@ -1,0 +1,5 @@
+entity Item:
+    attribute sealed(self) := opaque "Seal"
+
+entity Box(Item):
+    attribute sealed(self) := true

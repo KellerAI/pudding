@@ -1,0 +1,18 @@
+entity Actor1:
+    pass
+entity Sub1(Actor1):
+    closed action *:
+        action z(j: Job):
+            accepts if true
+            invokes j.spoil()
+entity Job:
+    attribute ~bad(self) := opaque "Bad"
+    permits Sub1 invokes self.spoil
+    ensures ~s := !self.~bad() if (first or new(self))
+    requires ~g := !self.~bad()
+    closed action *:
+        private action spoil():
+            accepts if true
+            changes only self.~bad()
+closes entity *(Actor1)
+closes entity *(Job)

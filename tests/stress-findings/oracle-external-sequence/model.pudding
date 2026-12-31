@@ -1,0 +1,10 @@
+abstract entity T0:
+    attribute ~p1(self) := opaque "Observed"
+    state ~S12(self) where self.~p1():
+        pass
+    blocks self invokes T0.*
+    action m4(a3: T1) returns T0:
+        requires self.~S12()
+entity T1(T0):
+    pass
+ensures ~c23 := for all T0(x22): x22.~S12()

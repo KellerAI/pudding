@@ -1,0 +1,11 @@
+# Group B. As adversarial/feasibility/hidden-answer-both-starts, asked from another entity, which D43 does not admit.
+closed enum Lamp: On, Off
+entity T0:
+    private attribute ~p1(self) := opaque "Observed"
+    closes action *
+closes entity *(T0)
+entity Asker:
+    action ask(x: T0) returns Lamp:
+        changes nothing
+        ensures (result = Lamp.On) = x.~p1()
+blocks * creates T0

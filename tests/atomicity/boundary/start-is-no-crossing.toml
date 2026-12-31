@@ -1,0 +1,18 @@
+exit = 0
+note = "D55: at the start new, enters and leaves are false, also for a server that is online from the beginning. Nobody changes the flag later."
+
+[[claim]]
+id = "Server.stillOnline"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Server.notNew"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Server.noEntry"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Server.noExit"
+verdict = "Satisfied"

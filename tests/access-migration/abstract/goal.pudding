@@ -1,0 +1,11 @@
+abstract entity Task:
+    attribute ~flag(self) := opaque "Flag"
+    closed * changes Task.~flag():
+        Task.mark changes Task.~flag()
+    guarded action mark():
+        pass
+    abstract action run():
+        pass
+    closes action *
+
+requires ~flagStays := for all Task(t): t.~flag() if old(t.~flag())

@@ -1,0 +1,6 @@
+exit = 1
+note = "A binding closes no list of actions (D78, D79). Worker may have an action that nobody has listed, and Human has it too."
+
+[[claim]]
+id = "allLicensed"
+verdict = "Violated"

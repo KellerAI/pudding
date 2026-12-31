@@ -1,0 +1,7 @@
+entity Lamp:
+    attribute ~lit(self) := opaque "Lit"
+    action toggle() returns Lamp:
+        returns some r: Lamp where r = self if self.~lit()
+        returns some r: Lamp where r = self if !self.~lit()
+        changes only self.~lit()
+        ensures !self.~lit() if old(self.~lit())

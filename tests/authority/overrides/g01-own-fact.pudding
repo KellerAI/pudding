@@ -1,0 +1,15 @@
+entity Box:
+    attribute ~label(self) := opaque "Label"
+    action bump():
+        accepts if true
+        ensures self.~label()
+
+guarded model Bank:
+    permits Robot invokes self
+    entity Safe(Box):
+        pass
+
+entity Robot:
+    action go(s: Bank.Safe):
+        accepts if true
+        invokes s.bump()

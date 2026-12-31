@@ -1,0 +1,18 @@
+entity Doc:
+    attribute ~approved(self) := opaque "Approval is current"
+
+private effect Use(d: Doc):
+    permits Worker.run generates self
+
+entity Clerk:
+    action check(d: Doc):
+        rejects if !d.~approved()
+        changes nothing
+
+entity Worker:
+    action run(d: Doc, c: Clerk):
+        invokes fallible c.check(d)
+        generates only Use(d)
+        generates Use(d)
+
+requires approvedAtUse := for all event e of Use(d): d.~approved() before e

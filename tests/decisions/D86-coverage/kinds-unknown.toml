@@ -1,0 +1,12 @@
+entry = "kinds.pudding"
+flags = ["--world", "kinds-unknown.json"]
+exit = 1
+note = "D86: exactly two jobs whose classification is unknown."
+
+[[claim]]
+id = "someBatch"
+verdict = "Unsupported"
+
+[[claim]]
+id = "noBatch"
+verdict = "Unsupported"

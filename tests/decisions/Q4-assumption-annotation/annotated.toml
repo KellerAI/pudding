@@ -1,0 +1,7 @@
+exit = 0
+assumptions = ["Package.inspected"]
+note = "Q4/D16: the annotation records reliance and changes neither the formula nor the default verdict."
+
+[[claim]]
+id = "Package.compliant"
+verdict = "Satisfied"

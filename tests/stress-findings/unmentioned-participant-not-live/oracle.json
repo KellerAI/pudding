@@ -1,0 +1,22 @@
+{
+  "claims": [
+    {
+      "id": "T1.c10",
+      "result": "no_witness"
+    }
+  ],
+  "reach": [],
+  "feasibility": [],
+  "starts": 6,
+  "worlds": 6,
+  "undefined": [],
+  "bounds": {
+    "scope": {
+      "T1": 2
+    },
+    "steps": 2,
+    "children": 2,
+    "depth": 2,
+    "complete": true
+  }
+}

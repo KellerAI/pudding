@@ -1,0 +1,8 @@
+stage = 1
+entry = "banking-flag-wide.pudding"
+exit = 0
+note = "D50: a collection does."
+
+[[claim]]
+id = "retiredStays"
+verdict = "Satisfied"

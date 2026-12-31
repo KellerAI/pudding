@@ -1,0 +1,6 @@
+exit = 0
+note = "Q7/D19: a successful heartbeat(b) contacts that same b."
+
+[[claim]]
+id = "Service.protocol"
+verdict = "Satisfied"

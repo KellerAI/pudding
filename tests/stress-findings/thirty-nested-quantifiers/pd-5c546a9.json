@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "command": "check",
+  "source": {
+    "entry": "model.pudding",
+    "root": null,
+    "claim": null,
+    "files": [
+      {
+        "path": "model.pudding",
+        "sha256": "6a3787a41de578b9ce944909c88b6b76560c21687fca80a26cb74639aef5ca66"
+      }
+    ],
+    "selections": [],
+    "observations": null,
+    "without": [],
+    "open_inventories": false
+  },
+  "diagnostics": [],
+  "checks": {
+    "link": {
+      "status": "passed",
+      "detail": null
+    },
+    "consistency": {
+      "status": "passed",
+      "detail": "a start exists, for example with no objects"
+    },
+    "feasibility": {
+      "status": "passed",
+      "detail": "no methods"
+    },
+    "dependencies": null,
+    "goals": 1,
+    "stuck": [],
+    "no_success": [],
+    "not_applicable": []
+  },
+  "claims": [
+    {
+      "id": "deep",
+      "kind": "goal",
+      "verdict": "Unsupported",
+      "statement": "requires for all Door(x0): for all Door(x1): for all Door(x2): for all Door(x3): for all Door(x4): for all Door(x5): for all Door(x6): for all Door(x7): for all Door(x8): for all Door(x9): for all Door(x10): for all Door(x11): for all Door(x12): for all Door(x13): for all Door(x14): for all Door(x15): for all Door(x16): for all Door(x17): for all Door(x18): for all Door(x19): for all Door(x20): for all Door(x21): for all Door(x22): for all Door(x23): for all Door(x24): for all Door(x25): for all Door(x26): for all Door(x27): for all Door(x28): for all Door(x29): x29.sealed()",
+      "judgments": [
+        {
+          "name": "base",
+          "status": "inconclusive",
+          "detail": "a start may break it, and the search for one is not possible: it nests too many quantifiers to be written out for 3 objects per type"
+        }
+      ],
+      "supports": [],
+      "assumptions_relied_on": [],
+      "unestablished": [],
+      "vacuity": null,
+      "limitation": {
+        "code": "L-scope",
+        "text": "a start may break it, and the search for one is not possible: it nests too many quantifiers to be written out for 3 objects per type"
+      },
+      "counterexample": null,
+      "span": {
+        "file": "model.pudding",
+        "line": 3,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 651
+      },
+      "open_inventories": null
+    }
+  ],
+  "assumptions": [],
+  "inventories": [],
+  "evidence": {
+    "items": [],
+    "gaps": [
+      {
+        "id": "deep",
+        "required": false,
+        "detail": "no evidence supplied"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "deep",
+        "status": "missing",
+        "detail": "no check is attached"
+      }
+    ]
+  },
+  "solver": {
+    "name": "z3",
+    "version": "4.13.3 - 64 bit",
+    "seed": null,
+    "scope": 3,
+    "depth": null,
+    "steps": null,
+    "timeout_ms": 10000
+  },
+  "acceptance": {
+    "accepted": false,
+    "mode": {
+      "no_assumptions": false,
+      "require_evidence": false,
+      "offline": false
+    },
+    "reasons": [
+      "deep is Unsupported"
+    ]
+  },
+  "exit": 1
+}

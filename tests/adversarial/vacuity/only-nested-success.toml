@@ -1,0 +1,19 @@
+exit = 1
+entry = "only-nested-success.pudding"
+note = "Alone, `setB` breaks `together`. Someone outside may call it and then `both` in one operation (D57), so it has steps of its own, and `wrong` is refuted by one. Before D57 there was none, and nothing was shown."
+
+[[claim]]
+id = "Lamp.setB"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Lamp.setB.own"
+verdict = "Satisfied"
+
+[[claim]]
+id = "outer"
+verdict = "Unsupported"
+
+[[claim]]
+id = "wrong"
+verdict = "Violated"

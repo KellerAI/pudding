@@ -1,0 +1,3 @@
+entity Office:
+    entity Job:
+        pass

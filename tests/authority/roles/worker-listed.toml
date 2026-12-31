@@ -1,0 +1,6 @@
+exit = 0
+note = "Issue 11. The same result, from a list of descendants."
+
+[[claim]]
+id = "allLicensed"
+verdict = "Satisfied"

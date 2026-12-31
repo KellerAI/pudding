@@ -1,0 +1,2 @@
+entity Office:
+    closed enum Kind: Small, Large

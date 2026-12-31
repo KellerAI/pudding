@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "citation"
+note = "spec, Context and disambiguation: a citation requires a filename, one positive line number and at least one nonempty text. Rejected side."

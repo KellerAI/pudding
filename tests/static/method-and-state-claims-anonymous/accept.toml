@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Context and disambiguation: method and state bodies admit anonymous requires and ensures; states also admit policy. Well-formed side."

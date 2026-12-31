@@ -1,0 +1,7 @@
+exit = 0
+entry = "stable-guarantee.pudding"
+flags = ["--world", "empty.json"]
+
+[[claim]]
+id = "Job.g"
+verdict = "Satisfied"

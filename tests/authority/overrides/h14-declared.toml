@@ -1,0 +1,6 @@
+exit = 1
+note = "H14. Job.go runs the text of Task on a Job. Being declared in Task lets it through the gate that Task declares, not through that of the override (access 37)."
+
+[[claim]]
+id = "Job.go"
+verdict = "Conflicted"

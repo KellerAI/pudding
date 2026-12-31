@@ -1,0 +1,2 @@
+exit = 0
+note = "G01. Once Robot is let in, bump changes the inherited fact of its own object. Bank is not asked again for a fact (access 26)."

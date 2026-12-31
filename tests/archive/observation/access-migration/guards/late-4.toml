@@ -1,0 +1,12 @@
+stage = 4
+entry = "late.pudding"
+exit = 1
+note = "D44, decision 6: rejections on answers come after all others, and every result case is looked at."
+
+[[claim]]
+id = "Client.answer"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Client.choose"
+verdict = "Conflicted"

@@ -1,0 +1,11 @@
+exit = 1
+goals = 1
+note = "g was Satisfied. sboth has to finish on an input where y holds and cannot, because sx refuses it. Without that call it could finish and might set x beside y, so g holds only because sboth has no success there (Q17h)."
+
+[[claim]]
+id = "A.g"
+verdict = "Unsupported"
+
+[[claim]]
+id = "A.sboth"
+verdict = "Conflicted"

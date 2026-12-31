@@ -1,0 +1,4 @@
+entry = "agent.pudding"
+command = ["witness", "reach", "Agent.loose"]
+exit = 1
+note = "check_semantics.states: from a clean start exactly three of the four valuations are reachable. A flagged agent outside quarantine is the unreachable one, so the witness is absent."

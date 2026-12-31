@@ -1,0 +1,6 @@
+exit = 1
+note = "pudding_states.approvals: \"blocked direct call with indirect effect\" (sat). Assistant has no direct storage authority, but its reply may still go through the sink."
+
+[[claim]]
+id = "Assistant.quiet"
+verdict = "Violated"

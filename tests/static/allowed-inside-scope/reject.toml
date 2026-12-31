@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "among"
+note = "spec, Restrict the smallest relevant family: every allowed pattern must be inside the scope. Rejected side."

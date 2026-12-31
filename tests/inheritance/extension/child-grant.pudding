@@ -1,0 +1,26 @@
+entity Account:
+    attribute ~suspended(self) := opaque "Account is suspended"
+
+    closed * changes Account.~suspended():
+        Account.suspend changes Account.~suspended()
+
+    private action audit():
+        changes nothing
+
+    action suspend():
+        changes only self.~suspended()
+        ensures self.~suspended()
+
+entity PremiumAccount(Account):
+    override action suspend():
+        invokes self.audit()
+
+    permits Clerk invokes self.audit
+
+    action review():
+        invokes self.audit()
+        changes nothing
+
+entity Clerk:
+    action go(p: PremiumAccount):
+        invokes p.audit()

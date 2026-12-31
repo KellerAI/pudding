@@ -1,0 +1,2 @@
+model Office:
+    static attribute ~paused() := opaque "Paused"

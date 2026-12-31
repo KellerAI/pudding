@@ -1,0 +1,10 @@
+entity Ticket:
+    attribute ~paid(self) := opaque "Payment settled"
+
+entity Queue:
+    action submit(t: Ticket) returns Ticket:
+        changes nothing
+        ensures result = t
+        requires t.~paid() = old(t.~paid())
+        requires result = t
+            :: evidence shell("check-ticket", "submit")

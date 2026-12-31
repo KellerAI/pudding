@@ -1,0 +1,12 @@
+abstract entity Job:
+    abstract attribute ~done(self)
+    action finish():
+        ensures self.~done()
+
+final entity StoredJob(Job):
+    attribute ~done(self) := opaque "Stored"
+
+    override action finish():
+        changes only self.~done()
+
+requires implementation Job

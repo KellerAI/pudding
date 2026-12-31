@@ -1,0 +1,6 @@
+entity Job:
+    attribute heavy(self) := opaque "Heavy"
+    ensures k := self.heavy()
+    requires g := self.heavy()
+    closes action *
+closes entity *(Job)

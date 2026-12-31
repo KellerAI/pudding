@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the decisions, before any run. D82: an acceptance that speaks of no input of the searched worlds and is not proved to is not passed over in silence. The call keeps the proof for all worlds from being found."
+
+[[claim]]
+id = "Desk.take"
+verdict = "Unsupported"

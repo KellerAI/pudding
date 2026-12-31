@@ -1,0 +1,6 @@
+exit = 1
+note = "D94, finite control: final bounds the types of the family and not the number of its objects."
+
+[[claim]]
+id = "empty"
+verdict = "Violated"

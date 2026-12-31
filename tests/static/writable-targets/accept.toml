@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "D73: only a changing primitive fact has direct sources of change, so only it takes an inventory. Well-formed side."

@@ -1,0 +1,6 @@
+exit = 0
+note = "D94 and D95, finite control: the inherited declaration keeps the path through Bank on a receiver outside."
+
+[[claim]]
+id = "Bank.Account.stays"
+verdict = "Satisfied"

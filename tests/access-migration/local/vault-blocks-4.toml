@@ -1,0 +1,11 @@
+entry = "vault-blocks.pudding"
+exit = 0
+note = "D43 on Q14: the same restriction as a block keeps shut proved."
+
+[[claim]]
+id = "Vault.shut"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Vault.audited"
+verdict = "Satisfied"

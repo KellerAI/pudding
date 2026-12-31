@@ -1,0 +1,10 @@
+exit = 1
+goals = 1
+
+[[claim]]
+id = "Ping#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "A.m"
+verdict = "Conflicted"

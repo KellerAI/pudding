@@ -1,0 +1,8 @@
+abstract entity Task:
+    abstract static attribute ~kind()
+entity Job(Task):
+    blocks Robot.go reads self
+    static attribute ~kind() := opaque "Kind"
+entity Robot:
+    action go():
+        pass

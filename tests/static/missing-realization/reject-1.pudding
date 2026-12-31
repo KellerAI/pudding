@@ -1,0 +1,4 @@
+abstract entity Store:
+    pass
+
+requires implementation Store

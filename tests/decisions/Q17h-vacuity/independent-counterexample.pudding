@@ -1,0 +1,11 @@
+entity Door:
+    attribute broken(self) := opaque "Door is broken"
+    attribute ~open(self) := opaque "Door is open"
+    attribute ~lit(self) := opaque "Lamp is lit"
+
+    action toggle():
+        accepts if true
+        changes only self.~open(), self.~lit()
+        ensures self.~open()
+        ensures !self.~open() if self.broken()
+        requires self.~lit()

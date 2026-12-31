@@ -1,0 +1,10 @@
+exit = 0
+note = "D53: the same through a definition."
+
+[[claim]]
+id = "Desk.send#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Desk.rest#requires[1]"
+verdict = "Satisfied"

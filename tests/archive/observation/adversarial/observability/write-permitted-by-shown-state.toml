@@ -1,0 +1,2 @@
+exit = 0
+note = "Which write is allowed depends on a condition that the method may not read, but the states that say so are not marked, so it may read them."

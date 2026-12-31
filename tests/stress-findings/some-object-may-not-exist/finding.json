@@ -1,0 +1,25 @@
+{
+  "id": "some-object-may-not-exist",
+  "severity": "critical",
+  "fault": "pd",
+  "status": "fixed by d166223",
+  "origin": "diff: 1012, 1014, 1114 and 88 more seeds of the first 4500",
+  "diagnosis": "`for some T(x): sometime P` was Satisfied although an admitted start without any T makes it false. witnesses() in crates/pudding-verify/src/steps.rs did not count the choice of x as a claim about the current world.",
+  "command": "pd check model.pudding --json",
+  "pd_3c56feb": {
+    "exit": 0,
+    "verdicts": "consistency passed; feasibility passed; c Satisfied",
+    "stderr": ""
+  },
+  "pd_d166223": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility passed; c Unsupported",
+    "stderr": ""
+  },
+  "pd_5c546a9": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility passed; c Unsupported",
+    "stderr": ""
+  },
+  "oracle_exit": 0
+}

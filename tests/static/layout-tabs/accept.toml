@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "Q16: tabs are allowed in comments and strings and rejected in indentation. Well-formed side."

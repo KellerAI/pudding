@@ -1,0 +1,9 @@
+entity Base:
+    attribute ~x(self) := opaque "X"
+    closed action *:
+        action m(o: Base):
+            changes only self.~x()
+            requires o.~x() = old(o.~x()) if o != self
+entity Sub(Base):
+    closes action *
+closes entity *(Base)

@@ -1,0 +1,7 @@
+exit = 1
+goals = 1
+note = "D43: safe is declared in A and may call the private helper. access-migration/controls/frame-helper calls it from outside."
+
+[[claim]]
+id = "A.g"
+verdict = "Violated"

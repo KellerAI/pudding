@@ -1,0 +1,9 @@
+entity Account:
+    attribute ~suspended(self) := opaque "Account is suspended"
+
+    action suspend():
+        changes only self.~suspended()
+        ensures self.~suspended()
+
+entity PremiumAccount(Account):
+    pass

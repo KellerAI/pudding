@@ -1,0 +1,16 @@
+# D61, local view evaluation. What use may read it may also read through the views beside it, however
+# many. Another method of Key, declared or not, and a client may not.
+entity Key:
+    private attribute ~held(self) := opaque "Key held"
+    blocks (* except Key.use) reads self.~held()
+    attribute ~available(self) := !self.~held()
+    attribute ~spare(self) := self.~available()
+
+    action use():
+        rejects if !self.~available()
+    action look():
+        rejects if !self.~available()
+
+entity Client:
+    action probe(k: Key):
+        rejects if !k.~available()

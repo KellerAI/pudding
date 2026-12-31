@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "action"
+note = "spec, Context and disambiguation: put method seals inside the owner. Rejected side."

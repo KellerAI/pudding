@@ -1,0 +1,34 @@
+# D61, answer 17. Which world decides. The value of a guard is that of the entry, the permission that of the
+# moment at which it is evaluated.
+entity Vault:
+    private attribute ~secret(self) := opaque "Hidden"
+    state ~Glass(self):
+        permits Client reads self.~secret()
+    action shut() returns Vault:
+        changes only self.~Glass()
+        ensures !self.~Glass()
+        returns some x: Vault where x = self
+    action show() returns Vault:
+        changes only self.~Glass()
+        ensures self.~Glass()
+        returns some x: Vault where x = self
+    closes action *
+
+entity Client:
+    # It might have looked before the call, and does not.
+    action revoked(v: Vault):
+        rejects if !v.~Glass()
+        binds w: invokes v.shut()
+        rejects if w = v and v.~secret()
+
+    # It may look once the call has answered. That is not proved.
+    action granted(v: Vault):
+        binds w: invokes v.show()
+        rejects if w = v and v.~secret()
+
+    # Without the answer it has to look before.
+    action hasty(v: Vault):
+        binds w: invokes v.show()
+        rejects if v.~secret()
+    closes action *
+closes entity *(Vault)

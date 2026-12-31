@@ -1,0 +1,6 @@
+entity Job:
+    pass
+
+entity Office:
+    action take(j: Job):
+        ensures for all Job(k): k = k

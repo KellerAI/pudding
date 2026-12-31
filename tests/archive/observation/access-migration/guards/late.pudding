@@ -1,0 +1,28 @@
+# Decision 6. Rejections that need no answer come first, wherever they stand.
+entity Vault:
+    private attribute ~secret(self) := opaque "Hidden"
+    attribute ~shut(self) := opaque "Shut"
+
+    action peek() returns Vault:
+        returns some x: Vault where x = self
+
+entity Client:
+    # The second guard refuses every input before the call is made.
+    action entry(v: Vault):
+        binds w: invokes v.peek()
+        rejects if w = v and v.~secret()
+        rejects if true
+
+    action answer(v: Vault):
+        rejects if v.~shut()
+        binds w: invokes v.peek()
+        rejects if w = v and v.~secret()
+
+    # Every condition of a case is evaluated, also after one that holds.
+    action choose(v: Vault) returns Vault:
+        returns some x: Vault where x = v if true
+        returns some x: Vault where x = v if v.~secret()
+
+    action chosen(v: Vault) returns Vault:
+        rejects if true
+        returns some x: Vault where x = v if v.~secret()

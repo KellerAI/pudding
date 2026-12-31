@@ -1,0 +1,6 @@
+exit = 1
+note = "An undeclared method of a1 may call an undeclared method of a2, which delivers Ping(a2) beneath a1."
+
+[[claim]]
+id = "Tool.alone"
+verdict = "Violated"

@@ -1,0 +1,9 @@
+entity Job:
+    pass
+
+entity Office:
+    action run():
+        pass
+
+    action rerun(j: Job):
+        pass

@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "Q16: reject access modifiers on claims. Well-formed side."

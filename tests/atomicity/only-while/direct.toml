@@ -1,0 +1,14 @@
+exit = 1
+note = "D54: a bound is a fact about every attempt, a condition on one required delivery is not, and a bound asks for none."
+
+[[claim]]
+id = "sentOpen"
+verdict = "Satisfied"
+
+[[claim]]
+id = "toldOpen"
+verdict = "Violated"
+
+[[claim]]
+id = "Desk.idle#requires[1]"
+verdict = "Violated"

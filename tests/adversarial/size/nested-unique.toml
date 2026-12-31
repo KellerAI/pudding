@@ -1,0 +1,6 @@
+exit = 1
+note = "Each unique doubles its body even in a proof about any number of objects."
+
+[[claim]]
+id = "g"
+verdict = "Unsupported"

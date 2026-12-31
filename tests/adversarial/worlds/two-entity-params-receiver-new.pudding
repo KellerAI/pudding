@@ -1,0 +1,7 @@
+entity Tag:
+    closes action *
+entity Job:
+    attribute ~r(self, t: Tag, j: Job) := opaque "R"
+    ensures ~s := (for all Tag(t): for all Job(j): !self.~r(t, j)) if first
+    requires ~g := for all Tag(t): for all Job(j): !self.~r(t, j)
+    closes action *

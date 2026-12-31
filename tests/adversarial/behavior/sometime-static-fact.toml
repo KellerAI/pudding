@@ -1,0 +1,6 @@
+exit = 1
+note = "If Door.enabled() is false it stays false and no door ever opens. Q7: every fixed configuration needs its own witness."
+
+[[claim]]
+id = "Door.openable"
+verdict = "Unsupported"

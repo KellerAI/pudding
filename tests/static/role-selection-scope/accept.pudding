@@ -1,0 +1,11 @@
+abstract entity Store:
+    pass
+
+entity Disk(Store):
+    pass
+
+entity Office:
+    uses Disk as Store
+
+requires implementation Store
+uses Disk as Store

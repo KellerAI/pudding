@@ -1,0 +1,3 @@
+entry = "own-object.pudding"
+exit = 0
+note = "D61, answers 8 and 14: the implementation runs on an object of its own heir. What Sub inherits from Task has the gate of Task and the one of the heir in front of it, not that of Sub."

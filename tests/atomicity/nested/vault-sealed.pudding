@@ -1,0 +1,12 @@
+# D51. Nobody calls inspect while the vault is open: every caller is listed, and nothing opens it.
+entity Vault:
+    attribute ~locked(self) := opaque "Vault is locked"
+    ensures ~secure := self.~locked()
+
+    closed action *:
+        action inspect():
+            changes nothing
+            requires self.~locked()
+
+closes entity *(Vault)
+blocks * creates Vault

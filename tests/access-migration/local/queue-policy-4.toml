@@ -1,0 +1,3 @@
+entry = "queue-policy.pudding"
+exit = 0
+note = "D43: the block, not a missing grant, stops reset."

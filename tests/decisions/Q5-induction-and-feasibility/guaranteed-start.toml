@@ -1,0 +1,6 @@
+exit = 0
+note = "Q5/D17: adding the base makes the invariant established. Preservation and feasibility of submit under the entry hypothesis then count."
+
+[[claim]]
+id = "Request.atMostOne"
+verdict = "Satisfied"

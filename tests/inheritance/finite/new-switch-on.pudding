@@ -1,0 +1,14 @@
+final entity Switch:
+    attribute ~on(self) := opaque "Switch position"
+    closes action *
+    ensures ~fresh := self.~on() if new(self)
+
+abstract entity Door:
+    abstract attribute ~shut(self)
+    action inspect():
+        changes nothing
+        requires self.~shut() = old(self.~shut())
+
+entity AutomaticDoor(Door):
+    attribute ~shut(self) := for all Switch(s): s.~on()
+    requires ~stays := self.~shut() if old(self.~shut())

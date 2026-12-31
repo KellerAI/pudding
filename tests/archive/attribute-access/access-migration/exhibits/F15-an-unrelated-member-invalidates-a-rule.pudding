@@ -1,0 +1,13 @@
+# D56.4 with an open collection. Till may restrict all of Bank while every readable thing in Bank is
+# its own. The attribute ~paused, added to Bank, makes the unchanged rule invalid.
+#: rules Bank.Till#blocks[1] ISSUER
+# Reviewed: confirmed, answer 13.
+#: rules stage=4 Bank.Till#blocks[1] ISSUER
+model Bank:
+    attribute ~paused() := opaque "Paused"
+    entity Till:
+        attribute ~cash(self) := opaque "Cash"
+        blocks Robot reads Bank
+
+entity Robot:
+    pass

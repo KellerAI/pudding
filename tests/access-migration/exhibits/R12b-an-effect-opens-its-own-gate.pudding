@@ -1,0 +1,12 @@
+# Answer 12. An effect admits to itself and has no say about its sibling.
+#: ask stage=4 Sink.persist | generates | Mail.Sent = always
+#: rules stage=4 Mail.Lost#permits[1] ISSUER, Mail.Lost#permits[1] PRIVATE
+entity Sink:
+    action persist():
+        pass
+
+model Mail:
+    private effect Sent():
+        permits Sink.persist generates self
+    private effect Lost():
+        permits Sink.persist generates Mail.Sent

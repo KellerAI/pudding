@@ -1,0 +1,25 @@
+{
+  "id": "huge-scope",
+  "severity": "medium",
+  "fault": "pd",
+  "status": "fixed by 0ca6c1b: inconclusive at 5c546a9",
+  "origin": "robust",
+  "diagnosis": "`--scope 4294967295` is accepted and memory runs out (signal 6), without a message about the bound.",
+  "command": "pd check model.pudding --json --scope 4294967295",
+  "pd_3c56feb": {
+    "exit": -6,
+    "verdicts": "",
+    "stderr": "memory allocation of 10 bytes failed\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+  },
+  "pd_d166223": {
+    "exit": -6,
+    "verdicts": "",
+    "stderr": "memory allocation of 88 bytes failed\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+  },
+  "pd_5c546a9": {
+    "exit": 1,
+    "verdicts": "consistency inconclusive; feasibility inconclusive",
+    "stderr": ""
+  },
+  "oracle_exit": 0
+}

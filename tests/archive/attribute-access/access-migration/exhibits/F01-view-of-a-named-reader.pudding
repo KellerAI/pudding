@@ -1,0 +1,20 @@
+# D56.2 with D56.3. The published shape of a restricted reader. Key.use may read ~held
+# directly, yet it cannot use a view of the same bit, and no exception can say so.
+#: ask Key.use | reads | Key.held = always
+#: ask Key.use | reads | Key.available = always
+#: view Key.available | Key.held = never
+#: guard Key.use | Key.available -> Key.held = never
+# Reviewed: changed. Key.use keeps its identity through its own entity's view. Nobody else can borrow it.
+#: guard stage=4 Key.use | Key.available = always
+#: guard stage=4 Key.use | Key.available -> Key.held = always
+#: through stage=4 unknown methods of Key | Key.available | Key.available -> Key.held = never
+#: through stage=4 external actors | Key.available | Key.available -> Key.held = never
+#: guard stage=4 local_views=owner Key.use | Key.available -> Key.held = never
+#: rules stage=4
+entity Key:
+    private attribute ~held(self) := opaque "Key held"
+    blocks (* except Key.use) reads self.~held()
+    attribute ~available(self) := !self.~held()
+
+    action use():
+        rejects if !self.~available()

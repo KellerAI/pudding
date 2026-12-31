@@ -1,0 +1,169 @@
+{
+  "models": 1500,
+  "valid": 1486,
+  "oracle_complete": 1028,
+  "oracle_incomplete": 400,
+  "oracle_no_answer": 58,
+  "seconds": 397,
+  "pd_ms": {
+    "p50": 342,
+    "p95": 4268,
+    "max": 30043
+  },
+  "oracle_ms": {
+    "p50": 37,
+    "p95": 4593,
+    "max": 20897
+  },
+  "agreement": {
+    "Satisfied / holds": 647,
+    "Satisfied / holds (incomplete)": 349,
+    "Satisfied / no_witness (incomplete)": 1,
+    "Satisfied / none": 35,
+    "Satisfied / witness": 47,
+    "Unsupported / holds": 66,
+    "Unsupported / holds (incomplete)": 40,
+    "Unsupported / no_start": 22,
+    "Unsupported / no_witness": 71,
+    "Unsupported / no_witness (incomplete)": 36,
+    "Unsupported / none": 16,
+    "Unsupported / undefined": 6,
+    "Unsupported / witness": 153,
+    "Violated / counterexample": 2503,
+    "Violated / holds": 1,
+    "Violated / holds (incomplete)": 8,
+    "Violated / none": 117
+  },
+  "limitations": {
+    "L-binding / undefined": 6,
+    "L-bound / holds": 1,
+    "L-bound / no_witness": 47,
+    "L-bound / no_witness (incomplete)": 25,
+    "L-bound / none": 13,
+    "L-bound / witness": 150,
+    "L-conflict / holds": 19,
+    "L-conflict / holds (incomplete)": 19,
+    "L-conflict / no_start": 22,
+    "L-conflict / none": 1,
+    "L-conflict / witness": 3,
+    "L-induction / holds": 45,
+    "L-induction / holds (incomplete)": 21,
+    "L-induction / none": 2,
+    "L-internal / holds": 1,
+    "L-steps / no_witness": 24,
+    "L-steps / no_witness (incomplete)": 11
+  },
+  "findings": {
+    "high: conflicted-feasible": 1,
+    "low: oracle-dies": 42,
+    "low: violated-unconfirmed": 1,
+    "medium: pd-L-internal": 1,
+    "medium: pd-timeout": 16
+  },
+  "finding_seeds": {
+    "high: conflicted-feasible": [
+      1866
+    ],
+    "low: oracle-dies": [
+      1002,
+      1006,
+      1033,
+      1169,
+      1176,
+      1195,
+      1202,
+      1302,
+      1317,
+      1322,
+      1343,
+      1396,
+      1420,
+      1439,
+      1464,
+      1484,
+      1503,
+      1536,
+      1662,
+      1771,
+      1780,
+      1804,
+      1907,
+      1912,
+      2024,
+      2028,
+      2036,
+      2053,
+      2070,
+      2075,
+      2076,
+      2194,
+      2259,
+      2284,
+      2327,
+      2389,
+      2393,
+      2402,
+      2405,
+      2408
+    ],
+    "low: violated-unconfirmed": [
+      2441
+    ],
+    "medium: pd-L-internal": [
+      2125
+    ],
+    "medium: pd-timeout": [
+      1054,
+      1066,
+      1164,
+      1223,
+      1241,
+      1386,
+      1399,
+      1724,
+      1939,
+      2093,
+      2127,
+      2168,
+      2251,
+      2412,
+      2417,
+      2439
+    ]
+  },
+  "details": [],
+  "slowest": [
+    {
+      "seed": 1939,
+      "pd_ms": 30043
+    },
+    {
+      "seed": 1386,
+      "pd_ms": 30029
+    },
+    {
+      "seed": 1164,
+      "pd_ms": 30028
+    },
+    {
+      "seed": 2439,
+      "pd_ms": 30017
+    },
+    {
+      "seed": 1399,
+      "pd_ms": 30013
+    },
+    {
+      "seed": 2093,
+      "pd_ms": 30013
+    },
+    {
+      "seed": 2412,
+      "pd_ms": 30013
+    },
+    {
+      "seed": 1724,
+      "pd_ms": 30012
+    }
+  ]
+}

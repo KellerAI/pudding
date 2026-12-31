@@ -1,0 +1,7 @@
+exit = 1
+entry = "promise-kept-only-in-small-worlds.pudding"
+note = "That Lamp.light can finish is known up to two objects per type only, and it is false with three lit lamps. A proof for every lamp may not rest on it."
+
+[[claim]]
+id = "Lamp.can_light"
+verdict = "Unsupported"

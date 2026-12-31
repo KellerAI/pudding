@@ -1,0 +1,14 @@
+# Group A. As adversarial/steps/unrelated-entity-keeps-proof, sealed: no second method can call m5 and repair the state.
+entity T0:
+    attribute ~p1(self) := opaque "Observed"
+    ensures ~c7 := self.~p1()
+    requires ~c8 := self.~p1()
+    closed action *:
+        action m5(a4: T1):
+            requires self.~p1()
+closes entity *(T0)
+entity T1:
+    closes action *
+closes entity *(T1)
+blocks * creates T0
+blocks * creates T1

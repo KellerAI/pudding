@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "tree"
+note = "spec, Context and disambiguation and Q16: tree is available only on method blocks; permits tree is rejected. Rejected side."

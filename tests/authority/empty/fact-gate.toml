@@ -1,0 +1,3 @@
+exit = 2
+note = "D97, access 30: a relationship is no gate. That comes before any question about the path."
+error_contains = "states a fact"

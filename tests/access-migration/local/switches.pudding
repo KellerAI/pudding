@@ -1,0 +1,13 @@
+model Operations:
+    attribute ~paused() := opaque "Fleet pause"
+
+    closed * changes Operations.~paused():
+        Operations.maintenance changes Operations.~paused()
+
+    action maintenance():
+        changes only self.~paused()
+        ensures ~paused()
+
+    action schedule():
+        rejects if ~paused()
+        changes nothing

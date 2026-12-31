@@ -1,0 +1,6 @@
+entity A:
+    attribute ~x(self) := opaque "X"
+    ensures ~a := !self.~x() if new(self)
+    requires ~g := !self.~x() if new(self)
+    requires ~g2 := (for all A(b): b.~x() = false or true) if new(self)
+closes entity *(A)

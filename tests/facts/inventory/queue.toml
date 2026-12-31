@@ -1,0 +1,6 @@
+exit = 1
+note = "D73: push and pop are the only direct sources. size is open, calls either of them, and only then sees a change."
+
+[[claim]]
+id = "Queue.size#requires[1]"
+verdict = "Violated"

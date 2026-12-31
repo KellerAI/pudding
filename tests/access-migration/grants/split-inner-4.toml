@@ -1,0 +1,3 @@
+entry = "split-inner.pudding"
+exit = 0
+note = "Decision 1: Inner opens its own gate."

@@ -1,0 +1,7 @@
+exit = 1
+note = "Nobody can invoke `m`: the list is closed and it is private. So it has no input, and no conflict comes about. It is not accepted either. An earlier version of the tool said Conflicted."
+goals = 0
+
+[[claim]]
+id = "A.m"
+verdict = "Unsupported"

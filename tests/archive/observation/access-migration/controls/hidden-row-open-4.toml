@@ -1,0 +1,8 @@
+stage = 4
+entry = "../../stress-findings/hidden-row-false-conflict/model.pudding"
+exit = 1
+note = "Group A, the historical finding unchanged: an unlisted method of T0 sets p1, so n falls and m2 has a way to finish."
+
+[[claim]]
+id = "n"
+verdict = "Violated"

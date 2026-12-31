@@ -1,0 +1,21 @@
+# D41. Inclusion counts through others.
+model Analytics:
+    action run():
+        accepts if true
+        invokes Payments.summary()
+
+model Payments:
+    guarded action summary():
+        accepts if true
+        changes nothing
+    action erase():
+        accepts if true
+
+model Billing:
+    includes Payments
+
+model Production:
+    includes Analytics
+    includes Billing
+    permits Analytics invokes Payments.summary
+    blocks Analytics invokes Payments.erase

@@ -1,0 +1,40 @@
+# D54, issue 28. A required call with one good moment and a bound on every call are two clauses. start
+# opens after it is ready, and nothing in it listens before.
+private effect Listen(s: Server):
+    permits Listener.open generates self
+
+entity Listener:
+    closed action *:
+        action open(s: Server):
+            accepts if true
+            generates Listen(s)
+            generates only Listen(s)
+
+    blocks environment invokes self.open
+
+entity Server:
+    attribute ~ready(self) := opaque "Ready for traffic"
+
+    closed action *:
+        action start(listener: Listener):
+            accepts if true
+            changes only self.~ready()
+            invokes listener.open(self)
+            invokes listener.open(self) only while self.~ready()
+            generates Listen(self) only while self.~ready()
+            generates only Listen(self)
+            ensures self.~ready()
+
+        action resume(listener: Listener):
+            accepts if self.~ready()
+            changes nothing
+            rejects if !self.~ready()
+            invokes listener.open(self)
+            invokes * only while self.~ready()
+            generates * only while self.~ready()
+            generates only Listen(self)
+
+requires served := for all event l of Listen(s): s.~ready() before l
+
+closes entity *(Listener)
+closes entity *(Server)

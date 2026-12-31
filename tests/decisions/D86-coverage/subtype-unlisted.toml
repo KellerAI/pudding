@@ -1,0 +1,8 @@
+entry = "batch.pudding"
+flags = ["--world", "subtype-unlisted.json"]
+exit = 1
+note = "D86: entries under Job are exact Jobs; a declared descendant has its own coverage."
+
+[[claim]]
+id = "Job.oneOwner"
+verdict = "Unsupported"

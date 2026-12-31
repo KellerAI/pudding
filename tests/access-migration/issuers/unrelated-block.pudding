@@ -1,0 +1,12 @@
+# D41. Observer composes only one of the two, which are both active in the file.
+model Analytics:
+    action run():
+        pass
+
+model Payments:
+    guarded action summary():
+        changes nothing
+
+model Observer:
+    includes Analytics
+    blocks Analytics invokes Payments.summary

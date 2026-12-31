@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "before"
+note = "spec, Structural time checking: anchor every changing read in a step or event body. Rejected side."

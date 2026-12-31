@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "Audit.OldUse": {
+      "instances": [
+        "x17",
+        "x41"
+      ],
+      "coverage": "complete"
+    },
+    "Audit.NewUse": {
+      "instances": [
+        "y83",
+        "y89"
+      ],
+      "coverage": "complete"
+    }
+  },
+  "relations": {
+    "Audit.OldUse.usedFor": {
+      "true": [
+        [
+          "x17",
+          "Purpose.Web"
+        ],
+        [
+          "x41",
+          "Purpose.Batch"
+        ]
+      ],
+      "false": [],
+      "coverage": "complete"
+    },
+    "Audit.NewUse.usedFor": {
+      "true": [
+        [
+          "y83",
+          "Purpose.Batch"
+        ],
+        [
+          "y89",
+          "Purpose.Web"
+        ]
+      ],
+      "false": [],
+      "coverage": "complete"
+    },
+    "Audit.NewUse.approved": {
+      "true": [
+        [
+          "y83"
+        ],
+        [
+          "y89"
+        ]
+      ],
+      "false": [],
+      "coverage": "complete"
+    },
+    "Audit.matches": {
+      "true": [
+        [
+          "x17",
+          "y83"
+        ],
+        [
+          "x41",
+          "y83"
+        ],
+        [
+          "x41",
+          "y89"
+        ]
+      ],
+      "false": [],
+      "coverage": "complete"
+    }
+  },
+  "observed_at": "2026-12-29T00:00:00Z",
+  "provenance": "test corpus"
+}

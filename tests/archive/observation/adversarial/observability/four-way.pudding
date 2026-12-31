@@ -1,0 +1,21 @@
+closed enum Answer: A0, A1, A2, A3
+
+entity Map:
+    private attribute ~h0(self) := opaque "Hidden condition 0"
+    private attribute ~h1(self) := opaque "Hidden condition 1"
+    closes action *
+
+entity Dispatcher:
+    closes action *
+
+    action choose(m: Map) returns Answer:
+        changes nothing
+        never invokes *
+        ensures result != Answer.A0 if (!m.~h0() and !m.~h1())
+        ensures result != Answer.A1 if (m.~h0() and !m.~h1())
+        ensures result != Answer.A2 if (!m.~h0() and m.~h1())
+        ensures result != Answer.A3 if (m.~h0() and m.~h1())
+
+closes entity *(Map)
+closes entity *(Dispatcher)
+ensures ~seed := (some Map and some Dispatcher) if first

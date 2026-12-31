@@ -1,0 +1,24 @@
+model Audit:
+    closed enum Purpose: Web, Batch
+
+    entity OldUse:
+        attribute usedFor(self, p: Purpose) := opaque "Recorded purpose"
+
+    entity NewUse:
+        attribute usedFor(self, p: Purpose) := opaque "Recorded purpose"
+        attribute approved(self) := opaque "Approved replacement"
+
+    attribute matches(x: OldUse, y: NewUse) := opaque "Migration record"
+
+    requires ~covered :=
+        for all OldUse(x):
+            for some unique NewUse(y): matches(x, y)
+
+    requires ~accounted :=
+        for all NewUse(y):
+            for some unique OldUse(x): matches(x, y)
+
+    requires ~preserved :=
+        for all OldUse(x):
+            for all NewUse(y):
+                (y.approved() and (for all Purpose(p): x.usedFor(p) = y.usedFor(p))) if matches(x, y)

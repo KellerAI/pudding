@@ -1,0 +1,11 @@
+entry = "m5-blocked.pudding"
+exit = 0
+note = "Group A: a block restricts the entity itself, which a missing grant no longer does."
+
+[[claim]]
+id = "T0.c8"
+verdict = "Satisfied"
+
+[[claim]]
+id = "T0.m5#requires[1]"
+verdict = "Satisfied"

@@ -1,0 +1,12 @@
+# D61, answer 4. An heir's addition is not behind the gate that the grant names.
+entity Auditor:
+    pass
+
+private entity Account:
+    permits Auditor invokes self at self
+    action balance():
+        changes nothing
+
+entity Premium(Account):
+    action debt():
+        changes nothing

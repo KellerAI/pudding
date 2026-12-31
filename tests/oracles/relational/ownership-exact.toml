@@ -1,0 +1,14 @@
+exit = 0
+note = "pudding_states.ownership: \"exact creation with existing job is consistent\" (sat); \"exact creation preserves existence\" (unsat); \"exact creation preserves uniqueness\" (unsat); \"constructive extension satisfies fresh and old rows\" (unsat); \"closed growth rejects two different new witnesses\" (unsat). The factory is feasible, keeps both halves of the ownership rule and introduces only its result."
+
+[[claim]]
+id = "Job.hasOwner"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Job.atMostOne"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Registry.create#requires[1]"
+verdict = "Satisfied"

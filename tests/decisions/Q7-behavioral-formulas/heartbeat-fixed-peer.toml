@@ -1,0 +1,6 @@
+exit = 1
+note = "Q7/D19: the quantifiers are swapped. The contract does not prove that every heartbeat, whatever its argument, contacts one fixed peer: with two peers a heartbeat to the other need not."
+
+[[claim]]
+id = "Service.fixedPeer"
+verdict = "Violated"

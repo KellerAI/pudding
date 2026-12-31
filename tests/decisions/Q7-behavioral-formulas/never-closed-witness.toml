@@ -1,0 +1,3 @@
+command = ["witness", "reach", "Latch.closedNow"]
+exit = 1
+note = "Q7/D19 with D14: the guarantee holds at every committed boundary, so no history reaches a closed latch. An absent requested witness exits 1."

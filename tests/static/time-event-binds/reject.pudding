@@ -1,0 +1,6 @@
+entity Door:
+    attribute ~open(self) := opaque "Door is open"
+    attribute sealed(self) := opaque "Door is sealed"
+
+effect Listen(d: Door)
+requires ~safe := for all event e of Listen(d): d.~open() before e

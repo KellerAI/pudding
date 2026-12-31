@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the specification, which wants every allowed independent order checked. The order in the source means nothing."
+
+[[claim]]
+id = "Desk.serve"
+verdict = "Conflicted"

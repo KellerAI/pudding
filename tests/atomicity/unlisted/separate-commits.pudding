@@ -1,0 +1,45 @@
+# D52. As one-operation with a complete list of the actions of Clerk, who releases and does not clear flags. Nobody
+# can put both into one operation, and a flag is cleared by a commit of its own.
+entity Agent:
+    attribute ~flagged(self) := opaque "Active flag"
+    attribute ~held(self) := opaque "In quarantine"
+
+    ensures ~cleanStart := (!self.~flagged() and !self.~held()) if (first or new(self))
+    # Without this someone outside could clear the flag and release in one operation of their own (D57).
+    ensures ~apart := !(leaves(self.~flagged()) and leaves(self.~held()))
+    requires ~containment := self.~held() if self.~flagged()
+    # What release guarantees, seen from its own entry.
+    requires ~licensed := (old(self.~held()) and !old(self.~flagged())) if leaves(self.~held())
+
+    closed action *:
+        action flag():
+            accepts if true
+            changes only self.~flagged(), self.~held()
+            ensures self.~flagged() and self.~held()
+        action clearFlag():
+            accepts if true
+            changes only self.~flagged()
+            ensures !self.~flagged()
+        action release():
+            accepts if !(self.~flagged() or !self.~held())
+            rejects if self.~flagged() or !self.~held()
+            changes only self.~held()
+            ensures !self.~held()
+            requires ~awaiting := old(self.~held()) and !old(self.~flagged())
+
+entity Clerk:
+    closed action *:
+        static action release(a: Agent):
+            invokes only a.release() among Agent.*
+            invokes fallible a.release()
+        static action clear(a: Agent):
+            accepts if true
+            invokes only a.clearFlag() among Agent.*
+            invokes a.clearFlag()
+        static action flag(a: Agent):
+            accepts if true
+            invokes only a.flag() among Agent.*
+            invokes a.flag()
+
+closes entity *(Agent)
+blocks environment invokes Agent.*

@@ -1,0 +1,16 @@
+# Inside an heir that supplies an abstract static member, `Task.~kind()` in an expression reads the heir's own member.
+# written: in a rule it names the slot, hence whoever supplies it. here: it names Job.kind only, as in the expression.
+#: ask stage=4 Job.work | reads | Job.kind = never
+#: ask stage=4 Job.work | reads | Other.kind = never
+#: ask stage=4 static_name=here Job.work | reads | Job.kind = never
+#: ask stage=4 static_name=here Job.work | reads | Other.kind = always
+#: rules stage=4
+abstract entity Task:
+    abstract static attribute ~kind()
+entity Job(Task):
+    blocks Job reads Task.~kind()
+    static attribute ~kind() := opaque "Kind"
+    action work():
+        pass
+entity Other(Task):
+    static attribute ~kind() := opaque "Kind"

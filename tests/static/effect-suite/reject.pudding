@@ -1,0 +1,5 @@
+entity Blob:
+    attribute public(self) := opaque "Public"
+
+effect Sent(b: Blob):
+    attribute kept(self) := opaque "Kept"

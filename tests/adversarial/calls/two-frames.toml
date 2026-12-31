@@ -1,0 +1,14 @@
+exit = 1
+goals = 3
+
+[[claim]]
+id = "Acc.m#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Acc.m#requires[2]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Acc.m#requires[3]"
+verdict = "Violated"

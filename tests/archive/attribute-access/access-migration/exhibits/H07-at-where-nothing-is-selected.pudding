@@ -1,0 +1,14 @@
+# Answers 4 and 9. A model holds no foreign static, so the rule selects nothing. The text rejects "any off-path match",
+# and there is no match. pd (d15be36) answers E3006 at once, before a match exists.
+#: rules stage=4
+#: rules stage=4 at_empty=reject Bank#permits[1] AT
+#: ask stage=4 Robot.go | reads | Box.total = never
+entity Box:
+    guarded static attribute ~total() := opaque "Total"
+model Bank:
+    permits Robot reads self at Box.~total
+    entity Safe(Box):
+        pass
+entity Robot:
+    action go():
+        pass

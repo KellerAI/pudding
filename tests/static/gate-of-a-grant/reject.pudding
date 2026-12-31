@@ -1,0 +1,10 @@
+entity Door:
+    attribute ~open(self) := opaque "Door is open"
+    attribute sealed(self) := opaque "Sealed"
+    permits Clerk invokes self.shut at self.sealed
+
+    private action shut():
+        changes only self.~open()
+
+entity Clerk:
+    pass

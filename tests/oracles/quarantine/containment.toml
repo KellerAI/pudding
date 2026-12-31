@@ -1,0 +1,7 @@
+entry = "agent.pudding"
+exit = 0
+note = "check_semantics.states: the unreachable fourth valuation, stated as a safety goal."
+
+[[claim]]
+id = "Agent.containment"
+verdict = "Satisfied"

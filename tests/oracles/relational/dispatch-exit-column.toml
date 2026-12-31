@@ -1,0 +1,10 @@
+exit = 0
+note = "pudding_states.dispatch: \"exit column entails reuse rule\" (unsat); \"exit column plus exact new row protects other requests\" (unsat). The exit column alone chooses between reuse and creation. The file guarantee keeps committed entries free of the two-match input on which the column is impossible."
+
+[[claim]]
+id = "Desk.issue#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Desk.issue#requires[2]"
+verdict = "Satisfied"

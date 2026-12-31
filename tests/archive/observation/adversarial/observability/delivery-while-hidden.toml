@@ -1,0 +1,6 @@
+exit = 1
+note = "The delivery needs an open box, and the method cannot make it so. Stuck even if it could see."
+
+[[claim]]
+id = "Clerk.send"
+verdict = "Conflicted"

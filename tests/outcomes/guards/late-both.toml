@@ -1,0 +1,2 @@
+exit = 0
+note = "Derived by hand from the decisions, before any run. D82: guards that become ready together are read together. Nobody owes both."

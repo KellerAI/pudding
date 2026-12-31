@@ -1,0 +1,6 @@
+exit = 0
+note = "D61, answer 1: Desk could thaw an account, but nobody outside can make it."
+
+[[claim]]
+id = "frozenStays"
+verdict = "Satisfied"

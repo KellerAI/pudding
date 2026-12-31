@@ -1,0 +1,2 @@
+exit = 0
+note = "D43: m2 is declared in T0 and may write p1. access-migration/controls/row-never-true promises it from another entity."

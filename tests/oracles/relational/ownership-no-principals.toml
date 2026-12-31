@@ -1,0 +1,3 @@
+command = ["witness", "snapshot", "stranded"]
+exit = 1
+note = "pudding_states.ownership: \"zero principals and one job cannot meet ownership\" (unsat). No snapshot has a job and no principal under the ownership guarantee."

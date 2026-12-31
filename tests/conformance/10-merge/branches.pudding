@@ -1,0 +1,15 @@
+entity Worker:
+    pass
+
+entity Task:
+    attribute ~left(self, w: Worker) := opaque "Claimed at the left replica"
+    attribute ~right(self, w: Worker) := opaque "Claimed at the right replica"
+
+    ensures ~leftRule :=
+        for all Worker(a): for all Worker(b): a = b if (self.~left(a) and self.~left(b))
+    ensures ~rightRule :=
+        for all Worker(a): for all Worker(b): a = b if (self.~right(a) and self.~right(b))
+    requires ~leftUnique :=
+        for all Worker(a): for all Worker(b): a = b if (self.~left(a) and self.~left(b))
+    requires ~rightUnique :=
+        for all Worker(a): for all Worker(b): a = b if (self.~right(a) and self.~right(b))

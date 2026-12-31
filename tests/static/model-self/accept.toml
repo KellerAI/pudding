@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "Q16: model members may be bare or self-qualified when the model is the subject. Well-formed side."

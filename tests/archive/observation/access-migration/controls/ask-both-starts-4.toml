@@ -1,0 +1,8 @@
+stage = 4
+entry = "ask-both-starts.pudding"
+exit = 1
+note = "Group B: a stranger may not read p1, and both of its values are admitted starts. The hidden observation still counts."
+
+[[claim]]
+id = "Asker.ask"
+verdict = "Conflicted"

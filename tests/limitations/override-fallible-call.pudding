@@ -1,0 +1,16 @@
+entity Gate:
+    attribute ~locked(self) := opaque "Locked"
+
+    action pass_through():
+        accepts if !self.~locked()
+        rejects if self.~locked()
+        changes nothing
+
+entity Door:
+    action use(g: Gate):
+        accepts if true
+        changes nothing
+
+entity GuardedDoor(Door):
+    override action use(g: Gate):
+        invokes fallible g.pass_through()

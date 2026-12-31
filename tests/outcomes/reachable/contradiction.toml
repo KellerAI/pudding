@@ -1,0 +1,10 @@
+exit = 1
+note = "Derived by hand from the decisions, before any run. A success that is owed and impossible gets nobody anywhere."
+
+[[claim]]
+id = "Lamp.lit"
+verdict = "Unsupported"
+
+[[claim]]
+id = "Lamp.switch"
+verdict = "Conflicted"

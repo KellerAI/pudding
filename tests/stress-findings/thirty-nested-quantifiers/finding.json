@@ -1,0 +1,25 @@
+{
+  "id": "thirty-nested-quantifiers",
+  "severity": "medium",
+  "fault": "pd",
+  "status": "fixed by 0ca6c1b: Unsupported at 5c546a9",
+  "origin": "robust",
+  "diagnosis": "Quantifiers are expanded over all combinations of slots. pd runs out of memory and is aborted (signal 6) instead of reporting a limitation.",
+  "command": "pd check model.pudding --json",
+  "pd_3c56feb": {
+    "exit": -6,
+    "verdicts": "",
+    "stderr": "memory allocation of 128 bytes failed\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+  },
+  "pd_d166223": {
+    "exit": -6,
+    "verdicts": "",
+    "stderr": "memory allocation of 136 bytes failed\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+  },
+  "pd_5c546a9": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility passed; deep Unsupported",
+    "stderr": ""
+  },
+  "oracle_exit": 0
+}

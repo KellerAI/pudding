@@ -1,0 +1,10 @@
+entity Peer:
+    action ping():
+        changes nothing
+entity Clerk:
+    static attribute allowed() := opaque "Allowed"
+    requires skips := !(Clerk.work invokes Peer.ping)
+    action work():
+        rejects if !Clerk.allowed()
+        changes nothing
+closes entity *(Clerk)

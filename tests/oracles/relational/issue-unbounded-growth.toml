@@ -1,0 +1,6 @@
+exit = 1
+note = "pudding_states.postconditions: \"one fresh witness does not bound growth\" (sat). Without a frame the operation may introduce more jobs."
+
+[[claim]]
+id = "Desk.issue#requires[1]"
+verdict = "Violated"

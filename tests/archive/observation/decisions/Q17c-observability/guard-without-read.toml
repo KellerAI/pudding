@@ -1,0 +1,7 @@
+exit = 1
+goals = 0
+note = "Q17c/D30: rejects if inspects its input, so the method needs read authority it does not have."
+
+[[claim]]
+id = "Guard.go"
+verdict = "Conflicted"

@@ -1,0 +1,14 @@
+entity Key:
+    closes action *
+entity Door:
+    attribute ~open(self) := opaque "Open"
+    ensures ~s := !self.~open() if first or new(self)
+    requires openable := reachable self.~open()
+    closed action *:
+        action push(k: Key):
+            accepts if true
+            changes only self.~open()
+            ensures self.~open()
+closes entity *(Door)
+closes entity *(Key)
+blocks * creates Key

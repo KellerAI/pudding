@@ -1,0 +1,25 @@
+effect F0(v: T0)
+effect F1(v: T0)
+entity T0:
+    attribute ~p1(self, y0: T0) := opaque "Observed"
+    attribute p2(self, y0: T0) := opaque "Observed"
+    requires ~c11 := self.~p1(self)
+    action m4() returns T0:
+        changes only self.~p1(*), new(result)
+        rejects if !self.p2(self) or self.~p1(self)
+        ensures new(result)
+        ensures result.~p1(result) if new(result)
+        ensures self.~p1(self)
+    action m6(a5: T0):
+        ensures for some T0(x13): !x13.~p1(self)
+        generates F1(self) while self.~p1(a5)
+        binds b12: invokes a5.m4() otherwise a5.m4()
+        changes only a5.~p1(*)
+entity T1(T0):
+    attribute p3(self, y0: T1) := opaque "Observed"
+    override action m6(a5: T0):
+        changes nothing
+        binds b14: invokes fallible self.m4() otherwise a5.m4()
+        generates F1(a5) while self.p3(self)
+    action m7():
+        pass

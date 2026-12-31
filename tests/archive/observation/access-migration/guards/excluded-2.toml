@@ -1,0 +1,4 @@
+stage = 2
+entry = "excluded.pudding"
+exit = 0
+note = "D44: refusing takes the guard that refuses."

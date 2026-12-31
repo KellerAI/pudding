@@ -1,0 +1,2 @@
+exit = 0
+note = "D43: toggle is declared in Lamp and reads what it writes. access-migration/controls/write-hidden has an actor from outside."

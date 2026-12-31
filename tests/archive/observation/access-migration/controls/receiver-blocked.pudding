@@ -1,0 +1,21 @@
+# Group B and README issue 38. As adversarial/observability/hidden-receiver, with an explicit block on the read.
+entity Person:
+    closes action *
+
+    action tell():
+        changes nothing
+        never invokes *
+
+entity Job:
+    private attribute ~ownerIs(self, p: Person) := opaque "Owner"
+    blocks Job.notify reads self.~ownerIs(*)
+    given ~owner: some unique Person(p) where self.~ownerIs(p)
+    ensures ~owned := for some unique Person(p): self.~ownerIs(p)
+    closes action *
+
+    action notify():
+        changes nothing
+        invokes self.~owner.tell()
+
+closes entity *(Person)
+closes entity *(Job)

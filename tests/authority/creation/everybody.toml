@@ -1,0 +1,6 @@
+exit = 0
+note = "D96: whoever introduces a key, it is not lost then. Nobody can lose one."
+
+[[claim]]
+id = "Key.healthy"
+verdict = "Satisfied"

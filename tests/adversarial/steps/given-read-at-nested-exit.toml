@@ -1,0 +1,10 @@
+exit = 1
+note = "D57: take cannot run beneath itself, but someone outside may call it twice in one operation, and at the first return two owners may match. Satisfied before D57."
+
+[[claim]]
+id = "A.owner#given"
+verdict = "Satisfied"
+
+[[claim]]
+id = "A.take#requires[1]"
+verdict = "Unsupported"

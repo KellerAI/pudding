@@ -1,0 +1,6 @@
+exit = 1
+note = "Access 39, actor side. Store.keep is an action of the design, and the rule names Store. That Cash implements the role takes nothing away."
+
+[[claim]]
+id = "Store.keep"
+verdict = "Conflicted"

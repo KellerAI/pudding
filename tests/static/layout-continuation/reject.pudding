@@ -1,0 +1,4 @@
+entity Room:
+    attribute ~locked(self) := opaque "Locked"
+    requires ~safe :=
+    self.~locked()

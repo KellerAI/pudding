@@ -1,0 +1,12 @@
+exit = 1
+entry = "server.pudding"
+flags = ["--open-inventories"]
+note = "Without the seal an unlisted action may bring it back: the promise rested on the closed list."
+
+[[claim]]
+id = "Server.kept"
+verdict = "Violated"
+
+[[claim]]
+id = "Server.noRecovery"
+verdict = "Violated"

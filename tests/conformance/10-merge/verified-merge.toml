@@ -1,0 +1,6 @@
+exit = 0
+note = "Conformance row 10: an explicit merge relation between the replicas closes the gap."
+
+[[claim]]
+id = "Task.mergedUnique"
+verdict = "Satisfied"

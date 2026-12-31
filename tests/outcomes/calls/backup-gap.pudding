@@ -1,0 +1,20 @@
+entity Clerk:
+    attribute ~busy(self) := opaque "Busy"
+
+    action help():
+        rejects if self.~busy()
+        changes nothing
+
+    action stand_in():
+        accepts if self.~busy()
+        rejects if !self.~busy()
+        changes nothing
+
+entity Desk:
+    action serve(c: Clerk):
+        accepts if true
+        changes nothing
+        invokes c.help() otherwise c.stand_in()
+
+closes entity *(Clerk)
+closes entity *(Desk)

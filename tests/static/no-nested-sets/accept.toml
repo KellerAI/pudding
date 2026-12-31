@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Closed values and participants, and Q17f: no nested sets. Well-formed side."

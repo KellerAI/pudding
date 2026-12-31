@@ -1,0 +1,8 @@
+# D51. Nobody listed calls inspect while the vault is open, but an undeclared action of Vault may.
+entity Vault:
+    attribute ~locked(self) := opaque "Vault is locked"
+    ensures ~secure := self.~locked()
+
+    private action inspect():
+        changes nothing
+        requires self.~locked()

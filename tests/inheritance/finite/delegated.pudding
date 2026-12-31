@@ -1,0 +1,19 @@
+entity Key:
+    state ~Lost(self):
+        blocks Desk creates self
+
+    static action make() returns Key:
+        accepts if true
+        ensures new(result)
+        ensures result.~Lost()
+
+entity Desk:
+    action issue(prior: Key) returns Key:
+        accepts if !prior.~Lost()
+        rejects if prior.~Lost()
+        binds made: invokes Key.make()
+        ensures result = made
+        ensures new(result)
+        ensures result.~Lost()
+
+closes entity *(Key)

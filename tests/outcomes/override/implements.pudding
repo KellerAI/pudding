@@ -1,0 +1,13 @@
+abstract entity Task:
+    attribute ~ready(self) := opaque "Ready"
+
+    abstract action run():
+        accepts if true
+        changes nothing
+
+entity Job(Task):
+    override action run():
+        rejects if !self.~ready()
+
+closes entity *(Task)
+closes entity *(Job)

@@ -1,0 +1,32 @@
+#!/bin/sh
+# Run the workspace tests with the version of Z3 that the expected results rest on.
+# Z3 is the program that PUDDING_Z3 names, or else `z3` from PATH.
+set -eu
+
+wanted=4.13.3
+z3=$(command -v "${PUDDING_Z3:-z3}") || {
+    echo "tools/check: ${PUDDING_Z3:-z3} is not a program; install Z3 $wanted or set PUDDING_Z3" >&2
+    exit 1
+}
+version=$("$z3" --version)
+case $version in
+    "Z3 version $wanted "*) ;;
+    *)
+        echo "tools/check: needs Z3 $wanted, but $z3 says '$version'; set PUDDING_Z3 to the right one" >&2
+        exit 1
+        ;;
+esac
+echo "tools/check: $version, $z3"
+
+# The tests run in other directories, and some of them run `z3` from PATH. A directory that holds
+# only a link to this Z3 goes in front, so that they all use it.
+PUDDING_Z3=$(cd "$(dirname "$z3")" && pwd)/$(basename "$z3")
+bin=$(mktemp -d)
+trap 'rm -rf "$bin"' EXIT
+trap 'exit 1' HUP INT TERM
+ln -s "$PUDDING_Z3" "$bin/z3"
+PATH=$bin:$PATH
+export PUDDING_Z3 PATH
+
+cd "$(dirname "$0")/.."
+cargo test --locked --workspace

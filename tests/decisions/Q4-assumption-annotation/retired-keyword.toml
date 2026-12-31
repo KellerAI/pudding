@@ -1,0 +1,3 @@
+exit = 2
+error_contains = "assumes"
+note = "Q4/D16: the keyword is gone; the diagnostic should point to ensures with an assumption annotation."

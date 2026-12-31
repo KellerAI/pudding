@@ -1,0 +1,6 @@
+exit = 1
+note = "The same in a constraint: consistency is inconclusive, and a goal that needs no search is proved."
+
+[[claim]]
+id = "g"
+verdict = "Satisfied"

@@ -1,0 +1,37 @@
+# D58. A fallible pair refuses as a whole, and then nothing of it remains. A primary that accepts makes the
+# backup superfluous.
+entity Desk:
+    attribute ~open(self) := opaque "Desk is open"
+    attribute ~noted(self) := opaque "Desk has a note"
+
+    closed * changes self.~noted():
+        Desk.note changes self.~noted()
+
+    closed action *:
+        action enter():
+            accepts if self.~open()
+            changes nothing
+            rejects if !self.~open()
+
+        action note():
+            accepts if !self.~noted()
+            changes only self.~noted()
+            rejects if self.~noted()
+            ensures self.~noted()
+
+        action visit():
+            changes only self.~noted()
+            invokes fallible self.enter() otherwise self.note()
+            requires self.~open() or self.~noted()
+            requires self.~noted()
+
+        action quiet():
+            accepts if self.~open()
+            changes only self.~noted()
+            rejects if !self.~open()
+            invokes self.enter() otherwise self.note()
+            invokes self.note only while !self.~open()
+            invokes only self.enter, self.note
+            requires self.~noted() = old(self.~noted())
+
+closes entity *(Desk)

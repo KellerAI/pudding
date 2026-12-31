@@ -1,0 +1,6 @@
+exit = 0
+note = "check_semantics.evidence, two-file study: revocation also closes the writer, and none of the 66 transitions is bad."
+
+[[claim]]
+id = "File.authorized"
+verdict = "Satisfied"

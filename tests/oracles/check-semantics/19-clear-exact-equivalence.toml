@@ -1,0 +1,3 @@
+command = ["witness", "reach", "Agent.retains"]
+exit = 1
+note = "check_semantics.py, query \"clear with exact equivalence\" (unsat). When quarantine is defined as the flag, no clear can retain it. The requested witness is absent."

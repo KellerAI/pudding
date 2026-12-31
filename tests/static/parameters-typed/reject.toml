@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "`:`"
+note = "spec, Context and disambiguation: other parameters need names and types. Rejected side."

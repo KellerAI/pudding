@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "checks"
+note = "spec, Context and disambiguation and spec, Evidence and assumptions: checks R without P is file-root. Rejected side."

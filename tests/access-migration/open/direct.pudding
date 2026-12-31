@@ -1,0 +1,7 @@
+# D74. No action can be invoked, and nothing changes by itself or by a direct act from outside.
+entity Lamp:
+    attribute ~lit(self) := opaque "Lit"
+    closes action *
+closes entity *(Lamp)
+
+requires ~litStays := for all Lamp(l): l.~lit() if old(l.~lit())

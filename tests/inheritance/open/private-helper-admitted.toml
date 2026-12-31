@@ -1,0 +1,6 @@
+exit = 1
+note = "D80: with the admission by Bank the added action reaches the inherited private one. Bank says nothing about unlock itself."
+
+[[claim]]
+id = "Bank.Account.stays"
+verdict = "Violated"

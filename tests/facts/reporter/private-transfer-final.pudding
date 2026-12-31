@@ -1,0 +1,16 @@
+final entity Worker:
+    pass
+
+final entity Job:
+    attribute ~owner(self, w: Worker) := opaque "Owned by"
+
+    closes action *
+
+    private action transfer(w: Worker):
+        changes only self.~owner(*)
+        ensures self.~owner(w)
+
+final entity Reporter:
+    action report():
+        requires for all Job(j):
+                for all Worker(w): j.~owner(w) = old(j.~owner(w)) if !new(j) and !new(w)

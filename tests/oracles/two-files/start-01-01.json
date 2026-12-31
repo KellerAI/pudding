@@ -1,0 +1,32 @@
+{
+  "entities": {
+    "File": {
+      "instances": [
+        "f1",
+        "f2"
+      ],
+      "coverage": "complete"
+    }
+  },
+  "relations": {
+    "File.opened": {
+      "true": [],
+      "false": [],
+      "coverage": "complete"
+    },
+    "File.approved": {
+      "true": [
+        [
+          "f1"
+        ],
+        [
+          "f2"
+        ]
+      ],
+      "false": [],
+      "coverage": "complete"
+    }
+  },
+  "observed_at": "2026-12-29T00:00:00Z",
+  "provenance": "test corpus"
+}

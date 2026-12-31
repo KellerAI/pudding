@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Context and disambiguation: a file contains named claims, dependency checks and root policy; models and entities own attributes and methods. Well-formed side."

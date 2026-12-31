@@ -1,0 +1,19 @@
+# The same actions. The model says that a step never sets both flags, so there is a commit between them.
+entity Server:
+    attribute ~primary(self) := opaque "This server is the primary."
+    attribute ~draining(self) := opaque "This server is draining."
+
+    ensures ~fresh := (!self.~primary() and !self.~draining()) if (first or new(self))
+    ensures ~separate := !(enters(self.~primary()) and enters(self.~draining()))
+
+    requires ~oneAtATime := !(enters(self.~primary()) and enters(self.~draining()))
+
+    closes action *
+
+    action promote():
+        changes only self.~primary()
+        ensures self.~primary()
+
+    action drain():
+        changes only self.~draining()
+        ensures self.~draining()

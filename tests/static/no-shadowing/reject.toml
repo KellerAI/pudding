@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "j"
+note = "spec, Context and disambiguation: reject shadowing. Rejected side."

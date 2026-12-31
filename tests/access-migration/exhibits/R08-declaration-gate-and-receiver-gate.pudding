@@ -1,0 +1,34 @@
+# Answer 8. One protected path at a time, then both. Each gate needs its own admission, and the
+# grant at the receiver does not open the protected member of the parent.
+#: ask stage=4 Client.go | invokes | Bank.Safe.open = never
+#: ask stage=4 Client.go | invokes | Bank.Safe.seal = never
+#: ask stage=4 Client.go | invokes | Bank.Safe.both = always
+#: ask stage=4 Client.go | invokes | Shop.Chest.open = always
+#: ask stage=4 Client.go | invokes | Shop.Chest.seal = never
+#: ask stage=4 Client.go | invokes | Bank.Safe.make = always
+#: rules stage=4
+entity Client:
+    action go():
+        pass
+
+entity Box:
+    attribute label(self) := opaque "Label"
+    static attribute count() := opaque "Count"
+    permits Client invokes self.both at self.both
+    action open():
+        pass
+    private action seal():
+        pass
+    private action both():
+        pass
+    static action make():
+        pass
+
+private model Bank:
+    permits Client invokes Safe.both at Bank
+    entity Safe(Box):
+        pass
+
+model Shop:
+    entity Chest(Box):
+        pass

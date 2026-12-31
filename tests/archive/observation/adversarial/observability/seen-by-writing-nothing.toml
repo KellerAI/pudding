@@ -1,0 +1,6 @@
+exit = 1
+note = "As seen-by-writing, but the guard may not write the probe either, and the light may be off whether or not the vault is armed."
+
+[[claim]]
+id = "Guard.look"
+verdict = "Conflicted"

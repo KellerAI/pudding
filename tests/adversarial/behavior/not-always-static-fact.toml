@@ -1,0 +1,6 @@
+exit = 1
+note = "If Door.enabled() is false no door ever opens, so `always !open` is true."
+
+[[claim]]
+id = "Door.openable"
+verdict = "Unsupported"

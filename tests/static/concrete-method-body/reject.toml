@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "action"
+note = "spec, Context and disambiguation and Q16: only an abstract method may omit its suite. Rejected side."

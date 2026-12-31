@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the specification, which wants every allowed independent order checked. If `check` came first, its refusal would end every run before `help` is asked. But the two are independent, and `help` may come first and refuse. The interpreter used to let the action choose the order; this case was written when that was found."
+
+[[claim]]
+id = "Desk.serve"
+verdict = "Conflicted"

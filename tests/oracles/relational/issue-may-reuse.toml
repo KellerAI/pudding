@@ -1,0 +1,6 @@
+exit = 1
+note = "pudding_states.postconditions: \"existence permits a cached result\" (sat). Promising a matching result does not promise a fresh one."
+
+[[claim]]
+id = "Desk.issue#requires[1]"
+verdict = "Violated"

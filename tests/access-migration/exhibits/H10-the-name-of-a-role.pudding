@@ -1,0 +1,20 @@
+# "A selection binds the role consistently throughout its scope" against "A type selector in a policy still covers every
+# applicable descendant". type: `self` in Task names Task, and the gate of Job is not opened by the parent's grant (5).
+# implementation: it names Job, so that asking for an implementation opens Job to Robot. pd reads this, at every stage.
+#: ask stage=4 Robot.go | invokes | Job.work = never
+#: ask stage=4 role_name=implementation Robot.go | invokes | Job.work = always
+#: rules stage=4
+#: rules stage=4 role_name=implementation
+requires implementation Task
+abstract entity Task:
+    permits Robot invokes self
+    abstract action prepare():
+        pass
+guarded entity Job(Task):
+    action work():
+        pass
+    override action prepare():
+        pass
+entity Robot:
+    action go(j: Job):
+        invokes j.work()

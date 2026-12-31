@@ -1,0 +1,9 @@
+entity Door:
+    attribute ~open(self) := opaque "Door is open"
+    attribute sealed(self) := opaque "Door is sealed"
+    attribute ~ajar(self) := self.~open()
+    closed * changes Door.~ajar():
+        Door.shut changes Door.~ajar()
+
+    action shut():
+        pass

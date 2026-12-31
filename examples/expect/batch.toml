@@ -1,0 +1,5 @@
+exit = 0
+
+[[claim]]
+id = "BoxOffice.admit#requires[1]"
+verdict = "Satisfied"

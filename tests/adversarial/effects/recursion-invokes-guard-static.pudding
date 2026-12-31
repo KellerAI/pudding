@@ -1,0 +1,14 @@
+private effect Ping():
+    permits Tool.fire generates self
+entity Tool:
+    static attribute ~armed() := opaque "Armed"
+    attribute loud(self) := opaque "Loud"
+    state Calm(self) where !self.loud():
+        blocks self generates Ping
+    ensures static ~idle := !Tool.~armed()
+    closed action *:
+        action fire(o: Tool):
+            rejects if self.loud() and !Tool.~armed()
+            changes only Tool.~armed()
+closes entity *(Tool)
+requires quiet := never generated Ping()

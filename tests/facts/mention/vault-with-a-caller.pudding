@@ -1,0 +1,12 @@
+private entity Vault:
+    permits Clerk.knock invokes self.turn
+    attribute ~open(self) := opaque "Open"
+
+    action turn():
+        changes only self.~open()
+
+entity Clerk:
+    action knock(v: Vault):
+        requires v.~open() = old(v.~open())
+
+requires ~still := for all Vault(v): v.~open() = old(v.~open()) if !new(v)

@@ -1,0 +1,10 @@
+exit = 1
+note = "D54: an attempt that is refused later counts."
+
+[[claim]]
+id = "triedOpen"
+verdict = "Unsupported"
+
+[[claim]]
+id = "probedOpen"
+verdict = "Violated"

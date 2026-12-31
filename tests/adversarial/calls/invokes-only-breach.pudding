@@ -1,0 +1,14 @@
+entity A:
+    attribute ~ok(self) := opaque "Ok"
+    ensures ~s := self.~ok() if (first or new(self))
+    requires ~g := self.~ok()
+    closed action *:
+        private action off():
+            changes only self.~ok()
+            ensures !self.~ok()
+        action m():
+            never invokes A.off
+        action m2():
+            changes nothing
+            invokes only A.m
+closes entity *(A)

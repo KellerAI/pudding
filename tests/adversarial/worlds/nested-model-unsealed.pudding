@@ -1,0 +1,12 @@
+model Ops:
+    closes action *
+    model Inner:
+        pass
+entity Job:
+    attribute ~bad(self) := opaque "Bad"
+    permits Ops invokes self.spoil
+    ensures ~s := !self.~bad() if (first or new(self))
+    requires ~g := !self.~bad()
+    closed action *:
+        private action spoil():
+            changes only self.~bad()

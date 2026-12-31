@@ -1,0 +1,6 @@
+exit = 1
+note = "Without its row push cannot keep its promise from an empty queue: no listed source fills it. pop may be called and promises nothing, so its help is not ruled out."
+
+[[claim]]
+id = "Queue.push"
+verdict = "Unsupported"

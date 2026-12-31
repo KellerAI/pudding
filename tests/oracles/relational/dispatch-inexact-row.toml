@@ -1,0 +1,10 @@
+exit = 1
+note = "pudding_states.dispatch: \"submit protects the selected request\" (unsat); \"but a different request can be duplicated\" (sat). The selected request stays unique. The new row may also match another request."
+
+[[claim]]
+id = "Desk.issue#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Desk.issue#requires[2]"
+verdict = "Violated"

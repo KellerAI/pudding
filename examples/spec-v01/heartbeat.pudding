@@ -1,0 +1,21 @@
+entity Peer:
+    action receive(sender: Service):
+        accepts if true
+        changes nothing
+
+abstract entity Service:
+    abstract attribute sendsHeartbeat(self, b: Peer)
+    requires ~protocol := for all Peer(b): self.sendsHeartbeat(b)
+
+entity Worker(Service):
+    attribute sendsHeartbeat(self, b: Peer) :=
+        self.heartbeat(b) invokes b.receive(self)
+
+    attribute contacts(self, b: Peer) :=
+        for some action m in self: m invokes b.*
+
+    action heartbeat(b: Peer):
+        accepts if true
+        invokes b.receive(self)
+
+requires implementation Service

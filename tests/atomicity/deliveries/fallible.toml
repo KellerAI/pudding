@@ -1,0 +1,10 @@
+exit = 1
+note = "D53: a refused call has delivered nothing."
+
+[[claim]]
+id = "Assistant.reply#requires[1]"
+verdict = "Violated"
+
+[[claim]]
+id = "Assistant.store#requires[1]"
+verdict = "Satisfied"

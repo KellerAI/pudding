@@ -1,0 +1,12 @@
+stage = 4
+entry = "local-cross.pudding"
+exit = 1
+note = "D61, local view evaluation: the view of Room looks at Safe as Room, whichever method asks."
+
+[[claim]]
+id = "Room.check"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Room.around"
+verdict = "Conflicted"

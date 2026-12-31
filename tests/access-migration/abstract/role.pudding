@@ -1,0 +1,7 @@
+abstract model Store:
+    attribute ~audited() := opaque "Audited"
+    closed * changes self.~audited():
+        self.save changes self.~audited()
+    abstract action save():
+        accepts if true
+        ensures ~audited()

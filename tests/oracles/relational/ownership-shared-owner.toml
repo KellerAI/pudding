@@ -1,0 +1,14 @@
+exit = 1
+note = "pudding_states.ownership: \"old job can share the new job's owner\" (sat). Uniqueness runs from job to owner only. The method goal denies that p already owns another job."
+
+[[claim]]
+id = "Job.hasOwner"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Job.atMostOne"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Registry.create#requires[1]"
+verdict = "Violated"

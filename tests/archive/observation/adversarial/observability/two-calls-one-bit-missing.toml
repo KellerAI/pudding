@@ -1,0 +1,6 @@
+exit = 1
+note = "As two-calls-two-bits, but the second call tells nothing. Nobody who can be asked speaks of south."
+
+[[claim]]
+id = "Dispatcher.choose"
+verdict = "Conflicted"

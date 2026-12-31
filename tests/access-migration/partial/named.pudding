@@ -1,0 +1,9 @@
+# D46. Named, a private gate of somebody else is an error, although Store is related to it.
+model Store:
+    permits Reader invokes Store.Box.secret
+    entity Box:
+        private action secret():
+            changes nothing
+
+model Reader:
+    pass

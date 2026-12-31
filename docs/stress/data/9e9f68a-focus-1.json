@@ -1,0 +1,110 @@
+{
+  "models": 300,
+  "valid": 294,
+  "oracle_complete": 206,
+  "oracle_incomplete": 73,
+  "oracle_no_answer": 15,
+  "seconds": 137,
+  "pd_ms": {
+    "p50": 344,
+    "p95": 10709,
+    "max": 30032
+  },
+  "oracle_ms": {
+    "p50": 38,
+    "p95": 3932,
+    "max": 9192
+  },
+  "agreement": {
+    "Satisfied / holds": 154,
+    "Satisfied / holds (incomplete)": 76,
+    "Satisfied / none": 12,
+    "Satisfied / witness": 9,
+    "Unsupported / holds": 28,
+    "Unsupported / holds (incomplete)": 18,
+    "Unsupported / no_witness": 16,
+    "Unsupported / no_witness (incomplete)": 17,
+    "Unsupported / none": 8,
+    "Unsupported / undefined": 1,
+    "Unsupported / witness": 23,
+    "Violated / counterexample": 489,
+    "Violated / holds (incomplete)": 1,
+    "Violated / none": 38
+  },
+  "limitations": {
+    "L-binding / undefined": 1,
+    "L-bound / holds": 2,
+    "L-bound / no_witness": 11,
+    "L-bound / no_witness (incomplete)": 14,
+    "L-bound / none": 3,
+    "L-bound / witness": 23,
+    "L-conflict / holds": 15,
+    "L-conflict / holds (incomplete)": 7,
+    "L-conflict / none": 4,
+    "L-induction / holds": 11,
+    "L-induction / holds (incomplete)": 11,
+    "L-steps / no_witness": 5,
+    "L-steps / no_witness (incomplete)": 3,
+    "L-steps / none": 1
+  },
+  "findings": {
+    "low: oracle-dies": 12,
+    "medium: pd-timeout": 3
+  },
+  "finding_seeds": {
+    "low: oracle-dies": [
+      10,
+      20,
+      33,
+      42,
+      52,
+      96,
+      133,
+      166,
+      170,
+      237,
+      249,
+      286
+    ],
+    "medium: pd-timeout": [
+      59,
+      169,
+      261
+    ]
+  },
+  "details": [],
+  "slowest": [
+    {
+      "seed": 261,
+      "pd_ms": 30032
+    },
+    {
+      "seed": 59,
+      "pd_ms": 30022
+    },
+    {
+      "seed": 169,
+      "pd_ms": 30007
+    },
+    {
+      "seed": 124,
+      "pd_ms": 28797
+    },
+    {
+      "seed": 10,
+      "pd_ms": 27617
+    },
+    {
+      "seed": 29,
+      "pd_ms": 22534
+    },
+    {
+      "seed": 277,
+      "pd_ms": 22205
+    },
+    {
+      "seed": 243,
+      "pd_ms": 19898
+    }
+  ]
+}

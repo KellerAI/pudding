@@ -1,0 +1,20 @@
+entity Door:
+    attribute ~ready(self) := opaque "Ready"
+    attribute ~shut(self) := opaque "Shut"
+    ensures ~start := (!self.~ready() and !self.~shut()) if (first or new(self))
+    # In one operation somebody could do both (D57), and this asks for two.
+    ensures ~apart := old(self.~ready()) if enters(self.~shut())
+    requires shuts := reachable self.~shut()
+
+    action prepare():
+        accepts if true
+        changes only self.~ready()
+        ensures self.~ready()
+
+    action close():
+        accepts if self.~ready()
+        rejects if !self.~ready()
+        changes only self.~shut()
+        ensures self.~shut()
+
+closes entity *(Door)

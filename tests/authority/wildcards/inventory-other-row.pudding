@@ -1,0 +1,20 @@
+entity Box:
+    action open():
+        accepts if true
+    static action version():
+        accepts if true
+
+model Bank:
+    action audit():
+        accepts if true
+
+    final entity Safe(Box):
+        closes action *
+
+entity Robot:
+    action inspect(s: Bank.Safe):
+        accepts if true
+        invokes s.open()
+
+closed * invokes Bank.*:
+    Robot.inspect invokes Bank.audit

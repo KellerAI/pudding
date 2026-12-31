@@ -1,0 +1,9 @@
+{
+  "id": "proof-of-another-actor",
+  "severity": "critical",
+  "fault": "pd",
+  "status": "fixed: Violated",
+  "origin": "diff --focus parent,abstract,override,calls,refusals: seed 151, minimized",
+  "diagnosis": "An external actor introduces the first T1, and nobody has p1. pd was Satisfied. Induction::directly (crates/pudding-verify/src/induct.rs) shares the proof about an introduction between actors where the policies set no condition, but the proof also assumed that the receiver and the arguments of its actor exist: here the T1 that m6 gets, and with it somebody who has p1. Now only actors with the same kinds of receiver and arguments share it. The defect was already in 008238d. pd.json is the output before the fix.",
+  "command": "pd check model.pudding --json"
+}

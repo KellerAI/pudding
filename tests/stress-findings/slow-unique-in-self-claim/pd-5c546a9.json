@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "command": "check",
+  "source": {
+    "entry": "model.pudding",
+    "root": null,
+    "claim": null,
+    "files": [
+      {
+        "path": "model.pudding",
+        "sha256": "fa04a26adf3c21bd7805fc6314c5ed072ee6d3d8d6159a1cedf6a35800535c94"
+      }
+    ],
+    "selections": [],
+    "observations": null,
+    "without": [],
+    "open_inventories": false
+  },
+  "diagnostics": [],
+  "checks": {
+    "link": {
+      "status": "passed",
+      "detail": null
+    },
+    "consistency": {
+      "status": "passed",
+      "detail": "a start exists, for example with no objects"
+    },
+    "feasibility": {
+      "status": "passed",
+      "detail": "2 methods can finish for every input they accept, with up to 2 objects per type before"
+    },
+    "dependencies": null,
+    "goals": 1,
+    "stuck": [],
+    "no_success": [],
+    "not_applicable": []
+  },
+  "claims": [
+    {
+      "id": "T0.c8",
+      "kind": "constraint",
+      "verdict": null,
+      "statement": "ensures true",
+      "judgments": [],
+      "supports": [],
+      "assumptions_relied_on": [],
+      "unestablished": [],
+      "vacuity": null,
+      "limitation": null,
+      "counterexample": null,
+      "span": {
+        "file": "model.pudding",
+        "line": 3,
+        "column": 5,
+        "end_line": 3,
+        "end_column": 23
+      },
+      "open_inventories": null
+    },
+    {
+      "id": "T1.c10",
+      "kind": "constraint",
+      "verdict": null,
+      "statement": "ensures self.~p2() if first",
+      "judgments": [],
+      "supports": [],
+      "assumptions_relied_on": [],
+      "unestablished": [],
+      "vacuity": null,
+      "limitation": null,
+      "counterexample": null,
+      "span": {
+        "file": "model.pudding",
+        "line": 8,
+        "column": 5,
+        "end_line": 8,
+        "end_column": 40
+      },
+      "open_inventories": null
+    },
+    {
+      "id": "T1.c12",
+      "kind": "goal",
+      "verdict": "Violated",
+      "statement": "requires self.~p2() or (for some unique T1(x11): x11.p1(self))",
+      "judgments": [
+        {
+          "name": "base",
+          "status": "passed",
+          "detail": "every admitted start satisfies it"
+        },
+        {
+          "name": "steps",
+          "status": "failed",
+          "detail": "a history from an admitted start breaks it"
+        }
+      ],
+      "supports": [],
+      "assumptions_relied_on": [],
+      "unestablished": [],
+      "vacuity": null,
+      "limitation": null,
+      "counterexample": {
+        "bindings": [
+          {
+            "name": "self",
+            "value": "t11"
+          }
+        ],
+        "worlds": [
+          {
+            "label": "start",
+            "step": null,
+            "events": [],
+            "objects": [],
+            "facts": []
+          },
+          {
+            "label": "after 1",
+            "step": "an undeclared method of T1",
+            "events": [
+              "introduces t11"
+            ],
+            "objects": [
+              {
+                "name": "t11",
+                "entity": "T1"
+              }
+            ],
+            "facts": [
+              {
+                "relation": "T0.p1",
+                "arguments": [
+                  "t11",
+                  "t11"
+                ],
+                "value": false
+              },
+              {
+                "relation": "T1.~p2",
+                "arguments": [
+                  "t11"
+                ],
+                "value": false
+              }
+            ]
+          }
+        ],
+        "note": null
+      },
+      "span": {
+        "file": "model.pudding",
+        "line": 9,
+        "column": 5,
+        "end_line": 9,
+        "end_column": 75
+      },
+      "open_inventories": null
+    }
+  ],
+  "assumptions": [],
+  "inventories": [],
+  "evidence": {
+    "items": [],
+    "gaps": [
+      {
+        "id": "T0.c8",
+        "required": false,
+        "detail": "no evidence supplied"
+      },
+      {
+        "id": "T1.c10",
+        "required": false,
+        "detail": "no evidence supplied"
+      },
+      {
+        "id": "T1.c12",
+        "required": false,
+        "detail": "no evidence supplied"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "T0.c8",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T1.c10",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T1.c12",
+        "status": "missing",
+        "detail": "no check is attached"
+      }
+    ]
+  },
+  "solver": {
+    "name": "z3",
+    "version": "4.13.3 - 64 bit",
+    "seed": null,
+    "scope": 3,
+    "depth": null,
+    "steps": null,
+    "timeout_ms": 10000
+  },
+  "acceptance": {
+    "accepted": false,
+    "mode": {
+      "no_assumptions": false,
+      "require_evidence": false,
+      "offline": false
+    },
+    "reasons": [
+      "T1.c12 is Violated"
+    ]
+  },
+  "exit": 1
+}

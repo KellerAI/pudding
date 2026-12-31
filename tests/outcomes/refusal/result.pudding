@@ -1,0 +1,3 @@
+entity Box:
+    action pick() returns Box:
+        accepts if result = self

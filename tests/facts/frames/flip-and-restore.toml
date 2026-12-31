@@ -1,0 +1,6 @@
+exit = 1
+note = "D73, D74: a frame covers the whole tree, and a change that is restored later is a change. check_change_sources, no changes in tree."
+
+[[claim]]
+id = "Lamp.blink"
+verdict = "Conflicted"

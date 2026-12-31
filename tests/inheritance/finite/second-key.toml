@@ -1,0 +1,2 @@
+exit = 0
+note = "check_creation_policy.py, `self creates Key`: a key that is not lost can create one while another is lost."

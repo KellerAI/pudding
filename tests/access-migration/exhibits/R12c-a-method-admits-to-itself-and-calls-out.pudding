@@ -1,0 +1,18 @@
+# Answer 12, the valid forms. A method declares its own dependency on a guarded method, and admits a caller.
+#: ask stage=4 Client.run | invokes | Store.save = always
+#: ask stage=4 unknown methods of Client | invokes | Store.save = never
+#: ask stage=4 Guest.come | invokes | Store.open = always
+#: rules stage=4
+entity Client:
+    action run():
+        permits Client.run invokes Store.save
+
+entity Guest:
+    action come():
+        pass
+
+entity Store:
+    guarded action save():
+        pass
+    guarded action open():
+        permits Guest invokes self.open

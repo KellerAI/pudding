@@ -1,0 +1,8 @@
+# D61, answer 2. The lock that is declared has a slot, and a method of its own writes it.
+abstract entity Lock:
+    abstract attribute ~shut(self)
+
+entity Bolt(Lock):
+    attribute ~shut(self) := opaque "Bolt position"
+
+requires ~staysShut := for all Lock(l): l.~shut() if old(l.~shut())

@@ -1,0 +1,7 @@
+entry = "foreign-sealed.pudding"
+exit = 1
+note = "D61, group C: Worker has no methods, so a busy worker stays busy."
+
+[[claim]]
+id = "Planner.assign"
+verdict = "Conflicted"

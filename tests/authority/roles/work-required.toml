@@ -1,0 +1,6 @@
+exit = 1
+note = "H10. The grant of Task covers Job.work and does not open guarded Job, which only Job or a rule addressed to it does (D98). Asking for an implementation widens nothing."
+
+[[claim]]
+id = "Robot.go"
+verdict = "Conflicted"

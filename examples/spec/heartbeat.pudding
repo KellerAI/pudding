@@ -1,0 +1,19 @@
+entity Peer:
+    method receive(sender: Service):
+        changes nothing
+
+abstract entity Service:
+    attribute abstract sendsHeartbeat(self, b: Peer)
+    requires ~protocol := for all Peer(b): self.sendsHeartbeat(b)
+
+entity Worker(Service):
+    attribute sendsHeartbeat(self, b: Peer) :=
+        self.heartbeat(b) invokes b.receive(self)
+
+    attribute contacts(self, b: Peer) :=
+        for some method m in self: m invokes b.*
+
+    method heartbeat(b: Peer):
+        invokes b.receive(self)
+
+requires implementation Service

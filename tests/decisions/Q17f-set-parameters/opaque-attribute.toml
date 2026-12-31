@@ -1,0 +1,3 @@
+exit = 2
+error_contains = "Set"
+note = "Q17f/D33: no attribute takes a set parameter, however it is defined. Opaque form."

@@ -1,0 +1,6 @@
+exit = 1
+note = "A seal alone says nothing about what the listed action does."
+
+[[claim]]
+id = "Door.stays"
+verdict = "Violated"

@@ -1,0 +1,16 @@
+entity Box:
+    private attribute ~open(self) := opaque "Open"
+    closes action *
+
+entity Clerk:
+    closes action *
+
+    action send(b: Box):
+        changes nothing
+        never invokes *
+        generates Letter(b) while b.~open()
+
+effect Letter(b: Box)
+
+closes entity *(Box)
+closes entity *(Clerk)

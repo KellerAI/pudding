@@ -1,0 +1,3 @@
+finite entity Site:
+    state ~Busy(self):
+        pass

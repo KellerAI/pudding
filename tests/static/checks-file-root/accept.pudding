@@ -1,0 +1,6 @@
+entity Package:
+    attribute sealed(self) := opaque "Seal"
+    ensures inspected := self.sealed()
+    requires compliant := self.sealed()
+
+checks Package.compliant without Package.inspected

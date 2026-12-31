@@ -1,0 +1,6 @@
+exit = 1
+note = "An action is atomic: no outage happens halfway to keep its promise. check_change_sources, inspect from online promises offline."
+
+[[claim]]
+id = "Server.inspect"
+verdict = "Conflicted"

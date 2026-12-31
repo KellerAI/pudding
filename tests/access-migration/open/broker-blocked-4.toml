@@ -1,0 +1,7 @@
+entry = "broker-blocked.pudding"
+exit = 1
+note = "D94 over D61, answer 1: an undeclared heir of Account may override thaw and let in whom it wants."
+
+[[claim]]
+id = "frozenStays"
+verdict = "Violated"

@@ -1,0 +1,6 @@
+exit = 0
+note = "Q15/D26: Relay calls Assistant and then, separately, Sink. The delivery is sibling work and does not count for Assistant."
+
+[[claim]]
+id = "Assistant.quiet"
+verdict = "Satisfied"

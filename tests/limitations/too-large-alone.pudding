@@ -1,0 +1,39 @@
+# One relation of Board has more rows than a bounded search has room for, so no history can be written
+# down. What is proved of Safe was proved without histories and stays proved.
+
+entity Safe:
+    attribute ~open(self) := opaque "Open"
+    attribute ~armed(self) := opaque "Armed"
+
+    ensures ~start := (!self.~open() and !self.~armed()) if first or new(self)
+    requires ~shut := !self.~open()
+    requires ~calm := !self.~armed()
+
+    action arm():
+        changes only self.~armed()
+        ensures self.~armed()
+
+    closes action *
+
+closes entity *(Safe)
+
+entity Board:
+    attribute ~ready(self) := opaque "Ready"
+    attribute ~wired(self, p0: Board, p1: Board, p2: Board, p3: Board, p4: Board, p5: Board, p6: Board, p7: Board, p8: Board) := opaque "Wired"
+
+    ensures ~unready := !self.~ready() if first or new(self)
+    ensures ~bare := !self.~wired(self, self, self, self, self, self, self, self, self) if first or new(self)
+    requires ~unwired := !self.~wired(self, self, self, self, self, self, self, self, self)
+
+    action prepare():
+        changes only self.~ready()
+        ensures self.~ready()
+
+    action wire(p0: Board, p1: Board, p2: Board, p3: Board, p4: Board, p5: Board, p6: Board, p7: Board, p8: Board):
+        rejects if !self.~ready()
+        changes only self.~wired(p0, p1, p2, p3, p4, p5, p6, p7, p8)
+        ensures self.~wired(p0, p1, p2, p3, p4, p5, p6, p7, p8)
+
+    closes action *
+
+closes entity *(Board)

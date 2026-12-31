@@ -1,0 +1,8 @@
+entity A:
+    attribute ~ok(self) := opaque "Ok"
+    ensures ~s := self.~ok() if (first or new(self))
+    requires ~g := self.~ok()
+    closed * changes A.~ok():
+        A.fix changes A.~ok()
+    action fix(b: A):
+        ensures self.~ok()

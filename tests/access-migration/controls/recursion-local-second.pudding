@@ -1,0 +1,11 @@
+# As tests/adversarial/calls/recursion-local, with a second method that makes the nested call. Violated without recursion.
+guarded effect Ping(t: Tool)
+entity Tool:
+    permits self.fire generates Ping(self)
+    requires ~alone := for all Tool(t): (never generated Ping(t)) if t != self
+    closed action *:
+        action fire(o: Tool):
+            generates Ping(self)
+        action help(o: Tool):
+            pass
+closes entity *(Tool)

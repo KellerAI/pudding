@@ -1,0 +1,7 @@
+exit = 1
+flags = ["--timeout", "1000"]
+note = "True because populations are finite, which is no statement of first-order logic. A short limit keeps the test fast."
+
+[[claim]]
+id = "noEvents"
+verdict = "Unsupported"

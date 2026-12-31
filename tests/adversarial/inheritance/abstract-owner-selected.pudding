@@ -1,0 +1,6 @@
+abstract entity Job:
+    action advance():
+        changes nothing
+entity StoredJob(Job):
+    pass
+requires implementation Job

@@ -1,0 +1,14 @@
+entity A:
+    attribute ~x(self) := opaque "X"
+    ensures ~cap := for all A(a): for all A(b): a = b if a.~x() and b.~x()
+    closed action *:
+        action take():
+            accepts if true
+            changes only self.~x()
+            ensures self.~x()
+        action take2():
+            accepts if !(for some A(b): b.~x())
+            rejects if for some A(b): b.~x()
+            changes only self.~x()
+            ensures self.~x()
+closes entity *(A)

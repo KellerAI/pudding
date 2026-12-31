@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "invokes"
+note = "spec, Context and disambiguation: use binds only on positive invocations. Rejected side."

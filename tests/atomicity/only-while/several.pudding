@@ -1,0 +1,28 @@
+# D54. Several bounds hold together, inherited ones and wildcards included.
+private effect Sent(d: Desk):
+    permits Desk.send generates self
+
+private effect Shouted(d: Loud):
+    permits Loud.send generates self
+
+entity Desk:
+    attribute ~open(self) := opaque "Desk is open"
+    attribute ~ready(self) := opaque "Desk is ready"
+
+    closed action *:
+        action send():
+            changes only self.~open(), self.~ready()
+            generates * only while self.~open()
+            generates only Sent(self) among Sent(*)
+
+entity Loud(Desk):
+    closed action *:
+        override action send():
+            generates Shouted(self) only while self.~ready()
+            generates only Shouted(self) among Shouted(*)
+
+requires sentOpen := for all event e of Sent(d): d.~open() before e
+requires shoutedOpen := for all event e of Shouted(d): (d.~open() and d.~ready()) before e
+
+closes entity *(Desk)
+closes entity *(Loud)

@@ -1,0 +1,6 @@
+entity Door:
+    attribute ~shut(self) := opaque "Shut"
+    action close():
+        changes only self.~shut()
+        ensures self.~shut()
+requires ~g := (for some unique Door(x0): (for some unique Door(x1): (for some unique Door(x2): (for some unique Door(x3): (for some unique Door(x4): (for some unique Door(x5): (for some unique Door(x6): (for some unique Door(x7): (for some unique Door(x8): (for some unique Door(x9): (for some unique Door(x10): (for some unique Door(x11): (for some unique Door(x12): (for some unique Door(x13): (for some unique Door(x14): (for some unique Door(x15): (for some unique Door(x16): (for some unique Door(x17): (for some unique Door(x18): (for some unique Door(x19): (for some unique Door(x20): (for some unique Door(x21): (for some unique Door(x22): (for some unique Door(x23): (for some unique Door(x24): (for some unique Door(x25): (for some unique Door(x26): (for some unique Door(x27): (for some unique Door(x28): (for some unique Door(x29): x29.~shut()))))))))))))))))))))))))))))))

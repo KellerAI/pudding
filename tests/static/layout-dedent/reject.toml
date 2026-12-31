@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "indentation"
+note = "spec, Grammar and layout: dedent to an existing level. Rejected side."

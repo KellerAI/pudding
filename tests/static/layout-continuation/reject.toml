@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "indent"
+note = "Q16: incomplete expressions continue on a deeper line, including a quantifier colon in a state header. Rejected side."

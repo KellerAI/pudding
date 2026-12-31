@@ -1,0 +1,7 @@
+entry = "queue-block.pudding"
+exit = 0
+note = "Decision 9: a block does."
+
+[[claim]]
+id = "Queue.reset.keeps"
+verdict = "Satisfied"

@@ -1,0 +1,12 @@
+entry = "step-revoke-shut.pudding"
+flags = ["--start", "start-00-01.json"]
+exit = 0
+note = "check_semantics.evidence, two-file study: opened/approved per file = 00-01; only revoke may happen. Covers 2 of the 66 transitions, 0 bad. Safe because nothing can open a file here. That fact is stated as a second goal, since authorization is not inductive without it."
+
+[[claim]]
+id = "File.authorized"
+verdict = "Satisfied"
+
+[[claim]]
+id = "File.staysShut"
+verdict = "Satisfied"

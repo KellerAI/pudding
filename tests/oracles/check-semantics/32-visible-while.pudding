@@ -1,0 +1,21 @@
+closed enum Decision: Allow, Deny
+
+entity Job:
+    attribute ~visible(self) := opaque "Visible to this session"
+
+entity Authorizer:
+    action check(job: Job) returns Decision:
+        accepts if true
+        changes nothing
+        returns some d: Decision where d = Decision.Allow if job.~visible()
+        returns some d: Decision where d = Decision.Deny if !job.~visible()
+
+entity Viewer:
+    action display(job: Job, auth: Authorizer) returns Job:
+        accepts if true
+        changes nothing
+        invokes only auth.check(job)
+        binds decision: invokes auth.check(job) while job.~visible()
+        rejects if decision = Decision.Deny
+        ensures result = job
+        requires result.~visible()

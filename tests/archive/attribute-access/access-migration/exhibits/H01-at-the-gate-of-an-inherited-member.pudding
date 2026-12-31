@@ -1,0 +1,15 @@
+# Answers 4, 8 and 9. The only attribute that the model's collection reads is Safe.flag, declared in Box. Its path has
+# Box.flag, so `at` names a gate on every selected path. pd (d15be36) answers E3006, and accepts the rule without `at`,
+# with which it opens the same gate.
+#: ask stage=4 Robot.go | reads | Bank.Safe.flag = always
+#: ask stage=4 Robot.go | reads | Box.flag = never
+#: rules stage=4
+entity Box:
+    guarded attribute ~flag(self) := opaque "Flag"
+model Bank:
+    permits Robot reads self at Box.~flag
+    entity Safe(Box):
+        pass
+entity Robot:
+    action go():
+        pass

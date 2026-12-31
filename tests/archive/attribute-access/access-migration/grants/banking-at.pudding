@@ -1,0 +1,19 @@
+entity Regulator:
+    pass
+
+private model Banking:
+    closes action *
+    permits Regulator writes self
+
+    private entity Account:
+        closes action *
+        private attribute ~frozen(self) := opaque "Frozen"
+        private attribute ~verified(self) := opaque "Verified"
+        permits Regulator writes self.~frozen() at self
+
+    private entity Loan:
+        closes action *
+        private attribute ~approved(self) := opaque "Approved"
+
+# D50. Regulator may write frozen and nothing else.
+requires ~frozenStays := for all Banking.Account(a): a.~frozen() if old(a.~frozen())

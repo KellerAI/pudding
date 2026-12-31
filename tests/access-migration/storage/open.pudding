@@ -1,0 +1,11 @@
+# D61, answer 2. Nobody has declared what stores the answer of a lock. A future lock may change it, but
+# there is no slot yet that somebody could write, so the change cannot be shown.
+abstract entity Lock:
+    abstract attribute ~shut(self)
+
+entity Bolt(Lock):
+    attribute ~shut(self) := opaque "Bolt position"
+    closed * changes Bolt.~shut():
+        pass
+
+requires ~staysShut := for all Lock(l): l.~shut() if old(l.~shut())

@@ -1,0 +1,38 @@
+entity Route:
+    attribute ~newReady(self) := opaque "New endpoint available"
+    attribute ~routedNew(self) := opaque "Traffic uses new endpoint"
+    attribute ~oldReady(self) := opaque "Old endpoint available"
+
+    attribute ~servingNew(self) := self.~routedNew() and self.~newReady()
+    attribute ~servingOld(self) := !self.~routedNew() and self.~oldReady()
+
+    state ~Available(self) where self.~servingNew() or self.~servingOld():
+        pass
+
+    assumes ~legacy :=
+        (!self.~newReady() and !self.~routedNew() and self.~oldReady()) if first
+    requires ~continuity := self.~Available()
+
+    closed * writes Route.~newReady():
+        Route.prepare writes Route.~newReady()
+    closed * writes Route.~routedNew():
+        Route.switch writes Route.~routedNew()
+    closed * writes Route.~oldReady():
+        Route.retire writes Route.~oldReady()
+
+    method prepare():
+        changes only self.~newReady()
+        ensures self.~newReady()
+
+    method switch():
+        rejects if !self.~newReady()
+        changes only self.~routedNew()
+        ensures self.~routedNew()
+
+    method retire():
+        rejects if !self.~routedNew()
+        changes only self.~oldReady()
+        ensures !self.~oldReady()
+
+assumes ~present := some Route if first
+blocks * creates Route

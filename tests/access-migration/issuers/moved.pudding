@@ -1,0 +1,18 @@
+# Decision 5. The same grant from the model that brings both together.
+model Client:
+    action run():
+        accepts if true
+        invokes Store.save()
+
+guarded model Store:
+    action save():
+        accepts if true
+        changes nothing
+
+model Preview:
+    includes Client
+
+model Production:
+    includes Preview
+    includes Store
+    permits Client invokes Store

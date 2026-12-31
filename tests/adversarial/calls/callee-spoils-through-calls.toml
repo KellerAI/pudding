@@ -1,0 +1,2 @@
+exit = 1
+note = "A7: m5 may not write p itself, but methods of T1 that it calls may, and its contract allows that. m8 cannot repair the broken guarantee. pudding-ref: stuck input."

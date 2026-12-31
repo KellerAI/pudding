@@ -1,0 +1,21 @@
+entity Person:
+    pass
+
+entity Revision:
+    pass
+
+entity Approval:
+    attribute by(self, p: Person) := opaque "Approver"
+    attribute covers(self, r: Revision) := opaque "Approved revision"
+
+entity Publication:
+    attribute author(self, p: Person) := opaque "Publishing person"
+    attribute revision(self, r: Revision) := opaque "Published revision"
+    ensures ~projections :=
+        for all Person(p):
+            for all Revision(r):
+                ((for some Approval(a): a.by(p)) and (for some Approval(b): b.covers(r))) if (self.author(p) and self.revision(r))
+    requires ~approved :=
+        for all Person(p):
+            for all Revision(r):
+                (for some Approval(a): a.by(p) and a.covers(r)) if (self.author(p) and self.revision(r))

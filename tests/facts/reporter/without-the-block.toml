@@ -1,0 +1,6 @@
+exit = 1
+note = "report may call transfer."
+
+[[claim]]
+id = "Reporter.report#requires[1]"
+verdict = "Violated"

@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Access and authority: reject unrelated third-party prohibitions. Well-formed side."

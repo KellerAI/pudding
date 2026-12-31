@@ -1,0 +1,4 @@
+entity Door:
+    attribute ~open(self) := opaque "Door is open"
+    attribute sealed(self) := opaque "Door is sealed"
+    requires ~opening := self.sealed() if first

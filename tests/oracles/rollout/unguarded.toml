@@ -1,0 +1,6 @@
+exit = 1
+note = "pudding_next.migration: all guards removed, so every order is allowed and five of the six interrupt service."
+
+[[claim]]
+id = "Route.continuity"
+verdict = "Violated"

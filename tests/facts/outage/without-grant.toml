@@ -1,0 +1,10 @@
+exit = 1
+note = "D94: an undeclared heir of Server may override a private action and let in whom it wants. With final the result is that of the -final case."
+
+[[claim]]
+id = "Server.kept"
+verdict = "Violated"
+
+[[claim]]
+id = "Server.noRecovery"
+verdict = "Satisfied"

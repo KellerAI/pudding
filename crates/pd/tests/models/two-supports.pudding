@@ -1,0 +1,25 @@
+entity Relay:
+    action forward(b: Blob):
+        accepts if true
+
+entity Auditor:
+    action probe(b: Blob):
+        accepts if true
+        invokes b.store()
+        changes nothing
+
+entity Blob:
+    attribute ~stored(self) := opaque "Kept in the database"
+
+    requires ~safe := !enters(self.~stored()) if !new(self)
+
+    closed * changes Blob.~stored():
+        Blob.store changes Blob.~stored()
+
+    action store():
+        accepts if true
+        changes only self.~stored()
+
+blocks (* except Relay.forward, Auditor.probe) invokes Blob.store
+blocks * invokes Relay.forward
+blocks Relay.forward invokes Blob.store

@@ -1,0 +1,25 @@
+{
+  "id": "unrelated-entity-loses-proof",
+  "severity": "medium",
+  "fault": "pd",
+  "status": "fixed: Satisfied with and without the entity",
+  "origin": "meta: unrelated-entity on seed 500039",
+  "diagnosis": "Without the entity Unrelated, T0.m5#requires[1] is Satisfied. With it the goal is Unsupported (L-induction), although Unrelated has no methods and nobody may write p1.",
+  "command": "pd check model.pudding --json",
+  "pd_3c56feb": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility passed; T0.c8 Satisfied; T0.m5#requires[1] Unsupported",
+    "stderr": ""
+  },
+  "pd_d166223": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility passed; T0.c8 Satisfied; T0.m5#requires[1] Unsupported",
+    "stderr": ""
+  },
+  "pd_5c546a9": {
+    "exit": 1,
+    "verdicts": "consistency passed; feasibility passed; T0.c8 Satisfied; T0.m5#requires[1] Unsupported",
+    "stderr": ""
+  },
+  "oracle_exit": 0
+}

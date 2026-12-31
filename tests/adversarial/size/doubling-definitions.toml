@@ -1,0 +1,6 @@
+exit = 1
+note = "Each definition uses the one before twice, 30 times."
+
+[[claim]]
+id = "g"
+verdict = "Unsupported"

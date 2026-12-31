@@ -1,0 +1,15 @@
+closed enum Bit: Yes, No
+
+entity Map:
+    closes action *
+
+entity Dispatcher:
+    closes action *
+
+    action choose() returns Bit:
+        changes nothing
+        never invokes *
+        ensures (result = Bit.Yes) = (some Map)
+
+closes entity *(Map)
+closes entity *(Dispatcher)

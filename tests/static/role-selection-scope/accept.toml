@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Context and disambiguation: a demand for an implementation belongs to a file or model; role uses may appear in entities. Well-formed side."

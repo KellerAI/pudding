@@ -1,0 +1,10 @@
+entity Ticket:
+    attribute ~open(self) := opaque "Open"
+
+    closed * changes Ticket.~open():
+        pass
+
+    static action issue() returns Ticket:
+        changes only new(result)
+        ensures new(result)
+        ensures result.~open()

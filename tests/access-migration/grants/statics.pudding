@@ -1,0 +1,19 @@
+# Decision 8. `self.*` covers static members at the level of the entity, also without any Key.
+entity Worker:
+    action issue():
+        accepts if true
+        invokes Key.issue()
+    action use(k: Key):
+        accepts if true
+        invokes k.use()
+
+entity Key:
+    permits Worker invokes self.*
+    guarded action use():
+        accepts if true
+        changes nothing
+    guarded static action issue():
+        accepts if true
+        changes nothing
+
+ensures ~none := !(some Key)

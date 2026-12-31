@@ -1,0 +1,5 @@
+entity Principal:
+    pass
+
+entity Job:
+    attribute owned(p: Principal, self) := opaque "Owner"

@@ -1,0 +1,4 @@
+entry = "plain.pudding"
+flags = ["--no-assumptions"]
+exit = 0
+note = "Q4: an unannotated guarantee does not by itself fail --no-assumptions."

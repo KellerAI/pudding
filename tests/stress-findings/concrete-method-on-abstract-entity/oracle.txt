@@ -1,0 +1,3 @@
+method StoredJob.note: feasible
+3 starts, 3 worlds. {"scope":{"StoredJob":2},"steps":2,"children":2,"depth":2,"complete":true}
+

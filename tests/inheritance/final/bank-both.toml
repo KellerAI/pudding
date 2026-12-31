@@ -1,0 +1,6 @@
+exit = 0
+note = "A matching seal is redundant and valid."
+
+[[claim]]
+id = "Bank.Account.stays"
+verdict = "Satisfied"

@@ -1,0 +1,4 @@
+entry = "named-gate.pudding"
+exit = 2
+error_contains = "Premium.debt"
+note = "D61, answer 4: that stays, with the offending target."

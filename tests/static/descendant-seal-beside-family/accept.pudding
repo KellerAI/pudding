@@ -1,0 +1,5 @@
+model Office:
+    abstract entity Server:
+        pass
+
+    closes entity *(Server)

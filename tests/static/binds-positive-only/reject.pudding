@@ -1,0 +1,9 @@
+entity Job:
+    pass
+
+entity Office:
+    action run(j: Job):
+        binds k: never invokes self.keep(j)
+
+    action keep(j: Job) returns Job:
+        ensures result = j

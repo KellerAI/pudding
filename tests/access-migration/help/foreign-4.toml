@@ -1,0 +1,7 @@
+entry = "foreign.pudding"
+exit = 1
+note = "D61, group C: neither proved nor refuted, and named. An undeclared method of Worker might help."
+
+[[claim]]
+id = "Planner.assign"
+verdict = "Unsupported"

@@ -1,0 +1,6 @@
+exit = 1
+note = "The hidden difference is in the rows of a relation. Some route is always open, and it is not always the same."
+
+[[claim]]
+id = "Dispatcher.choose"
+verdict = "Conflicted"

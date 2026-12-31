@@ -1,0 +1,6 @@
+exit = 0
+note = "check_semantics.py, query \"pop preservation violation\" (unsat). With pop as the only writer the goal is preserved."
+
+[[claim]]
+id = "Queue.consistent"
+verdict = "Satisfied"

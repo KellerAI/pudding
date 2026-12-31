@@ -1,0 +1,4 @@
+exit = 0
+entry = "may-refuse.pudding"
+command = ["witness", "reach", "Lamp.on"]
+note = "Derived by hand from the decisions, before any run. The same model: `witness reach` shows what one implementation can do, and claims no more."

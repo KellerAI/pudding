@@ -1,0 +1,10 @@
+private effect Ping(d: Door):
+    permits Door.push generates self
+entity Door:
+    static attribute enabled() := opaque "Doors work"
+    closed action *:
+        action push():
+            rejects if !Door.enabled()
+            generates Ping(self)
+closes entity *(Door)
+requires can := for some event e of Ping(d): true

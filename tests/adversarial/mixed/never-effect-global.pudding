@@ -1,0 +1,7 @@
+effect Ping()
+entity A:
+    closed action *:
+        action m():
+            generates Ping()
+model M:
+    requires none := never generated Ping()

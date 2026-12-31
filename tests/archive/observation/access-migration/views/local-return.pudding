@@ -1,0 +1,13 @@
+# D61, local view evaluation. Key.use reads Rack.free, which reads Key.held again. By then the reader is
+# Rack, and coming back to Key does not make it Key.use.
+entity Rack:
+    attribute ~free(self, k: Key) := k.~available()
+
+entity Key:
+    private attribute ~held(self) := opaque "Key held"
+    blocks (* except Key.use) reads self.~held()
+    attribute ~available(self) := !self.~held()
+    attribute ~loose(self, r: Rack) := r.~free(self)
+
+    action use(r: Rack):
+        rejects if !self.~loose(r)

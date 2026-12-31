@@ -1,0 +1,12 @@
+entry = "vault-grant.pudding"
+flags = ["--open-inventories"]
+exit = 1
+note = "D43 on Q14 without inventories."
+
+[[claim]]
+id = "Vault.shut"
+verdict = "Violated"
+
+[[claim]]
+id = "Vault.audited"
+verdict = "Violated"

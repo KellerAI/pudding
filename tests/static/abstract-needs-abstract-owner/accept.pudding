@@ -1,0 +1,5 @@
+abstract entity Door:
+    abstract attribute ~open(self)
+
+    abstract action shut():
+        pass

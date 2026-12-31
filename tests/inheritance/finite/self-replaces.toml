@@ -1,0 +1,2 @@
+exit = 0
+note = "check_creation_policy.py. `creates self`: a lost key does not prevent its replacement."

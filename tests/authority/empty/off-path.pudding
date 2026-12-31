@@ -1,0 +1,9 @@
+entity Robot:
+    pass
+
+guarded entity Bank:
+    pass
+
+guarded entity Vault:
+    closes action *
+    permits Robot invokes Vault.* at Bank

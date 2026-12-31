@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "sealed"
+note = "spec, Types and refinement: concrete and opaque predicates cannot be redefined. Rejected side."

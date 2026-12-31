@@ -1,0 +1,7 @@
+exit = 1
+note = "D57: someone outside may call seta and setb in one operation, and a was not true before it. The name is from the time when an operation from outside was a single action. tests/atomicity/composed has the version with a commit in between."
+goals = 1
+
+[[claim]]
+id = "Job.seq"
+verdict = "Violated"

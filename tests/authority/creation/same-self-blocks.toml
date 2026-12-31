@@ -1,0 +1,3 @@
+exit = 2
+note = "D96: in a state `self` cannot be the one that creates and the one created."
+error_contains = "cannot be both"

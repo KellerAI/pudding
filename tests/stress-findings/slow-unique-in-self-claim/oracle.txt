@@ -1,0 +1,10 @@
+T1.c12: counterexample
+    start: 
+    step 1: external action
+      create T1#0
+      => T1#0
+    where self = T1#0
+method T0.m4: feasible
+method T1.m4: feasible
+149 starts, 535 worlds. {"scope":{"T0":2,"T1":2},"steps":2,"children":2,"depth":2,"complete":true}
+

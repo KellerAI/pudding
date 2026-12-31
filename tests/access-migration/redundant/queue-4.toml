@@ -1,0 +1,7 @@
+entry = "queue.pudding"
+exit = 1
+note = "Decision 9: the grant keeps nobody out."
+
+[[claim]]
+id = "Queue.reset.keeps"
+verdict = "Violated"

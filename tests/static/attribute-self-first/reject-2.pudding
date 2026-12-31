@@ -1,0 +1,2 @@
+entity Job:
+    attribute done() := opaque "Done"

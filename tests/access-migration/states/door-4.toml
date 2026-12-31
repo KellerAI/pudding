@@ -1,0 +1,15 @@
+entry = "door.pudding"
+exit = 1
+note = "D45: a grant in a state holds for that robot at that door while the state does."
+
+[[claim]]
+id = "staysShut"
+verdict = "Violated"
+
+[[claim]]
+id = "Robot.second"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Robot.elsewhere"
+verdict = "Conflicted"

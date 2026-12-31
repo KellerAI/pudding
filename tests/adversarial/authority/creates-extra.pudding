@@ -1,0 +1,10 @@
+entity A:
+    attribute ~ok(self) := opaque "Ok"
+    ensures ~s := self.~ok() if first
+    requires ~g := self.~ok()
+    closed action *:
+        static action make() returns A:
+            changes only new A
+            ensures new(result) and result.~ok()
+blocks (* except A.make) creates A
+closes entity *(A)

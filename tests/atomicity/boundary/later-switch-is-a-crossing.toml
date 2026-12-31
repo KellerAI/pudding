@@ -1,0 +1,14 @@
+exit = 1
+note = "D55: the third of the three online servers. One that lives at both ends and is switched on enters the state; nothing switches one off."
+
+[[claim]]
+id = "Server.noEntry"
+verdict = "Violated"
+
+[[claim]]
+id = "Server.noEntryNegated"
+verdict = "Violated"
+
+[[claim]]
+id = "Server.noExit"
+verdict = "Satisfied"

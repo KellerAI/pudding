@@ -1,0 +1,14 @@
+finite entity Node:
+    pass
+finite entity Special(Node):
+    pass
+model M:
+    attribute ~up(n: Node) := opaque "Up"
+    ensures ~s := (for all Node(n): !~up(n)) if first
+    requires canUp := for all Node(n): reachable ~up(n)
+    closed action *:
+        action raise(n: Node):
+            accepts if true
+            changes only self.~up(n)
+            ensures ~up(n)
+closes entity *(Node)

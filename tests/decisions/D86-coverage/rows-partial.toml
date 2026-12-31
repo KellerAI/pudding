@@ -1,0 +1,8 @@
+entry = "jobs.pudding"
+flags = ["--world", "rows-partial.json"]
+exit = 1
+note = "D86: another row may exist."
+
+[[claim]]
+id = "Job.oneOwner"
+verdict = "Unsupported"

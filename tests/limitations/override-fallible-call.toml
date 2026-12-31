@@ -1,0 +1,6 @@
+exit = 1
+note = "No longer a limitation. The parent accepts every input, and the override may pass on the refusal of a locked gate, so it is Conflicted (D81). An earlier version of the tool was inconclusive."
+
+[[claim]]
+id = "GuardedDoor.use"
+verdict = "Conflicted"

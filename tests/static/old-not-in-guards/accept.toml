@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Methods and results: entry guards read the entry; old needs an actual pair. Well-formed side."

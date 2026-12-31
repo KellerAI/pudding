@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "Q16: incomplete expressions continue on a deeper line, including a quantifier colon in a state header. Well-formed side."

@@ -1,0 +1,3 @@
+entry = "split-client.pudding"
+exit = 0
+note = "Decision 1: a guarded destination may be named by a related issuer."

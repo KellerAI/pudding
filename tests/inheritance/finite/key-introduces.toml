@@ -1,0 +1,2 @@
+exit = 0
+note = "check_creation_policy.py. `creates Key`: with no lost key before, a lost one may be introduced."

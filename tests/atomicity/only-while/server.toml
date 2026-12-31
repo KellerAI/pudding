@@ -1,0 +1,10 @@
+exit = 1
+note = "D54: bounds on calls and effects exclude the early extra opening. The proof would need the caller of open (L-induction), and start has to act before its call (L-bound)."
+
+[[claim]]
+id = "served"
+verdict = "Unsupported"
+
+[[claim]]
+id = "Server.start"
+verdict = "Unsupported"

@@ -1,0 +1,66 @@
+{
+  "claims": [
+    {
+      "id": "T0.m4#requires[1]",
+      "result": "counterexample",
+      "history": {
+        "start": [],
+        "steps": [
+          {
+            "action": "external action",
+            "refused": false,
+            "result": null,
+            "events": [
+              "create T1#0",
+              "call T1.m4(T1#0) on T1#0 returns T1#0",
+              "  T0.m4#requires[1] fails at this exit",
+              "call T1.m4(T1#0) on T1#0 returns T1#0",
+              "  write T0.p1(T1#0) = true"
+            ],
+            "world": [
+              "T1#0",
+              "T0.p1(T1#0)"
+            ]
+          }
+        ],
+        "values": {
+          "self": "T1#0",
+          "a3": "T1#0",
+          "result": "T1#0"
+        }
+      }
+    }
+  ],
+  "reach": [],
+  "feasibility": [
+    {
+      "method": "T0.m4",
+      "succeeds": true,
+      "stuck": null,
+      "scope_too_small": false,
+      "undecided": false,
+      "unreadable": []
+    },
+    {
+      "method": "T1.m4",
+      "succeeds": true,
+      "stuck": null,
+      "scope_too_small": false,
+      "undecided": false,
+      "unreadable": []
+    }
+  ],
+  "starts": 9,
+  "worlds": 9,
+  "undefined": [],
+  "bounds": {
+    "scope": {
+      "T0?": 2,
+      "T1": 2
+    },
+    "steps": 2,
+    "children": 2,
+    "depth": 2,
+    "complete": true
+  }
+}

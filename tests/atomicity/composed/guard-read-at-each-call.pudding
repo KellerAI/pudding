@@ -1,0 +1,19 @@
+# A guard is read in the world in which its call begins, which an earlier call of the same operation may have made.
+entity Order:
+    attribute ~paid(self) := opaque "The order is paid."
+    attribute ~sent(self) := opaque "The order has left."
+
+    ensures ~fresh := (!self.~paid() and !self.~sent()) if (first or new(self))
+
+    # Violated: pay, then send, in one operation.
+    requires ~paidEarlier := old(self.~paid()) if enters(self.~sent())
+    requires ~sentOnlyPaid := self.~paid() if self.~sent()
+
+    closes action *
+    action pay():
+        changes only self.~paid()
+        ensures self.~paid()
+    action send():
+        changes only self.~sent()
+        rejects if !self.~paid()
+        ensures self.~sent()

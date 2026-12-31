@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "abstract"
+note = "spec, Context and disambiguation: an abstract declaration needs an abstract owner. Rejected side."

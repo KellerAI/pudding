@@ -1,0 +1,20 @@
+entity Account:
+    attribute ~suspended(self) := opaque "Account is suspended"
+    permits PremiumAccount.reactivate invokes self.lift
+
+    action suspend():
+        accepts if true
+        changes only self.~suspended()
+        ensures self.~suspended()
+
+    private action lift():
+        accepts if true
+        changes only self.~suspended()
+        ensures !self.~suspended()
+
+entity PremiumAccount(Account):
+    action reactivate():
+        accepts if true
+        changes only self.~suspended()
+        invokes self.lift()
+        ensures !self.~suspended()

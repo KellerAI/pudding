@@ -1,0 +1,6 @@
+entity Door:
+    attribute ~shut(self) := opaque "Shut"
+    closes action *
+    requires canShut := reachable self.~shut()
+closes entity *(Door)
+blocks * creates Door

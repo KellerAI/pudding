@@ -1,0 +1,4 @@
+entry = "dormant.pudding"
+exit = 2
+error_contains = "E3001"
+note = "Decision 5: with both ends active the issuer is not related."

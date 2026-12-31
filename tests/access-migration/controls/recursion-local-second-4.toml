@@ -1,0 +1,7 @@
+entry = "recursion-local-second.pudding"
+exit = 1
+note = "fire runs beneath help on another object and delivers there."
+
+[[claim]]
+id = "Tool.alone"
+verdict = "Violated"

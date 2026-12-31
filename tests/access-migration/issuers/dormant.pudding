@@ -1,0 +1,19 @@
+# Decision 5. In Preview the rule waits for Store. In Production both are active, and Access composes neither.
+model Client:
+    action run():
+        pass
+
+guarded model Store:
+    action save():
+        pass
+
+model Access:
+    permits Client invokes Store
+
+model Preview:
+    includes Access
+    includes Client
+
+model Production:
+    includes Preview
+    includes Store

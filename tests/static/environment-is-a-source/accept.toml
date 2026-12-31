@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "D76: environment is a source of invokes, creates and generates. "

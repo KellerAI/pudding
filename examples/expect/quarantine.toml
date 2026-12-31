@@ -1,0 +1,5 @@
+exit = 0
+
+[[claim]]
+id = "Agent.containment"
+verdict = "Satisfied"

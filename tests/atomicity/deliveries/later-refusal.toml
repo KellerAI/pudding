@@ -1,0 +1,10 @@
+exit = 1
+note = "D53: the outer refusal does not change what the child had delivered at its return."
+
+[[claim]]
+id = "Desk.note#requires[1]"
+verdict = "Violated"
+
+[[claim]]
+id = "Desk.submit#requires[1]"
+verdict = "Satisfied"

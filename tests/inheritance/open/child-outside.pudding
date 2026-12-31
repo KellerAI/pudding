@@ -1,0 +1,11 @@
+private model Bank:
+    entity Account:
+        attribute ~locked(self) := opaque "Locked"
+        ensures ~start := self.~locked() if (first or new(self))
+        requires ~stays := self.~locked()
+
+entity Partner(Bank.Account):
+    action unlock():
+        changes only self.~locked()
+
+closes entity *(Bank.Account)

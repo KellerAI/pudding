@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Structural time checking row 4: first introduces boundary dependence. Well-formed side."

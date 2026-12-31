@@ -1,0 +1,6 @@
+exit = 1
+note = "The proof that introducing a member keeps the goal was made for Person.greet, whose guest exists, and reused for external actors: Satisfied. Found by the differential run with --focus parent,abstract,override,calls,refusals, seed 151."
+
+[[claim]]
+id = "Member.someAwake"
+verdict = "Violated"

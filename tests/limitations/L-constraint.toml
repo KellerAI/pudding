@@ -1,0 +1,10 @@
+exit = 1
+note = "A constraint reads a binding that is only known at the start."
+
+[[claim]]
+id = "Job.owner#given"
+verdict = "Unsupported"
+
+[[claim]]
+id = "Job.someActive"
+verdict = "Unsupported"

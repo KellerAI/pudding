@@ -1,0 +1,6 @@
+entity Principal:
+    pass
+
+entity Job:
+    attribute ~ownedBy(self, p: Principal) := opaque "Current assignment"
+    requires ~oneOwner := for some unique Principal(p): self.~ownedBy(p)

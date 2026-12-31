@@ -1,0 +1,7 @@
+entity Tag:
+    closes action *
+model M:
+    attribute ~marked(t: Tag) := opaque "Marked"
+    ensures ~s := (for all Tag(t): !~marked(t)) if first
+    requires ~g := for all Tag(t): !~marked(t)
+    closes action *

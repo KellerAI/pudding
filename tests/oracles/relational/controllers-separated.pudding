@@ -1,0 +1,18 @@
+entity Person:
+    pass
+
+entity Account:
+    attribute controlledBy(self, p: Person) := opaque "Controlling person"
+
+entity Change:
+    attribute delegatedBy(self, a: Account) := opaque "Delegating account"
+    attribute approvedBy(self, a: Account) := opaque "Approving account"
+    ensures ~differentControllers :=
+        for all Person(p):
+            for all Account(a):
+                for all Account(b):
+                    !(a.controlledBy(p) and b.controlledBy(p)) if (self.delegatedBy(a) and self.approvedBy(b))
+    requires ~separated :=
+        for all Account(a):
+            for all Account(b):
+                (for all Person(p): !(a.controlledBy(p) and b.controlledBy(p))) if (self.delegatedBy(a) and self.approvedBy(b))

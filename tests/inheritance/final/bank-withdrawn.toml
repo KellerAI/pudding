@@ -1,0 +1,8 @@
+entry = "bank.pudding"
+flags = ["--without", "Bank.Account#final"]
+exit = 1
+note = "Finality is a premise of its own. Without it an undeclared public heir outside Bank can add an action that unlocks."
+
+[[claim]]
+id = "Bank.Account.stays"
+verdict = "Violated"

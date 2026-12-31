@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "Q17b/D29: a static entity method has no implicit receiver. Well-formed side."

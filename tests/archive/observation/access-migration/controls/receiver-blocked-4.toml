@@ -1,0 +1,12 @@
+stage = 4
+entry = "receiver-blocked.pudding"
+exit = 1
+note = "Group B: notify belongs to Job, and a block denies the read that says whom to call. Undecided and named (L-steps)."
+
+[[claim]]
+id = "Job.owner#given"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Job.notify"
+verdict = "Unsupported"

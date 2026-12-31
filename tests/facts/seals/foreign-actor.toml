@@ -1,0 +1,6 @@
+exit = 0
+note = "Clerk is open in every way, and no action of Clerk changes a fact of Door."
+
+[[claim]]
+id = "Door.stays"
+verdict = "Satisfied"

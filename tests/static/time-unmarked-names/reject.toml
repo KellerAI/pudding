@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "~"
+note = "spec, Structural time checking: method, effect, parameter and binding names carry no marker. Rejected side."

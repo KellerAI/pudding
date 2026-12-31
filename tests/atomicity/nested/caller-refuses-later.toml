@@ -1,0 +1,6 @@
+exit = 1
+note = "D51, D53: a goal is owed at the return, whatever the caller does afterwards. The reference interpreter left such returns out before."
+
+[[claim]]
+id = "Vault.inspect#requires[1]"
+verdict = "Violated"

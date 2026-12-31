@@ -1,0 +1,9 @@
+entity Right:
+    attribute ~sender(self) := opaque "Held by the sender"
+    attribute ~receiver(self) := opaque "Held by the receiver"
+    attribute ~transit(self) := opaque "In flight"
+
+    ensures ~exclusive :=
+        !(self.~sender() and self.~receiver()) and !(self.~sender() and self.~transit()) and !(self.~receiver() and self.~transit())
+    ensures ~conserved := self.~sender() or self.~receiver() or self.~transit()
+    requires ~held := self.~sender() or self.~receiver()

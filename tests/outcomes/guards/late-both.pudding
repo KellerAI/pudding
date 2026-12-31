@@ -1,0 +1,18 @@
+closed enum Answer: Yes, No
+
+entity Oracle:
+    attribute ~open(self) := opaque "Open"
+
+    action ask() returns Answer:
+        accepts if true
+        changes nothing
+
+entity Desk:
+    action serve(o: Oracle):
+        changes nothing
+        binds a: invokes o.ask()
+        accepts if a = Answer.Yes
+        rejects if a = Answer.No
+
+closes entity *(Oracle)
+closes entity *(Desk)

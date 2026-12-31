@@ -1,0 +1,11 @@
+entry = "transition-net.pudding"
+exit = 1
+note = "Group B: the private helper is closed to B, although B changes x itself."
+
+[[claim]]
+id = "A.h"
+verdict = "Satisfied"
+
+[[claim]]
+id = "B.m"
+verdict = "Conflicted"

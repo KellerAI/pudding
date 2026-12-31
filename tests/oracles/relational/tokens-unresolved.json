@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "Principal": {
+      "instances": [
+        "ana"
+      ],
+      "coverage": "complete"
+    },
+    "Job": {
+      "instances": [
+        "j1"
+      ],
+      "coverage": "complete"
+    },
+    "Token": {
+      "instances": [
+        "t1",
+        "t2"
+      ],
+      "coverage": "complete"
+    },
+    "Audit": {
+      "instances": [
+        "a1"
+      ],
+      "coverage": "complete"
+    }
+  },
+  "relations": {
+    "Token.recordedFor": {
+      "true": [
+        [
+          "t1",
+          "j1"
+        ],
+        [
+          "t2",
+          "j1"
+        ]
+      ],
+      "false": [],
+      "coverage": "complete"
+    },
+    "Token.resolvesTo": {
+      "true": [
+        [
+          "t1",
+          "ana"
+        ]
+      ],
+      "false": [],
+      "coverage": "complete"
+    }
+  },
+  "observed_at": "2026-12-29T00:00:00Z",
+  "provenance": "test corpus"
+}

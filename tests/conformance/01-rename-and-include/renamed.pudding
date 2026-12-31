@@ -1,0 +1,5 @@
+imports services as platform
+
+model Production:
+    includes platform.Store
+    includes platform.Reports

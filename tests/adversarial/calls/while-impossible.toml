@@ -1,0 +1,10 @@
+exit = 1
+goals = 1
+
+[[claim]]
+id = "Job.m#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Job.m"
+verdict = "Conflicted"

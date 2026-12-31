@@ -1,0 +1,5 @@
+model Office:
+    imports parts
+
+    entity Job:
+        pass

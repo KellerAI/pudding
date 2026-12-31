@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Context and disambiguation: effect suites admit policy and anonymous requirements. Well-formed side."

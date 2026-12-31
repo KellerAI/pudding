@@ -1,0 +1,15 @@
+exit = 1
+entry = "unique-owner.pudding"
+flags = ["--start", "one-norel.json"]
+
+[[claim]]
+id = "Job.owned"
+verdict = "Violated"
+
+[[claim]]
+id = "Job.some1"
+verdict = "Violated"
+
+[[claim]]
+id = "Job.few"
+verdict = "Violated"

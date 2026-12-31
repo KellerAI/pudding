@@ -1,0 +1,6 @@
+exit = 1
+note = "3 to the power of 30 copies of the body. L-scope, and no abort."
+
+[[claim]]
+id = "deep"
+verdict = "Unsupported"

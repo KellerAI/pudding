@@ -1,0 +1,5 @@
+entry = "after.pudding"
+flags = ["--open-inventories"]
+exit = 0
+goals = 0
+note = "Conformance row 3 and D25: with the inventory withdrawn reset can change the fact: the inventory was a premise and never a permission."

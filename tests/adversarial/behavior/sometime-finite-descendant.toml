@@ -1,0 +1,6 @@
+exit = 1
+note = "raise refuses Special, so nothing makes ~up(Special) true. Only Node itself was tried."
+
+[[claim]]
+id = "M.canUp"
+verdict = "Unsupported"

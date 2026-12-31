@@ -1,0 +1,10 @@
+exit = 1
+note = "D57: send is refused before pay and accepted after it, within one operation."
+
+[[claim]]
+id = "Order.paidEarlier"
+verdict = "Violated"
+
+[[claim]]
+id = "Order.sentOnlyPaid"
+verdict = "Satisfied"

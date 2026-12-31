@@ -1,0 +1,17 @@
+# D61, local view evaluation. Only Room.check may read Safe.open, and only directly: the view of Room looks
+# as Room as soon as it leaves Room, whichever way it got there.
+entity Safe:
+    private attribute ~open(self) := opaque "Open"
+    permits Room.check reads self.~open()
+    permits Room.plain reads self.~open()
+
+entity Room:
+    attribute ~unsafe(self, s: Safe) := s.~open()
+    attribute ~shut(self, s: Safe) := !self.~unsafe(s)
+    action check(s: Safe):
+        rejects if self.~unsafe(s)
+    action around(s: Safe):
+        rejects if self.~shut(s)
+    action plain(s: Safe):
+        rejects if s.~open()
+    closes action *

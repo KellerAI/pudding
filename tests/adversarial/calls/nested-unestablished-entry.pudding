@@ -1,0 +1,13 @@
+entity Job:
+    attribute ~ok(self) := opaque "Ok"
+    ensures ~inv := self.~ok()
+    closed action *:
+        action probe():
+            accepts if true
+            changes nothing
+            requires self.~ok()
+        action m():
+            accepts if true
+            changes only self.~ok()
+            invokes self.probe()
+            ensures self.~ok()

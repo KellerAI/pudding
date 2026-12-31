@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "E0124"
+note = "D76: environment is a source of invokes, creates and generates. It changes no fact directly."

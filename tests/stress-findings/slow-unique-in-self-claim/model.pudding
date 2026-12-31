@@ -1,0 +1,9 @@
+entity T0:
+    attribute p1(self, y0: T1) := opaque "Observed"
+    ensures c8 := true
+    action m4(a3: T1):
+        pass
+entity T1(T0):
+    attribute ~p2(self) := opaque "Observed"
+    ensures ~c10 := self.~p2() if first
+    requires ~c12 := self.~p2() or (for some unique T1(x11): x11.p1(self))

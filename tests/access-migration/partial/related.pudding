@@ -1,0 +1,30 @@
+# D46. Store grants what it controls. The private gates of Box stay shut, and W3001 names them.
+model Store:
+    permits Reader invokes self.*
+    guarded action name():
+        accepts if true
+        changes nothing
+    private action key():
+        accepts if true
+        changes nothing
+    entity Box:
+        action size():
+            accepts if true
+            changes nothing
+        private action secret():
+            accepts if true
+            changes nothing
+
+model Reader:
+    action name():
+        accepts if true
+        invokes Store.name()
+    action key():
+        accepts if true
+        invokes Store.key()
+    action size(b: Store.Box):
+        accepts if true
+        invokes b.size()
+    action secret(b: Store.Box):
+        accepts if true
+        invokes b.secret()

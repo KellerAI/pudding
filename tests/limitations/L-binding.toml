@@ -1,0 +1,10 @@
+exit = 1
+note = "The binding is not established, so neither is a claim that reads it."
+
+[[claim]]
+id = "Job.owner#given"
+verdict = "Violated"
+
+[[claim]]
+id = "Job.ownerActive"
+verdict = "Unsupported"

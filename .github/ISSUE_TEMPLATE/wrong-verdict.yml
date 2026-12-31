@@ -1,0 +1,54 @@
+name: Wrong verdict
+description: "pudding judged a design differently from what docs/semantics.md says"
+title: "Wrong verdict: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        An issue is public. Leave out what must not be, such as names from a real system. If a real system relies on this verdict and an issue would put it at risk, [report it in private](https://github.com/KellerAI/pudding/security/advisories/new).
+
+        `Unsupported` and `inconclusive` are not wrong verdicts. [The limitations](https://github.com/KellerAI/pudding/blob/HEAD/docs/limitations.md) say when they happen.
+  - type: textarea
+    id: model
+    attributes:
+      label: Model
+      description: "The smallest design that shows the problem, with the files that it imports."
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: "The command and the output of `pudding check --json`."
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: version
+    attributes:
+      label: Version
+      description: "The output of `pudding --version`."
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Expected verdict
+      placeholder: "Job.oneOwner is Violated"
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason
+      description: "Why that is the right verdict, if possible with the passage of docs/semantics.md."
+    validations:
+      required: true
+  - type: textarea
+    id: offer
+    attributes:
+      label: Offer the model as a test (optional)
+      description: "Leave this empty, or paste the signed text from [CONTRIBUTING.md](https://github.com/KellerAI/pudding/blob/HEAD/CONTRIBUTING.md#offer-your-model-as-a-test). Your name and address in it stay public. Without that text the maintainers do not copy your model."

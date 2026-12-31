@@ -1,0 +1,8 @@
+stage = 4
+entry = "local-second.pudding"
+exit = 1
+note = "D61, local view evaluation: the reader stays the same through two views of one owner."
+
+[[claim]]
+id = "Key.look"
+verdict = "Conflicted"

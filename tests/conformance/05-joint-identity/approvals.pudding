@@ -1,0 +1,11 @@
+entity File:
+    pass
+
+entity Agent:
+    attribute ~writing(self, f: File) := opaque "Writer held"
+    attribute ~approved(self, f: File) := opaque "Approval recorded"
+
+    requires ~separate :=
+        (for some File(f): self.~writing(f)) and (for some File(g): self.~approved(g))
+    requires ~joint :=
+        for some File(f): self.~writing(f) and self.~approved(f)

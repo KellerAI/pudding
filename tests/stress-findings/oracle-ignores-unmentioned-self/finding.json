@@ -1,0 +1,25 @@
+{
+  "id": "oracle-ignores-unmentioned-self",
+  "severity": "low",
+  "fault": "pudding-ref",
+  "status": "fixed: the interpreter answers `holds`",
+  "origin": "diff: seed 200906",
+  "diagnosis": "pd is right: at a boundary where self is live, self is a T0 without p1. The interpreter fixes only participants that the body mentions (`mentioned` in crates/pudding-ref/src/behavior.rs), so it also tests the empty start, where self is not live.",
+  "command": "pd check model.pudding --json",
+  "pd_3c56feb": {
+    "exit": 0,
+    "verdicts": "consistency passed; feasibility passed; T0.c11 Satisfied",
+    "stderr": ""
+  },
+  "pd_d166223": {
+    "exit": 0,
+    "verdicts": "consistency passed; feasibility passed; T0.c11 Satisfied",
+    "stderr": ""
+  },
+  "pd_5c546a9": {
+    "exit": 0,
+    "verdicts": "consistency passed; feasibility passed; T0.c11 Satisfied",
+    "stderr": ""
+  },
+  "oracle_exit": 0
+}

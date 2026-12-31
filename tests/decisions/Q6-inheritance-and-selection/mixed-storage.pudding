@@ -1,0 +1,12 @@
+abstract entity Storage:
+    abstract attribute compressed(self)
+
+entity Disk(Storage):
+    attribute compressed(self) := true
+
+entity Tape(Storage):
+    attribute compressed(self) := false
+
+requires ~uniform :=
+    for all Storage(a):
+        for all Storage(b): a.compressed() = b.compressed()

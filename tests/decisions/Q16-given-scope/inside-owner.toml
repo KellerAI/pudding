@@ -1,0 +1,7 @@
+exit = 0
+goals = 1
+note = "Q16/D27: a method of the declaring entity reads the shorthand. The binding still owes existence and uniqueness, met here through the guarantee."
+
+[[claim]]
+id = "Job.owner#given"
+verdict = "Satisfied"

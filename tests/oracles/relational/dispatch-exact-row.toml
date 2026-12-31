@@ -1,0 +1,10 @@
+exit = 0
+note = "pudding_states.dispatch: \"exact fresh relation protects every request\" (unsat); \"two-request first submission is consistent\" (sat); \"two-request retry is consistent\" (sat); \"reuse rule entails exit column\" (unsat). Fixing the whole fresh row protects every request, and the exit column follows from the reuse rule."
+
+[[claim]]
+id = "Desk.issue#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Desk.issue#requires[2]"
+verdict = "Satisfied"

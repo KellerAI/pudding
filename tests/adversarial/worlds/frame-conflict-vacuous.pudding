@@ -1,0 +1,8 @@
+entity Lamp:
+    attribute ~on(self) := opaque "On"
+    closed action *:
+        action flip():
+            accepts if true
+            changes nothing
+            ensures self.~on() and !old(self.~on())
+            requires false

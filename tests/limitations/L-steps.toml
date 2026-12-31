@@ -1,0 +1,6 @@
+exit = 1
+note = "Mixes a claim that some history exists with a claim about the world at the moment."
+
+[[claim]]
+id = "mixed"
+verdict = "Unsupported"

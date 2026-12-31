@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "owner"
+note = "Q16/D27: a given is not a policy target. Rejected side."

@@ -1,0 +1,15 @@
+entity Lamp:
+    attribute ~lit(self) := opaque "Lit"
+
+    ensures ~dark := !self.~lit() if (first or new(self))
+    ensures ~atMostThree :=
+        for all Lamp(b):
+            for all Lamp(c):
+                for all Lamp(d):
+                    (self = b or self = c or self = d or b = c or b = d or c = d) if (self.~lit() and b.~lit() and c.~lit() and d.~lit())
+    requires can_light := reachable self.~lit()
+
+    action light():
+        accepts if true
+        changes only self.~lit()
+        ensures self.~lit()

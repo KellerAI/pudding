@@ -1,0 +1,19 @@
+# D53. The observation keeps its meaning through a definition: at a return it is about that invocation, in a
+# claim about committed steps about the whole step.
+effect Sent():
+    permits Desk.send generates self
+    permits Desk.rest generates self
+
+entity Desk:
+    attribute ~sent(self) := generated Sent()
+
+    closed action *:
+        action send():
+            generates Sent()
+            requires self.~sent()
+
+        action rest():
+            never generates Sent()
+            requires !self.~sent()
+
+closes entity *(Desk)

@@ -1,0 +1,20 @@
+# A step variable names one invocation of the outside caller: `before e` is its own entry, not the last commit.
+entity Order:
+    attribute ~paid(self) := opaque "The order is paid."
+    attribute ~sent(self) := opaque "The order has left."
+
+    ensures ~fresh := (!self.~paid() and !self.~sent()) if (first or new(self))
+
+    closes action *
+    action pay():
+        changes only self.~paid()
+        ensures self.~paid()
+    action send():
+        changes only self.~sent()
+        rejects if !self.~paid()
+        ensures self.~sent()
+
+# Satisfied although one operation can pay and send.
+requires ~paidWhenSent := for all Order(o): for all step e of o.send(): o.~paid() before e
+requires ~sentAfter := for all Order(o): for all step e of o.send(): o.~sent() after e
+requires ~unpaidBefore := for all Order(o): for all step e of o.pay(): !o.~paid() before e

@@ -1,0 +1,9 @@
+entity Job:
+    pass
+
+entity Office:
+    action run():
+        invokes self.close(*)
+
+    action close(j: Job):
+        pass

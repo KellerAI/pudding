@@ -1,0 +1,5 @@
+entity Item(Box):
+    pass
+
+entity Box(Item):
+    pass

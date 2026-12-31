@@ -1,0 +1,7 @@
+entry = "mutual.pudding"
+exit = 1
+note = "D57: nobody inside calls go twice, but someone outside may, in one operation: the first return leaves the relay off. Out of reach before D57."
+
+[[claim]]
+id = "Relay.go#requires[1]"
+verdict = "Violated"

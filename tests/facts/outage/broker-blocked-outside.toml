@@ -1,0 +1,6 @@
+exit = 0
+note = "Blocked for the environment, and nobody in the design calls it: unreachable."
+
+[[claim]]
+id = "Server.kept"
+verdict = "Satisfied"

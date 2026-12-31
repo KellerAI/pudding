@@ -1,0 +1,7 @@
+entry = "recursion-invokes-guard-static-second.pudding"
+exit = 1
+note = "As recursion-event-goal-second, with a static flag."
+
+[[claim]]
+id = "quiet"
+verdict = "Violated"

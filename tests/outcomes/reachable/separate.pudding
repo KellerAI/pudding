@@ -1,0 +1,18 @@
+entity Signal:
+    attribute ~red(self) := opaque "Red"
+    attribute ~green(self) := opaque "Green"
+    ensures ~start := (!self.~red() and !self.~green()) if (first or new(self))
+    ensures ~one := !(self.~red() and self.~green())
+    requires goal := (reachable self.~red()) and (reachable self.~green())
+
+    action stop():
+        accepts if true
+        changes only self.~red(), self.~green()
+        ensures self.~red() and !self.~green()
+
+    action go():
+        accepts if true
+        changes only self.~red(), self.~green()
+        ensures self.~green() and !self.~red()
+
+closes entity *(Signal)

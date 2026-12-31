@@ -1,0 +1,3 @@
+entry = "statics.pudding"
+exit = 1
+note = "Decision 8: self.* covers static members of an entity, without any Key."

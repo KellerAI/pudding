@@ -1,0 +1,25 @@
+entity A:
+    attribute ~x(self) := opaque "X"
+    ensures ~s := !self.~x() if (first or new(self))
+    requires ~g := !self.~x()
+    permits H.poke invokes self.setX
+    closed * changes A.~x():
+        A.setX changes A.~x()
+    closed action *:
+        private action setX():
+            accepts if true
+            changes only self.~x()
+        action m(h: H):
+            accepts if true
+            blocks tree invokes A.setX
+            invokes h.poke(self)
+        action z(h: H):
+            accepts if true
+entity H:
+    closed action *:
+        action poke(a: A):
+            accepts if true
+            changes only a.~x()
+blocks (* except A.m) invokes H.poke
+closes entity *(A)
+closes entity *(H)

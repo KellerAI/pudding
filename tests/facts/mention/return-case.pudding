@@ -1,0 +1,12 @@
+closed enum Answer: Was, Wasnt
+
+entity Lamp:
+    attribute ~on(self) := opaque "Lit"
+
+    action toggle() returns Answer:
+        changes only self.~on()
+        returns some a: Answer where a = Answer.Was if self.~on()
+        returns some a: Answer where a = Answer.Wasnt if !self.~on()
+        ensures self.~on() = !old(self.~on())
+        requires (result = Answer.Was) = old(self.~on())
+        requires (result = Answer.Was) = self.~on()

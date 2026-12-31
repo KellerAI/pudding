@@ -1,0 +1,7 @@
+exit = 0
+entry = "some-history.pudding"
+flags = []
+
+[[claim]]
+id = "Lamp.can_light"
+verdict = "Satisfied"

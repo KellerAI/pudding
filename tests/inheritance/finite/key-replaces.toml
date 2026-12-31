@@ -1,0 +1,6 @@
+exit = 1
+note = "check_creation_policy.py. `creates Key`: one lost key blocks every new one."
+
+[[claim]]
+id = "Desk.issue"
+verdict = "Conflicted"

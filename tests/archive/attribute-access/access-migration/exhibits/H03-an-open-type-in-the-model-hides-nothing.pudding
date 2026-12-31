@@ -1,0 +1,15 @@
+# Answer 14: "Warn only when every match is provably redundant. If an open heir can use the grant, suppress W3004."
+# Vault shows what an open heir of Safe is outside Bank: no member of Bank, so the grant does not reach its new method.
+# Nobody can use the grant. pd (d15be36) is silent, and warns if Safe is closed or taken away.
+#: rules stage=4 Bank#permits[1] W3004
+#: ask stage=4 Vault.look | reads | Bank.till = never
+#: ask stage=4 Vault.go | reads | Bank.till = always
+model Bank:
+    permits self reads self.~till
+    guarded attribute ~till() := opaque "Till"
+    entity Safe:
+        action go():
+            pass
+entity Vault(Bank.Safe):
+    action look():
+        pass

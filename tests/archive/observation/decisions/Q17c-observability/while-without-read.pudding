@@ -1,0 +1,11 @@
+entity Gate:
+    private attribute ~armed(self) := opaque "Alarm is armed"
+    ensures ~alwaysArmed := self.~armed()
+
+    action enter():
+        changes nothing
+
+entity Guard:
+    action go(g: Gate):
+        changes nothing
+        invokes g.enter() while g.~armed()

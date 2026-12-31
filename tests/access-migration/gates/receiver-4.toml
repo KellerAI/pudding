@@ -1,0 +1,11 @@
+entry = "receiver.pudding"
+exit = 1
+note = "D61, answer 8: the place of the object counts too."
+
+[[claim]]
+id = "Visitor.force"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Visitor.pack"
+verdict = "Conflicted"

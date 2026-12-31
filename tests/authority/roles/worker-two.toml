@@ -1,0 +1,6 @@
+exit = 0
+note = "Issue 11. Dog is declared, and the binding says who the workers are."
+
+[[claim]]
+id = "allLicensed"
+verdict = "Satisfied"

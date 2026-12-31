@@ -1,0 +1,17 @@
+# Group B. As adversarial/observability/write-hidden-itself: the grant to write comes from the owner, the actor from outside.
+entity Lamp:
+    private attribute ~lit(self) := opaque "Lit"
+    private attribute ~warm(self) := opaque "Warm"
+    permits Switch.toggle writes self.~lit()
+    closes action *
+
+entity Switch:
+    closes action *
+
+    action toggle(l: Lamp):
+        changes only l.~lit()
+        never invokes *
+        ensures l.~lit() = !old(l.~lit())
+
+closes entity *(Lamp)
+closes entity *(Switch)

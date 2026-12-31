@@ -1,0 +1,8 @@
+ensures ~z := (some A) if first
+entity A:
+    attribute ~x(self) := opaque "X"
+    ensures ~s := self.~x() if first
+    ensures ~i := !self.~x()
+    requires ~g := !self.~x()
+    closes action *
+closes entity *(A)

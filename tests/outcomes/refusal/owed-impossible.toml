@@ -1,0 +1,6 @@
+exit = 1
+note = "Derived by hand from the decisions, before any run. D82: the same promise with a success that is owed. check_refusal.py: impossible promised success."
+
+[[claim]]
+id = "Box.put"
+verdict = "Conflicted"

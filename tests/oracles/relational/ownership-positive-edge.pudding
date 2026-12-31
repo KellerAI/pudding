@@ -1,0 +1,22 @@
+entity Principal:
+    pass
+
+entity Job:
+    attribute ~ownerIs(self, p: Principal) := opaque "Current assignment"
+
+    ensures ~startOwned := (for some unique Principal(p): self.~ownerIs(p)) if first
+    requires ~hasOwner := for some Principal(p): self.~ownerIs(p)
+    requires ~atMostOne :=
+        for all Principal(a):
+            for all Principal(b): a = b if (self.~ownerIs(a) and self.~ownerIs(b))
+
+    closed * changes Job.~ownerIs(*):
+        pass
+
+entity Registry:
+    action create(p: Principal) returns Job:
+        changes only new(result)
+        ensures new(result)
+        ensures result.~ownerIs(p)
+
+blocks (* except Registry.create) creates Job

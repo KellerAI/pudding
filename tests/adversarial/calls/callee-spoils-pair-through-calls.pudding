@@ -1,0 +1,10 @@
+entity T1:
+    attribute ~p(self) := opaque "Observed"
+    ensures ~stays := !enters(self.~p())
+entity T0:
+    action m5(t: T1):
+        accepts if true
+        changes only t.~p()
+    action m8(t: T1):
+        accepts if true
+        invokes self.m5(t)

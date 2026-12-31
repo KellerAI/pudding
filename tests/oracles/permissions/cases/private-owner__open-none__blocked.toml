@@ -1,0 +1,7 @@
+exit = 1
+goals = 0
+note = "pudding_next.grants: outer gate private with grants from owner; inner gate open with grants from nobody; a matching block. Blocked."
+
+[[claim]]
+id = "Client.go"
+verdict = "Conflicted"

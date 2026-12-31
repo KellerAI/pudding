@@ -1,0 +1,10 @@
+# Answer 12 bars a method from a sibling's private gate. The specification leaves every private member to its
+# enclosing entity or model. May the method open its own?
+#: rules stage=4 Store.open#permits[1] PRIVATE
+#: rules stage=4 method_own_gate=method
+entity Guest:
+    pass
+
+entity Store:
+    private action open():
+        permits Guest invokes Store.open

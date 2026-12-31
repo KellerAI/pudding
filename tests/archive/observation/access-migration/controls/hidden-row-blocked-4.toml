@@ -1,0 +1,12 @@
+stage = 4
+entry = "hidden-row-blocked.pudding"
+exit = 1
+note = "Group A: with a block the proof of n returns. m2 is undecided and named, since no input that gets stuck was shown to occur."
+
+[[claim]]
+id = "n"
+verdict = "Satisfied"
+
+[[claim]]
+id = "T0.m2"
+verdict = "Unsupported"

@@ -1,0 +1,19 @@
+abstract entity Door:
+    attribute abstract ~closedNow(self)
+
+    abstract method close():
+        requires self.~closedNow()
+
+entity Latch(Door):
+    attribute ~closedNow(self) := opaque "Latch engaged"
+
+    override method close():
+        changes only self.~closedNow()
+        ensures self.~closedNow()
+
+    attribute canClose(self) := sometime self.~closedNow()
+    attribute crosses(self) :=
+        for some step e of self.close():
+            (!self.~closedNow() before e) and (self.~closedNow() after e)
+
+requires implementation Door

@@ -1,0 +1,37 @@
+# D58, issue 35. A backup begins in exactly the world that refused the primary. look may archive the parcel or
+# take it out before it asks at all, but not between the two arms. So record finds what made fresh refuse,
+# and its `old` is that moment.
+closed enum Seen: There, Archived, Gone
+
+entity Parcel:
+    attribute ~archived(self) := opaque "Parcel is archived"
+
+    closed action *:
+        action fresh() returns Seen:
+            accepts if !self.~archived()
+            changes nothing
+            rejects if self.~archived()
+            ensures result = Seen.There
+
+        action record() returns Seen:
+            accepts if true
+            changes only self.~archived()
+            ensures (result = Seen.Archived) = old(self.~archived())
+
+        action look() returns Seen:
+            accepts if true
+            changes only self.~archived()
+            binds s: invokes self.fresh() otherwise self.record()
+            ensures result = s
+            requires result != Seen.Gone
+            requires old(self.~archived()) if result = Seen.Archived
+
+        action again() returns Seen:
+            accepts if true
+            changes only self.~archived()
+            binds s: invokes self.fresh() otherwise self.record() while self.~archived() != old(self.~archived())
+            ensures result = s
+            requires result != Seen.Gone
+            requires !old(self.~archived()) if result = Seen.Archived
+
+closes entity *(Parcel)

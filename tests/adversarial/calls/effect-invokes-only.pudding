@@ -1,0 +1,18 @@
+private effect Go(a: A):
+    permits A.m generates self
+    requires a.~ok()
+entity A:
+    attribute ~ok(self) := opaque "Ok"
+    closed action *:
+        action off():
+            changes only self.~ok()
+            ensures !self.~ok()
+        action m():
+            rejects if !self.~ok()
+            changes nothing
+            invokes only A.look
+            generates only Go(self)
+            generates Go(self)
+        action look():
+            changes nothing
+closes entity *(A)

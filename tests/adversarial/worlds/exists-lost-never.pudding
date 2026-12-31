@@ -1,0 +1,5 @@
+entity Job:
+    attribute ~ok(self) := opaque "Ok"
+    ensures ~s := self.~ok() if first
+    requires ~g := (for some Job(j): j.~ok()) if some Job
+    closes action *

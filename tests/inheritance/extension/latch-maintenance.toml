@@ -1,0 +1,6 @@
+exit = 0
+note = "It gets no hold of a fact that only Latch has."
+
+[[claim]]
+id = "Latch.service"
+verdict = "Satisfied"

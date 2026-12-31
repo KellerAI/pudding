@@ -1,0 +1,11 @@
+effect Alarm(x: T1)
+entity T1:
+    attribute ~p(self) := opaque "Observed"
+ensures ~quiet := for all T1(x): !(generated Alarm(x))
+entity T0:
+    action m5(t: T1):
+        accepts if true
+        changes nothing
+    action m8(t: T1):
+        accepts if true
+        invokes self.m5(t)

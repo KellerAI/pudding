@@ -1,0 +1,9 @@
+[package]
+name = "pudding-sema"
+version.workspace = true
+license.workspace = true
+edition.workspace = true
+
+[dependencies]
+pudding-util = { path = "../pudding-util" }
+pudding-syntax = { path = "../pudding-syntax" }

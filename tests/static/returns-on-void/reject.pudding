@@ -1,0 +1,6 @@
+entity Job:
+    pass
+
+entity Office:
+    action take(j: Job):
+        returns some k: Job where k = j

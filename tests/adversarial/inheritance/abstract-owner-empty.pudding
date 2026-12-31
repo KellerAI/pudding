@@ -1,0 +1,4 @@
+abstract entity Job:
+    action advance():
+        changes nothing
+closes entity *(Job)

@@ -1,0 +1,194 @@
+{
+  "models": 1500,
+  "valid": 1485,
+  "oracle_complete": 1026,
+  "oracle_incomplete": 399,
+  "oracle_no_answer": 60,
+  "seconds": 461,
+  "pd_ms": {
+    "p50": 499,
+    "p95": 3963,
+    "max": 30042
+  },
+  "oracle_ms": {
+    "p50": 56,
+    "p95": 8323,
+    "max": 30034
+  },
+  "agreement": {
+    "Satisfied / holds": 647,
+    "Satisfied / holds (incomplete)": 347,
+    "Satisfied / no_witness": 19,
+    "Satisfied / no_witness (incomplete)": 12,
+    "Satisfied / none": 41,
+    "Satisfied / witness": 29,
+    "Unsupported / holds": 63,
+    "Unsupported / holds (incomplete)": 41,
+    "Unsupported / no_start": 22,
+    "Unsupported / no_witness": 52,
+    "Unsupported / no_witness (incomplete)": 26,
+    "Unsupported / none": 19,
+    "Unsupported / undefined": 6,
+    "Unsupported / witness": 169,
+    "Violated / counterexample": 2497,
+    "Violated / holds": 1,
+    "Violated / holds (incomplete)": 8,
+    "Violated / none": 131
+  },
+  "limitations": {
+    "L-binding / undefined": 6,
+    "L-bound / holds": 1,
+    "L-bound / no_witness": 52,
+    "L-bound / no_witness (incomplete)": 26,
+    "L-bound / none": 16,
+    "L-bound / witness": 167,
+    "L-conflict / holds": 18,
+    "L-conflict / holds (incomplete)": 20,
+    "L-conflict / no_start": 22,
+    "L-conflict / none": 1,
+    "L-conflict / witness": 2,
+    "L-induction / holds": 44,
+    "L-induction / holds (incomplete)": 21,
+    "L-induction / none": 2
+  },
+  "findings": {
+    "critical: satisfied-on-empty": 31,
+    "high: conflicted-feasible": 1,
+    "low: oracle-dies": 42,
+    "low: violated-unconfirmed": 1,
+    "medium: pd-timeout": 14
+  },
+  "finding_seeds": {
+    "critical: satisfied-on-empty": [
+      1012,
+      1014,
+      1114,
+      1132,
+      1142,
+      1186,
+      1189,
+      1268,
+      1393,
+      1524,
+      1543,
+      1587,
+      1615,
+      1720,
+      1867,
+      1880,
+      1904,
+      1939,
+      1956,
+      2018,
+      2021,
+      2026,
+      2043,
+      2165,
+      2192,
+      2225,
+      2235,
+      2352,
+      2360,
+      2442,
+      2469
+    ],
+    "high: conflicted-feasible": [
+      1866
+    ],
+    "low: oracle-dies": [
+      1002,
+      1006,
+      1033,
+      1100,
+      1164,
+      1169,
+      1176,
+      1195,
+      1202,
+      1302,
+      1317,
+      1322,
+      1343,
+      1396,
+      1399,
+      1420,
+      1439,
+      1464,
+      1484,
+      1503,
+      1662,
+      1771,
+      1780,
+      1804,
+      1907,
+      1912,
+      2024,
+      2028,
+      2036,
+      2053,
+      2070,
+      2075,
+      2076,
+      2194,
+      2259,
+      2284,
+      2389,
+      2393,
+      2402,
+      2405
+    ],
+    "low: violated-unconfirmed": [
+      2441
+    ],
+    "medium: pd-timeout": [
+      1054,
+      1066,
+      1223,
+      1241,
+      1386,
+      1724,
+      2093,
+      2168,
+      2251,
+      2327,
+      2412,
+      2417,
+      2439,
+      2477
+    ]
+  },
+  "slowest": [
+    {
+      "seed": 2417,
+      "pd_ms": 30042
+    },
+    {
+      "seed": 2412,
+      "pd_ms": 30035
+    },
+    {
+      "seed": 2439,
+      "pd_ms": 30027
+    },
+    {
+      "seed": 2168,
+      "pd_ms": 30024
+    },
+    {
+      "seed": 2251,
+      "pd_ms": 30022
+    },
+    {
+      "seed": 2327,
+      "pd_ms": 30021
+    },
+    {
+      "seed": 1066,
+      "pd_ms": 30014
+    },
+    {
+      "seed": 1241,
+      "pd_ms": 30011
+    }
+  ]
+}

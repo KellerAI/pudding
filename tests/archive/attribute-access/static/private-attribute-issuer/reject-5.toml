@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "private"
+note = "D12, Q17a/D28: only the directly declaring entity or model may grant access to a private attribute. Rejected side."

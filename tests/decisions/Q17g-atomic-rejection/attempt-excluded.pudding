@@ -1,0 +1,17 @@
+entity Job:
+    pass
+
+private effect Mail(j: Job):
+    permits Mailer.send generates self
+
+entity Gate:
+    action check():
+        rejects if true
+
+entity Mailer:
+    action send(j: Job, g: Gate):
+        never generates Mail
+        invokes fallible g.check()
+
+requires undelivered := never (for some Job(j): generated Mail(j))
+requires unattempted := for all event e of Mail(j): false

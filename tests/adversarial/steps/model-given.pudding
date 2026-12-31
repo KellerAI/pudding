@@ -1,0 +1,7 @@
+entity P:
+    closes action *
+model M:
+    attribute ~lead(p: P) := opaque "Lead"
+    ensures ~u := (for some unique P(p): ~lead(p)) if some P
+    given ~boss: some unique P(p) where ~lead(p)
+    requires ~g := ~lead(~boss)

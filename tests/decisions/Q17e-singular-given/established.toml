@@ -1,0 +1,11 @@
+exit = 0
+goals = 2
+note = "Q17e/D32: with exactly one owner guaranteed, the binding is established and the dependent goal follows."
+
+[[claim]]
+id = "Job.owner#given"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Job.ownerActive"
+verdict = "Satisfied"

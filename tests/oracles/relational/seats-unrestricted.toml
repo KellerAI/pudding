@@ -1,0 +1,6 @@
+exit = 1
+note = "pudding_states.coordination: \"two local claims conflict on merge\" (sat); \"unrestricted issuers can double-book\" (sat). Two locally safe replicas can book one seat for different passengers."
+
+[[claim]]
+id = "Seat.single"
+verdict = "Violated"

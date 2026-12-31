@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "spec, Structural time checking: method, effect, parameter and binding names carry no marker. Well-formed side."

@@ -1,0 +1,42 @@
+{
+  "cases": 457,
+  "runs": 8462,
+  "seconds": 194,
+  "applied": {
+    "fmt": 360,
+    "rename": 360,
+    "reorder": 360,
+    "scope": 457,
+    "seed": 1371,
+    "split": 360,
+    "steps": 457,
+    "unlisted-writer": 84,
+    "unrelated-attribute": 160,
+    "unrelated-entity": 341,
+    "unrelated-method": 160,
+    "without": 512
+  },
+  "skipped": {
+    "fmt": 97,
+    "rename": 97,
+    "reorder": 97,
+    "split": 97,
+    "unlisted-writer": 97,
+    "unrelated-attribute": 297,
+    "unrelated-entity": 116,
+    "unrelated-method": 297
+  },
+  "kinds": {
+    "medium: without-no-report": 1
+  },
+  "findings": [
+    {
+      "case": "tests/decisions/Q17e-singular-given/established",
+      "change": "--without Job.owner#given",
+      "severity": "medium",
+      "kind": "without-no-report",
+      "claim": "",
+      "detail": "pd: `Job.owner#given` is a goal, so nothing rests on it as a premise"
+    }
+  ]
+}

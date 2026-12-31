@@ -1,0 +1,11 @@
+exit = 1
+flags = ["--scope", "4"]
+note = "Among more objects the first stuck input that is found is one that no history reaches. T2.m7 is Conflicted all the same, as with --scope 3."
+
+[[claim]]
+id = "T2.m7"
+verdict = "Conflicted"
+
+[[claim]]
+id = "T2.m9"
+verdict = "Conflicted"

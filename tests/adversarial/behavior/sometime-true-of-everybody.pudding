@@ -1,0 +1,7 @@
+entity T1:
+    pass
+requires ~c16 := for all T1(x15): (reachable (x15 = x15))
+# Control: nobody promises that a descendant ever gets there.
+entity T2:
+    attribute ~p(self) := opaque "P"
+requires ~other := for all T2(x): (reachable x.~p())

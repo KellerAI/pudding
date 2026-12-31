@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "private"
+note = "spec, Access and authority: the private declaration controls admission to itself. Rejected side."

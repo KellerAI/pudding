@@ -1,0 +1,7 @@
+entity Door:
+    attribute ~open(self) := opaque "Door is open"
+
+    action toggle():
+        rejects if true
+        ensures self.~open()
+        ensures !self.~open()

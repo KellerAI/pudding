@@ -1,0 +1,22 @@
+# A later call of one operation may use what an earlier one introduced: its receiver has to be there when the
+# call begins, not when the operation began.
+entity Job:
+    attribute ~done(self) := opaque "The job has been carried out."
+
+    # Violated: open a job and finish it before anybody sees it.
+    requires ~seenOpen := !self.~done() if new(self)
+    # What a commit shows of a job that was there before.
+    requires ~staysDone := self.~done() if old(self.~done())
+
+    closes action *
+    action finish():
+        changes only self.~done()
+        ensures self.~done()
+
+entity Desk:
+    closes action *
+    static action open() returns Job:
+        changes only new(result)
+        ensures new(result) and !result.~done()
+
+blocks (* except Desk.open) creates Job

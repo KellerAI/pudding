@@ -1,0 +1,6 @@
+exit = 1
+note = "Who may call the private action: nobody outside, and actions of Server. Operator is a modeled caller and never the environment."
+
+[[claim]]
+id = "Operator.cut"
+verdict = "Conflicted"

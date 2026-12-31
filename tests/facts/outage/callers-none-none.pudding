@@ -1,0 +1,16 @@
+entity Server:
+    attribute ~online(self) := opaque "Serving traffic"
+
+    private action powerLoss():
+        accepts if true
+        changes only self.~online()
+        ensures !self.~online()
+
+    action trip():
+        accepts if true
+        invokes self.powerLoss()
+
+entity Operator:
+    action cut(s: Server):
+        accepts if true
+        invokes s.powerLoss()

@@ -1,0 +1,14 @@
+exit = 0
+note = "Nothing changes what the definition mentions. check_change_sources, inspection alone."
+
+[[claim]]
+id = "Server.keptEnabled"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Server.kept"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Server.noRecovery"
+verdict = "Satisfied"

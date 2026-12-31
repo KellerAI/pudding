@@ -1,0 +1,3 @@
+exit = 2
+note = "Models are not extended."
+error_contains = "only a concrete entity can be `final`"

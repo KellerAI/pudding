@@ -1,0 +1,9 @@
+entity Peer:
+    action receive():
+        changes nothing
+
+entity Worker:
+    action beat(b: Peer):
+        pass
+
+    attribute silent(self, b: Peer) := !(self.beat(b) invokes b.receive())

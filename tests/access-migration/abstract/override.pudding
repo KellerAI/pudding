@@ -1,0 +1,10 @@
+abstract entity Task:
+    attribute ~secret(self) := opaque "Secret"
+    guarded action reveal():
+        accepts if true
+        ensures self.~secret()
+    abstract action run():
+        accepts if true
+        invokes self.reveal()
+        ensures self.~secret()
+    closes action *

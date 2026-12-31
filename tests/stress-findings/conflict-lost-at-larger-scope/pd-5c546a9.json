@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "command": "check",
+  "source": {
+    "entry": "model.pudding",
+    "root": null,
+    "claim": null,
+    "files": [
+      {
+        "path": "model.pudding",
+        "sha256": "6e8bdf54a55ba7048970d85144b6c98b6f70191835abb5e14f36c72e20e89ace"
+      }
+    ],
+    "selections": [],
+    "observations": null,
+    "without": [],
+    "open_inventories": false
+  },
+  "diagnostics": [],
+  "checks": {
+    "link": {
+      "status": "passed",
+      "detail": null
+    },
+    "consistency": {
+      "status": "passed",
+      "detail": "a start exists, for example with t11, t21"
+    },
+    "feasibility": {
+      "status": "failed",
+      "detail": "no legal result for some input of T2.m9; T2.m7: nothing it may do meets all promises and constraints for one input, but no history was found that leads to it: self = unknownT21 (L-induction)"
+    },
+    "dependencies": null,
+    "goals": 1,
+    "stuck": [],
+    "no_success": [],
+    "not_applicable": []
+  },
+  "claims": [
+    {
+      "id": "c15",
+      "kind": "goal",
+      "verdict": "Satisfied",
+      "statement": "requires for some T1(x14): x14 = x14",
+      "judgments": [
+        {
+          "name": "base",
+          "status": "passed",
+          "detail": "every admitted start satisfies it"
+        },
+        {
+          "name": "steps",
+          "status": "passed",
+          "detail": "every step keeps it"
+        }
+      ],
+      "supports": [
+        "c16"
+      ],
+      "assumptions_relied_on": [],
+      "unestablished": [],
+      "vacuity": null,
+      "limitation": null,
+      "counterexample": null,
+      "span": {
+        "file": "model.pudding",
+        "line": 30,
+        "column": 1,
+        "end_line": 30,
+        "end_column": 47
+      },
+      "open_inventories": null
+    },
+    {
+      "id": "c16",
+      "kind": "constraint",
+      "verdict": null,
+      "statement": "ensures (some T1) if first",
+      "judgments": [],
+      "supports": [],
+      "assumptions_relied_on": [],
+      "unestablished": [],
+      "vacuity": null,
+      "limitation": null,
+      "counterexample": null,
+      "span": {
+        "file": "model.pudding",
+        "line": 31,
+        "column": 1,
+        "end_line": 31,
+        "end_column": 33
+      },
+      "open_inventories": null
+    },
+    {
+      "id": "T0.c10",
+      "kind": "constraint",
+      "verdict": null,
+      "statement": "ensures !self.~p1() if first or new(self)",
+      "judgments": [],
+      "supports": [],
+      "assumptions_relied_on": [],
+      "unestablished": [],
+      "vacuity": null,
+      "limitation": null,
+      "counterexample": null,
+      "span": {
+        "file": "model.pudding",
+        "line": 6,
+        "column": 5,
+        "end_line": 6,
+        "end_column": 56
+      },
+      "open_inventories": null
+    },
+    {
+      "id": "T1.c12",
+      "kind": "constraint",
+      "verdict": null,
+      "statement": "ensures (for some unique T2(x11): !x11.~p3()) and self = self",
+      "judgments": [],
+      "supports": [],
+      "assumptions_relied_on": [],
+      "unestablished": [],
+      "vacuity": null,
+      "limitation": null,
+      "counterexample": null,
+      "span": {
+        "file": "model.pudding",
+        "line": 13,
+        "column": 5,
+        "end_line": 13,
+        "end_column": 76
+      },
+      "open_inventories": null
+    },
+    {
+      "id": "T2.c13",
+      "kind": "constraint",
+      "verdict": null,
+      "statement": "ensures !self.~p3() if first",
+      "judgments": [],
+      "supports": [],
+      "assumptions_relied_on": [],
+      "unestablished": [],
+      "vacuity": null,
+      "limitation": null,
+      "counterexample": null,
+      "span": {
+        "file": "model.pudding",
+        "line": 21,
+        "column": 5,
+        "end_line": 21,
+        "end_column": 41
+      },
+      "open_inventories": null
+    },
+    {
+      "id": "T2.m9",
+      "kind": "method",
+      "verdict": "Conflicted",
+      "statement": "T2.m9 can finish for every input it accepts",
+      "judgments": [
+        {
+          "name": "feasible",
+          "status": "failed",
+          "detail": "nothing it may do meets all promises and constraints, with up to 3 objects per type before; such an input comes about at a start"
+        },
+        {
+          "name": "stuck input",
+          "status": "inconclusive",
+          "detail": "self = unknownT21, a8 = unknownT11; before: unknownT11, unknownT21, with nothing true; it accepts this input and cannot finish"
+        }
+      ],
+      "supports": [],
+      "assumptions_relied_on": [],
+      "unestablished": [],
+      "vacuity": null,
+      "limitation": null,
+      "counterexample": null,
+      "span": {
+        "file": "model.pudding",
+        "line": 27,
+        "column": 12,
+        "end_line": 27,
+        "end_column": 14
+      },
+      "open_inventories": null
+    }
+  ],
+  "assumptions": [],
+  "inventories": [],
+  "evidence": {
+    "items": [],
+    "gaps": [
+      {
+        "id": "c15",
+        "required": false,
+        "detail": "rests on c16 without evidence"
+      },
+      {
+        "id": "c16",
+        "required": false,
+        "detail": "no evidence supplied"
+      },
+      {
+        "id": "T0.c10",
+        "required": false,
+        "detail": "no evidence supplied"
+      },
+      {
+        "id": "T1.c12",
+        "required": false,
+        "detail": "no evidence supplied"
+      },
+      {
+        "id": "T2.c13",
+        "required": false,
+        "detail": "no evidence supplied"
+      },
+      {
+        "id": "T0.m5#generates[1]",
+        "required": false,
+        "detail": "no evidence supplied"
+      },
+      {
+        "id": "T1.m6#changes[1]",
+        "required": false,
+        "detail": "no evidence supplied"
+      },
+      {
+        "id": "T2.m7#ensures[1]",
+        "required": false,
+        "detail": "no evidence supplied"
+      },
+      {
+        "id": "T2.m7#changes[1]",
+        "required": false,
+        "detail": "no evidence supplied"
+      },
+      {
+        "id": "T2.m9#ensures[1]",
+        "required": false,
+        "detail": "no evidence supplied"
+      },
+      {
+        "id": "T2.m9#changes[1]",
+        "required": false,
+        "detail": "no evidence supplied"
+      },
+      {
+        "id": "root#closed[1]",
+        "required": false,
+        "detail": "no receipt for this inventory"
+      },
+      {
+        "id": "T0#closed[1]",
+        "required": false,
+        "detail": "no receipt for this inventory"
+      },
+      {
+        "id": "T2#closed[1]",
+        "required": false,
+        "detail": "no receipt for this inventory"
+      },
+      {
+        "id": "T1#closes-methods",
+        "required": false,
+        "detail": "no receipt for this inventory"
+      }
+    ],
+    "receipts": [
+      {
+        "id": "c15",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "c16",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T0.c10",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T1.c12",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T2.c13",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T0.m5#generates[1]",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T1.m6#changes[1]",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T2.m7#ensures[1]",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T2.m7#changes[1]",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T2.m9#ensures[1]",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T2.m9#changes[1]",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "root#closed[1]",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T0#closed[1]",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T2#closed[1]",
+        "status": "missing",
+        "detail": "no check is attached"
+      },
+      {
+        "id": "T1#closes-methods",
+        "status": "missing",
+        "detail": "no check is attached"
+      }
+    ]
+  },
+  "solver": {
+    "name": "z3",
+    "version": "4.13.3 - 64 bit",
+    "seed": null,
+    "scope": 4,
+    "depth": null,
+    "steps": null,
+    "timeout_ms": 10000
+  },
+  "acceptance": {
+    "accepted": false,
+    "mode": {
+      "no_assumptions": false,
+      "require_evidence": false,
+      "offline": false
+    },
+    "reasons": [
+      "feasibility failed",
+      "T2.m9 is Conflicted"
+    ]
+  },
+  "exit": 1
+}

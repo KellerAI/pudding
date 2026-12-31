@@ -1,0 +1,7 @@
+entry = "recursion-writes-pinned-second.pudding"
+exit = 1
+note = "The inventory lists fire alone as a source of hit. The nested call reaches it."
+
+[[claim]]
+id = "Tool.g"
+verdict = "Violated"

@@ -1,0 +1,18 @@
+# D56.8. `permits self invokes self.shut` ties an instance method to its own receiver,
+# while a static method, which has no receiver, gets every instance.
+#: ask Heir.walk | invokes | Door.shut = when
+#: ask Heir.sweep | invokes | Door.shut = always
+# Reviewed: confirmed, answer 10.
+#: ask stage=4 Heir.walk | invokes | Heir.shut = when
+#: ask stage=4 Heir.walk | invokes | Door.shut = when
+#: ask stage=4 Heir.sweep | invokes | Door.shut = always
+entity Door:
+    permits self invokes self.shut
+    private action shut():
+        pass
+
+entity Heir(Door):
+    action walk():
+        pass
+    static action sweep():
+        pass

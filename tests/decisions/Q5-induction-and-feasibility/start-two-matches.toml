@@ -1,0 +1,9 @@
+entry = "open-start.pudding"
+flags = ["--start", "two-matches.json"]
+exit = 1
+stuck = ["Dispatch.submit"]
+note = "Q5 with Q9: a supplied start with two matches violates the goal at depth zero and leaves submit stuck."
+
+[[claim]]
+id = "Request.atMostOne"
+verdict = "Violated"

@@ -1,0 +1,18 @@
+exit = 1
+note = "A8: boundaries where the fixed participants are live. The start without objects was read as a boundary of everybody that the formula does not mention, so the Kept goals were Satisfied and the Lamp goals Violated. Found by the differential run, seed 201221."
+
+[[claim]]
+id = "Kept.reached"
+verdict = "Unsupported"
+
+[[claim]]
+id = "Kept.reachedToo"
+verdict = "Unsupported"
+
+[[claim]]
+id = "Lamp.lit"
+verdict = "Unsupported"
+
+[[claim]]
+id = "Lamp.litToo"
+verdict = "Unsupported"

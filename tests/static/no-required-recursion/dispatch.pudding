@@ -1,0 +1,13 @@
+abstract entity Handler:
+    abstract action handle()
+
+entity Plain(Handler):
+    override action handle():
+        changes nothing
+
+entity Router(Handler):
+    override action handle():
+        invokes self.route(self)
+
+    action route(next: Handler):
+        invokes next.handle()

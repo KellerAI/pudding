@@ -1,0 +1,28 @@
+# The gate of an override. Read lexically, Latch's unlock belongs to Latch: Door's own methods are
+# refused when the door is a latch, and Door's grant to Robot stops there without a warning.
+#: ask Door.service | invokes | Door.unlock = always
+#: ask Door.service | invokes | Latch.unlock = never
+#: ask Robot.go | invokes | Door.unlock = always
+#: ask Robot.go | invokes | Latch.unlock = never
+#: ask override_gate=slot Door.service | invokes | Latch.unlock = always
+#: ask override_gate=slot Robot.go | invokes | Latch.unlock = always
+#: rules
+# Reviewed: both stay denied, answer 7, and W3001 lists the override, answer 6.
+#: ask stage=4 Door.service | invokes | Latch.unlock = never
+#: ask stage=4 Robot.go | invokes | Latch.unlock = never
+#: ask stage=4 Robot.go | invokes | Door.unlock = always
+#: rules stage=4 Door#permits[1] W3001
+entity Door:
+    permits Robot invokes self.unlock
+    private action unlock():
+        pass
+    action service():
+        invokes self.unlock()
+
+entity Latch(Door):
+    private override action unlock():
+        pass
+
+entity Robot:
+    action go():
+        pass

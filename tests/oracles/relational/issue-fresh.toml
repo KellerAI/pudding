@@ -1,0 +1,6 @@
+exit = 0
+note = "pudding_states.postconditions: \"fresh result rules out cache\" (unsat). A promised fresh result is never an old job."
+
+[[claim]]
+id = "Desk.issue#requires[1]"
+verdict = "Satisfied"

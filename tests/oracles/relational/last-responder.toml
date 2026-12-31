@@ -1,0 +1,6 @@
+exit = 1
+note = "pudding_states.coordination: \"last responder disappears\" (sat). Each replica still sees one responder. After merging both removals nobody is on call."
+
+[[claim]]
+id = "Roster.covered"
+verdict = "Violated"

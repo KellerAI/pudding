@@ -1,0 +1,4 @@
+entry = "unrelated.pudding"
+exit = 2
+error_contains = "E3001"
+note = "D46: an unrelated issuer is an error, wildcard or not."

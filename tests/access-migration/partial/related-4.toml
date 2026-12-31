@@ -1,0 +1,7 @@
+entry = "related.pudding"
+exit = 1
+note = "D46: W3001 names what stays shut; the rest is open."
+
+[[claim]]
+id = "Reader.secret"
+verdict = "Conflicted"

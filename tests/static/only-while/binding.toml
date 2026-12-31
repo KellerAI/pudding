@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "a clause of its own"
+note = "D54: a bound binds nothing."

@@ -1,0 +1,4 @@
+entity Job:
+    attribute done(self) := opaque "Done"
+
+requires ~allDone := for all self: self.done()

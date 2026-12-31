@@ -1,0 +1,8 @@
+# D61, group C. Only an undeclared method of Worker could free the worker for Planner.assign.
+entity Worker:
+    attribute ~busy(self) := opaque "Controlled by the worker"
+
+entity Planner:
+    action assign(w: Worker):
+        accepts if true
+        ensures !w.~busy()

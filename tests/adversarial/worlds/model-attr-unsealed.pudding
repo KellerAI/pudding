@@ -1,0 +1,4 @@
+model Ops:
+    attribute ~bad() := opaque "Bad"
+    ensures ~s := !~bad() if first
+    requires ~g := !~bad()

@@ -1,0 +1,23 @@
+entity File:
+    attribute protected(self) := opaque "Secrets, credentials, production config"
+
+# Writing a file is an effect. Only the editor tool may cause it.
+private effect Write(f: File):
+    permits Editor.write generates self
+
+entity Editor:
+    action write(f: File):
+        rejects if f.protected()         # the tool refuses protected files
+            # A test shows that the real editor, editor.py, refuses them too.
+            :: evidence shell("python3", "-m", "unittest", "test_editor.TestEditor.test_refuses_protected")
+        generates only Write(f)
+            # Another shows that it writes nothing but the file it was given.
+            :: evidence shell("python3", "-m", "unittest", "test_editor.TestEditor.test_writes_only_its_target")
+
+entity Agent:
+    action run(f: File, tool: Editor):
+        generates only Write(f)          # whatever it does, it writes only through tools
+
+# The goal: no protected file is ever written, whatever the agent tries.
+requires noProtectedWrites :=
+    never (for some File(f): f.protected() and generated Write(f))

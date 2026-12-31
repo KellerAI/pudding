@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "effect"
+note = "spec, Context and disambiguation: effect patterns must name effect families. Rejected side."

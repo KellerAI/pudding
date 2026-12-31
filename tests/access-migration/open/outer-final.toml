@@ -1,0 +1,6 @@
+exit = 0
+note = "D94 with final: nobody outside can begin anything. The report says that no operation is usable."
+
+[[claim]]
+id = "frozenStays"
+verdict = "Satisfied"

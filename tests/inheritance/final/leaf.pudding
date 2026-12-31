@@ -1,0 +1,8 @@
+entity Base:
+    pass
+
+private final entity Leaf(Base):
+    pass
+
+entity Sibling(Base):
+    pass

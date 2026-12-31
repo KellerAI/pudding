@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "~"
+note = "spec, Structural time checking row 1: a literal carries no marker. Rejected side."

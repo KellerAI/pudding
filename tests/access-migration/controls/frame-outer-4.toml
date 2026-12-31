@@ -1,0 +1,11 @@
+entry = "frame-outer.pudding"
+exit = 1
+note = "Group B: the private helper is closed to B. A.g holds, since nobody else can run risky."
+
+[[claim]]
+id = "A.g"
+verdict = "Satisfied"
+
+[[claim]]
+id = "B.safe"
+verdict = "Conflicted"

@@ -1,0 +1,21 @@
+# That actions can be combined does not mean that they are: every single one is still a step.
+entity Server:
+    attribute ~primary(self) := opaque "This server is the primary."
+    attribute ~draining(self) := opaque "This server is draining."
+
+    ensures ~fresh := (!self.~primary() and !self.~draining()) if (first or new(self))
+
+    requires promotedFirst := reachable (self.~primary() and !self.~draining())
+    requires drainedFirst := reachable (!self.~primary() and self.~draining())
+
+    closes action *
+    action promote():
+        accepts if true
+        changes only self.~primary()
+        ensures self.~primary()
+    action drain():
+        accepts if true
+        changes only self.~draining()
+        ensures self.~draining()
+
+closes entity *(Server)

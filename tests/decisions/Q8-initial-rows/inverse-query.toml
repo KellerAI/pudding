@@ -1,0 +1,10 @@
+exit = 1
+note = "Q8/D20: the new job's own rows are unknown, so an inverse query over jobs assigned to an existing worker can grow under the same frame. No old job changes hands."
+
+[[claim]]
+id = "Office.open#requires[1]"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Office.open#requires[2]"
+verdict = "Violated"

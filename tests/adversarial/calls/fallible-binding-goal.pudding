@@ -1,0 +1,23 @@
+closed enum R: Good, Bad
+entity S:
+    attribute ~up(self) := opaque "Up"
+    closed action *:
+        action ask() returns R:
+            accepts if self.~up()
+            rejects if !self.~up()
+            changes nothing
+            returns some r: R where r = R.Good
+        action ask2() returns R:
+            accepts if true
+            changes nothing
+            returns some r: R where r = R.Bad
+entity C:
+    closed action *:
+        action go(s: S) returns R:
+            changes nothing
+            binds r: invokes fallible s.ask() otherwise s.ask2()
+            ensures result = r
+            requires (result = R.Good) = s.~up()
+            requires result = R.Good
+closes entity *(S)
+closes entity *(C)

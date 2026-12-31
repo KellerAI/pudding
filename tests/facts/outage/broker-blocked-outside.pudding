@@ -1,0 +1,16 @@
+entity Server:
+    attribute ~online(self) := opaque "Serving traffic"
+
+    closes action *
+    blocks environment invokes Server.*
+
+    action powerLoss():
+        changes only self.~online()
+
+    requires ~kept := self.~online() if old(self.~online())
+
+entity Broker:
+    closes action *
+
+    action look(s: Server):
+        changes nothing

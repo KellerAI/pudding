@@ -1,0 +1,5 @@
+abstract model Store:
+    abstract attribute ~saved()
+    abstract action save():
+        accepts if true
+        ensures ~saved()

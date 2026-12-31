@@ -1,0 +1,12 @@
+stage = 4
+entry = "safe.pudding"
+exit = 1
+note = "Decision 3: a grant for one method does not reach the view that it asks."
+
+[[claim]]
+id = "Room.direct"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Room.check"
+verdict = "Conflicted"

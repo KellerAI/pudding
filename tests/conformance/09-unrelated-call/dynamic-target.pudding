@@ -1,0 +1,15 @@
+entity Auth:
+    action check():
+        accepts if true
+        changes nothing
+
+    action reset():
+        accepts if true
+        changes nothing
+
+entity Portal:
+    action submit(auth: Auth, other: Auth):
+        accepts if true
+        invokes auth.check()
+        invokes other.reset()
+        invokes only auth.check() among auth.*

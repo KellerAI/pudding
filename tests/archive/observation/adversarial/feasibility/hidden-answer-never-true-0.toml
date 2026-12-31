@@ -1,0 +1,4 @@
+stage = 0
+entry = "hidden-answer-never-true.pudding"
+exit = 1
+note = "Before D43 and D61. Two inputs that differ only in p1 need different answers, but one of the two never comes about. Unsupported, not Conflicted."

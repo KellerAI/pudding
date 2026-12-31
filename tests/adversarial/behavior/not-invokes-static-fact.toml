@@ -1,0 +1,6 @@
+exit = 1
+note = "If Clerk.allowed() is false work has no success, so none lacks the call."
+
+[[claim]]
+id = "Clerk.skips"
+verdict = "Unsupported"

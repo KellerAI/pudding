@@ -1,0 +1,14 @@
+exit = 1
+note = "A sealed server goes offline because the grid does. Its own fact stays, and the outage alone restores nothing. check_change_sources, inspection or explicit outage."
+
+[[claim]]
+id = "Server.keptEnabled"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Server.kept"
+verdict = "Violated"
+
+[[claim]]
+id = "Server.noRecovery"
+verdict = "Satisfied"

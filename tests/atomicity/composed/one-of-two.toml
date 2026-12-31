@@ -1,0 +1,6 @@
+exit = 0
+note = "D57: only one of the two actions can be called from outside, so there is nothing to combine it with."
+
+[[claim]]
+id = "Server.oneAtATime"
+verdict = "Satisfied"

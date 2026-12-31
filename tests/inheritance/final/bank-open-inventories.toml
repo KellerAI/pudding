@@ -1,0 +1,8 @@
+entry = "bank.pudding"
+flags = ["--open-inventories"]
+exit = 0
+note = "Finality lists nothing, so that flag leaves it alone."
+
+[[claim]]
+id = "Bank.Account.stays"
+verdict = "Satisfied"

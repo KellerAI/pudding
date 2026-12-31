@@ -1,0 +1,3 @@
+flags = ["--syntax-only"]
+exit = 0
+note = "D53: available at the successful return of an action, also through a definition."

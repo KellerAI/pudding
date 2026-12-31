@@ -1,0 +1,4 @@
+entry = "dispatch.pudding"
+flags = ["--world", "wrong-type.json"]
+exit = 3
+note = "D86: an entry under Job is an exact Job, so no relation of BatchJob mentions it."

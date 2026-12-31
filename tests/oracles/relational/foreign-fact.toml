@@ -1,0 +1,6 @@
+exit = 1
+note = "pudding_states.representation: \"cannot ensure a fact controlled by another actor\" (unsat). The oracle knows no unlisted method of Worker; D43 lets one clear the private flag, so the promise is undecided. access-migration/help/foreign-sealed has none and stays Conflicted."
+
+[[claim]]
+id = "Planner.foo"
+verdict = "Unsupported"

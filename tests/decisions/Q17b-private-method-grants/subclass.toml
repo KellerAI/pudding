@@ -1,0 +1,3 @@
+exit = 2
+error_contains = "private"
+note = "Q17b/D29: a subclass cannot issue the grant."

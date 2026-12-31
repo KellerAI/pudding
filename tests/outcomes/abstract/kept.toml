@@ -1,0 +1,6 @@
+exit = 0
+note = "Derived by hand from the decisions, before any run. D83: the frame keeps the input of the view, whether or not anybody owes a success."
+
+[[claim]]
+id = "Door.stays"
+verdict = "Satisfied"

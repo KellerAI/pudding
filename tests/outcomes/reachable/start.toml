@@ -1,0 +1,6 @@
+exit = 0
+note = "Derived by hand from the decisions, before any run. D77: the start is part of every history, and no step is needed. check_reachability.py: closed in closure(closed, [])."
+
+[[claim]]
+id = "Lamp.lit"
+verdict = "Satisfied"

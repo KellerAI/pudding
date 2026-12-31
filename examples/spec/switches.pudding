@@ -1,0 +1,14 @@
+model Operations:
+    private attribute ~paused() := opaque "Fleet pause"
+
+    permits:
+        self.maintenance writes self.~paused()
+        self.schedule reads self.~paused()
+
+    method maintenance():
+        changes only self.~paused()
+        ensures ~paused()
+
+    method schedule():
+        rejects if ~paused()
+        changes nothing

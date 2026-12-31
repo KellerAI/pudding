@@ -1,0 +1,13 @@
+entity P:
+    closes action *
+entity A:
+    attribute ~own(self, p: P) := opaque "Owner"
+    ensures ~u := for some unique P(p): self.~own(p)
+    given ~owner: some unique P(p) where self.~own(p)
+    closed action *:
+        action take(p: P):
+            changes only self.~own(*)
+            ensures self.~own(p)
+            requires self.~owner = p
+closes entity *(A)
+closes entity *(P)

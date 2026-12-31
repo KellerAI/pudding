@@ -1,0 +1,6 @@
+entity T0:
+    private attribute ~p1(self) := opaque "Observed"
+    ensures ~c8 := !self.~p1() if first
+    action m2():
+        ensures !self.~p1()
+blocks * creates T0

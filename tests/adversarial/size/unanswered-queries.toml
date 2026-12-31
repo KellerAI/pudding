@@ -1,0 +1,7 @@
+exit = 1
+flags = ["--timeout", "2000"]
+note = "Dozens of queries about steps that Z3 does not answer. Each took its whole limit, two minutes with the default. Now they share the time of one --timeout, and the counterexample is found as before."
+
+[[claim]]
+id = "T1.c12"
+verdict = "Violated"

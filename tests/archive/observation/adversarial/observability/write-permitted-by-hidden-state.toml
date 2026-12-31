@@ -1,0 +1,2 @@
+exit = 1
+note = "As write-permitted-by-shown-state, but the clerk is blocked from reading either state. It is stuck, as pudding-ref shows. The tool is inconclusive (L-bound): before it reports a conflict it allows every write that the policies permit under some condition, and does not ask whether the condition holds. Never passed."

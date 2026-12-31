@@ -1,0 +1,9 @@
+model Office:
+    attribute ~paused() := opaque "Paused"
+    closed * changes self.~paused():
+        self.pause changes self.~paused()
+
+    action pause():
+        changes only self.~paused()
+        ensures ~paused()
+        ensures self.~paused()

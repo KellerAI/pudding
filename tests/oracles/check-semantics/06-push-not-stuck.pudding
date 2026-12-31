@@ -1,0 +1,18 @@
+entity Queue:
+    attribute ~empty(self) := opaque "No elements"
+    attribute ~full(self) := opaque "No room"
+
+    ensures ~start := (self.~empty() and !self.~full()) if first
+    requires ~consistent := !(self.~empty() and self.~full())
+
+    closed * changes Queue.~empty():
+        Queue.push changes Queue.~empty()
+    closed * changes Queue.~full():
+        Queue.push changes Queue.~full()
+
+    action push():
+        rejects if self.~full()
+        changes only self.~empty(), self.~full()
+        ensures !self.~empty()
+
+blocks * creates Queue

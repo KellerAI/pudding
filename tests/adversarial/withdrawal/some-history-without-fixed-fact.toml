@@ -1,0 +1,7 @@
+exit = 1
+entry = "some-history.pudding"
+flags = ["--without", "Lamp.light"]
+
+[[claim]]
+id = "Lamp.can_light"
+verdict = "Unsupported"

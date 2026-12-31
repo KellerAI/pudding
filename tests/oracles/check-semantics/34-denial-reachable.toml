@@ -1,0 +1,10 @@
+exit = 1
+note = "check_semantics.py, query \"denial is reachable\" (sat). Expressed as a goal that check always allows; the countermodel is a denial."
+
+[[claim]]
+id = "Authorizer.check#requires[1]"
+verdict = "Violated"
+
+[[claim]]
+id = "Viewer.display#requires[1]"
+verdict = "Satisfied"

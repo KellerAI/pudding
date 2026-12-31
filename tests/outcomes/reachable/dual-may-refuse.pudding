@@ -1,0 +1,10 @@
+entity Lamp:
+    attribute ~on(self) := opaque "On"
+    ensures ~dark := !self.~on() if (first or new(self))
+    requires lit := !(always !self.~on())
+
+    action switch():
+        changes only self.~on()
+        ensures self.~on()
+
+closes entity *(Lamp)

@@ -1,0 +1,6 @@
+exit = 1
+note = "D96: a lost key would have to be introduced."
+
+[[claim]]
+id = "Desk.issue"
+verdict = "Conflicted"

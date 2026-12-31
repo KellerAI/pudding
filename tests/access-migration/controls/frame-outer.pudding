@@ -1,0 +1,18 @@
+# Group B. As adversarial/steps/frame-only-on-outer, with the caller of the private helper in another entity.
+entity A:
+    attribute ~x(self) := opaque "X"
+    attribute ~y(self) := opaque "Y"
+    ensures ~s := !self.~x() if (first or new(self))
+    requires ~g := !self.~x()
+    closed action *:
+        private action risky():
+            accepts if true
+            changes only self.~y(), self.~x()
+entity B:
+    closed action *:
+        action safe(a: A):
+            accepts if true
+            changes only a.~y()
+            invokes a.risky()
+closes entity *(A)
+closes entity *(B)

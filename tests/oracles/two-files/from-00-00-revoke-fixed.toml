@@ -1,0 +1,8 @@
+entry = "step-revoke-fixed.pudding"
+flags = ["--start", "start-00-00.json"]
+exit = 0
+note = "check_semantics.evidence, two-file study: opened/approved per file = 00-00; only revoke (closing the writer) may happen. Covers 2 of the 66 transitions of the repaired model, 0 bad."
+
+[[claim]]
+id = "File.authorized"
+verdict = "Satisfied"

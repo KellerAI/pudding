@@ -1,0 +1,27 @@
+entity Parcel:
+    attribute ~archived(self) := opaque "Archived status"
+
+entity Depot:
+    method inspect(p: Parcel) returns Parcel:
+        changes nothing
+        rejects if p.~archived()
+        ensures result = p
+
+entity Archive:
+    method read(p: Parcel) returns Parcel:
+        changes nothing
+        rejects if !p.~archived()
+        ensures result = p
+
+entity Kiosk:
+    method quick(p: Parcel, d: Depot) returns Parcel:
+        changes nothing
+        binds item: invokes fallible d.inspect(p)
+        ensures result = item
+        requires result = p
+
+    method lookup(p: Parcel, d: Depot, a: Archive) returns Parcel:
+        changes nothing
+        binds item: invokes d.inspect(p) otherwise a.read(p)
+        ensures result = item
+        requires result = p

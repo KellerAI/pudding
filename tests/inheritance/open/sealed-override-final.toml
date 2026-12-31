@@ -1,0 +1,6 @@
+exit = 0
+note = "D94: a final Account has no heir that could override unlock, and outsiders do not get through the gate of Bank."
+
+[[claim]]
+id = "Bank.Account.stays"
+verdict = "Satisfied"

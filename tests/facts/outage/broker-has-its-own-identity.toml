@@ -1,0 +1,6 @@
+exit = 1
+note = "D76: the environment starts relay, and relay calls as Broker.relay. The grant to the environment is of no use to it."
+
+[[claim]]
+id = "Broker.relay"
+verdict = "Conflicted"

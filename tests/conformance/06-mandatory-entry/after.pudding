@@ -1,0 +1,14 @@
+entity Agent:
+    attribute ~flagged(self) := opaque "Active flag"
+
+    state ~Quarantined(self):
+        pass
+
+    attribute firstFlag(self) :=
+        for some step e of self.flag(): (!self.~Quarantined()) before e
+
+    action flag():
+        accepts if true
+        changes only self.~flagged(), self.~Quarantined()
+        ensures self.~flagged()
+        ensures enters(self.~Quarantined())

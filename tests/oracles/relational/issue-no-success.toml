@@ -1,0 +1,7 @@
+goals = 0
+exit = 1
+note = "pudding_states.postconditions: \"unavailable success yields no outcome, not implicit refusal\" (unsat). With no match and no birth allowed there is no legal result, and no refusal is invented."
+
+[[claim]]
+id = "Desk.issue"
+verdict = "Conflicted"

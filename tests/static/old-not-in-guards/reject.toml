@@ -1,0 +1,4 @@
+flags = ["--syntax-only"]
+exit = 2
+error_contains = "old"
+note = "spec, Methods and results: entry guards read the entry; old needs an actual pair. Rejected side."

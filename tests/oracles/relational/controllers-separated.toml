@@ -1,0 +1,6 @@
+exit = 0
+note = "pudding_states.approvals: \"separation on controllers\" (unsat). Separation stated on people closes the gap."
+
+[[claim]]
+id = "Change.separated"
+verdict = "Satisfied"

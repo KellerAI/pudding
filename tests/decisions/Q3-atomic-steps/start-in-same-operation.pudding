@@ -1,0 +1,27 @@
+entity Server:
+    attribute ~online(self) := opaque "Accepting traffic"
+
+    requires ~coldArrival := !self.~online() if new(self)
+
+    static action initialize() returns Server:
+        accepts if true
+        changes only new(result)
+        ensures new(result)
+        ensures !result.~online()
+
+    action start():
+        accepts if true
+        changes only self.~online()
+        ensures self.~online()
+
+    closes action *
+
+entity Operator:
+    action launch():
+        accepts if true
+        binds s: invokes Server.initialize()
+        invokes s.start()
+        ensures s.~online()
+        requires new(s) and s.~online()
+
+blocks (* except Server.initialize) creates Server

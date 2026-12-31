@@ -1,0 +1,21 @@
+# The gates of a target are those of its declaration. Bank.Safe inherits open from a type outside,
+# so nobody needs Bank's permission to open one of its safes. An override closes the hole.
+#: ask external actors | invokes | Bank.Safe.open = always
+#: ask external actors | invokes | Bank.Till.open = never
+#: ask external actors | creates | Bank.Safe = never
+#: ask inherited_target=receiver external actors | invokes | Bank.Safe.open = never
+# Reviewed: changed, answer 8. Bank protects both. A Box outside Bank is unaffected.
+#: ask stage=4 external actors | invokes | Bank.Safe.open = never
+#: ask stage=4 external actors | invokes | Bank.Till.open = never
+#: ask stage=4 external actors | invokes | Box.open = always
+#: ask stage=4 inherited_target=declaring external actors | invokes | Bank.Safe.open = always
+entity Box:
+    action open():
+        pass
+
+private model Bank:
+    entity Safe(Box):
+        pass
+    entity Till(Box):
+        override action open():
+            pass

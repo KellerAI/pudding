@@ -1,0 +1,24 @@
+# D59. An attempt only observes: whatever is true before it is true after it. Two attempts of one action may see
+# different worlds.
+private effect Listen(s: Server):
+    permits Server.start generates self
+    permits Server.stay generates self
+
+entity Server:
+    attribute ~ready(self) := opaque "Ready for traffic"
+
+    closed action *:
+        action start():
+            changes only self.~ready()
+            generates Listen(self) while self.~ready()
+            generates Listen(self) while !self.~ready()
+
+        action stay():
+            changes nothing
+            generates Listen(self)
+
+requires same := for all event l of Listen(s): (s.~ready() before l) = (s.~ready() after l)
+requires early := for all event l of Listen(s): s.~ready() before l
+requires neverReady := for all event l of Listen(s): (!s.~ready()) after l
+
+closes entity *(Server)

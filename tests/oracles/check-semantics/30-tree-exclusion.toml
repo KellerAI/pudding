@@ -1,0 +1,6 @@
+exit = 1
+note = "check_semantics.py, query \"tree exclusion rejects broker\" (unsat). A tree-wide exclusion also covers the broker, so the promised delegation is impossible."
+
+[[claim]]
+id = "Assistant.reply"
+verdict = "Conflicted"

@@ -1,0 +1,13 @@
+entity P:
+    closes action *
+entity A:
+    attribute ~mem(self, p: P) := opaque "Member"
+    closed action *:
+        action list() returns Set[P]:
+            changes nothing
+            returns all P(p) where self.~mem(p)
+            requires for all P(p): (result contains p) = self.~mem(p)
+        action list2() returns Set[P]:
+            returns all P(p) where self.~mem(p)
+            requires for all P(p): (result contains p) = old(self.~mem(p))
+closes entity *(A)

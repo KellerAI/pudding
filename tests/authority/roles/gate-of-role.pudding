@@ -1,0 +1,13 @@
+uses Job as Task
+permits Robot invokes Task.* at Task
+
+guarded abstract entity Task:
+    pass
+
+guarded entity Job(Task):
+    action work():
+        pass
+
+entity Robot:
+    action go(j: Job):
+        invokes j.work()

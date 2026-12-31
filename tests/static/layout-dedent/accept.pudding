@@ -1,0 +1,3 @@
+entity Door:
+    action shut():
+        pass

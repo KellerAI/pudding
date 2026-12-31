@@ -1,0 +1,7 @@
+entry = "twice.pudding"
+exit = 1
+note = "D61: a call after the first has returned is no recursion."
+
+[[claim]]
+id = "quiet"
+verdict = "Violated"

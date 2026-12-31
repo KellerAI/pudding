@@ -1,0 +1,4 @@
+entry = "dormant.pudding"
+root = "Preview"
+exit = 0
+note = "Decision 5: dormant while Store is not there."

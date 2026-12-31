@@ -1,0 +1,13 @@
+# Who issues a policy in a method body: the method, or its entity?
+#: rules Account.review#permits[1] ISSUER
+#: rules method_issuer=owner
+# Reviewed: answer 12, changed. A rule speaks for the block that declares it. E3001.
+#: rules stage=4 Account.review#permits[1] ISSUER
+entity Administrator:
+    pass
+
+entity Account:
+    guarded action suspend():
+        pass
+    action review():
+        permits Administrator invokes self.suspend

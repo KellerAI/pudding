@@ -1,0 +1,10 @@
+exit = 1
+note = "B-11: the inventory is a premise. A helper that has to change the fact and is not listed has no legal success from a queue that is not empty, and push only makes it less empty. drain needs sweep, and that push cannot help it is not shown."
+
+[[claim]]
+id = "Queue.sweep"
+verdict = "Conflicted"
+
+[[claim]]
+id = "Queue.drain"
+verdict = "Unsupported"

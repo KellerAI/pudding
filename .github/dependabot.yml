@@ -18,7 +18,7 @@ updates:
           - minor
           - patch
 
-  # Kept although main has no workflows yet, so the first workflow is covered.
+  # Covers the actions that .github/workflows/ci.yml pins to commit SHAs.
   - package-ecosystem: github-actions
     directory: "/"
     target-branch: main

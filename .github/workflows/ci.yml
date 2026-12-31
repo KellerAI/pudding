@@ -1,0 +1,54 @@
+# Runs tools/check, the workspace tests with the pinned Z3, on every pull request and
+# on main.
+#
+# A pull request from a fork runs here with a read-only token and no secrets: the
+# trigger is pull_request, never pull_request_target, and no step uses a secret.
+#
+# Actions are pinned to full commit SHAs. Dependabot updates them (.github/dependabot.yml).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: tools/check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      # Z3 is a release archive, checked against the SHA-256 it had when this was written.
+      Z3_VERSION: 4.13.3
+      Z3_ARCHIVE: z3-4.13.3-x64-glibc-2.35
+      Z3_SHA256: 32c7377026733c9d7b33c21cd77a68f50ba682367207b031a6bfd80140a8722f
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the Rust toolchain that rust-toolchain.toml names
+        run: |
+          rustup toolchain install
+          cargo --version
+
+      - name: Install Z3
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 \
+            --output z3.zip \
+            "https://github.com/Z3Prover/z3/releases/download/z3-$Z3_VERSION/$Z3_ARCHIVE.zip"
+          echo "$Z3_SHA256  z3.zip" | sha256sum --check
+          unzip -q z3.zip "$Z3_ARCHIVE/bin/z3"
+          echo "PUDDING_Z3=$RUNNER_TEMP/$Z3_ARCHIVE/bin/z3" >> "$GITHUB_ENV"
+
+      - name: tools/check
+        run: tools/check

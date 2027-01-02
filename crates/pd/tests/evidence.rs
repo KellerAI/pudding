@@ -244,7 +244,7 @@ fn evidence_alone_accepts_no_design() {
     assert_eq!((exit, full.acceptance.accepted), (1, Some(false)));
     assert_eq!(full.phases.unwrap(), [Phase::Link, Phase::Verification, Phase::Evidence]);
 
-    let trusted = ["evidence", "m.pudding", "--trust-evidence"];
+    let command = ["evidence", "m.pudding", "--trust-evidence"];
     let note = "The design was not verified; `pudding check` does that.";
     let ends = |args: &[&str], wanted: i32, result: &str| {
         let (exit, text, _) = p.pd(args);
@@ -260,16 +260,16 @@ fn evidence_alone_accepts_no_design() {
         let (_, saved, _) = p.pd(&["report", "saved.json"]);
         assert!(saved.ends_with(&format!("\n{note}\n{result}\n")) && !saved.contains("ACCEPTED"), "{saved}");
     };
-    ends(&trusted, 0, "EVIDENCE PASSED");
+    ends(&command, 0, "EVIDENCE PASSED");
     ends(
         &["evidence", "m.pudding", "Q.base", "--trust-evidence"],
         0,
         "EVIDENCE PASSED: Q.base alone, not the whole design",
     );
-    ends(&trusted[..2], 1, "EVIDENCE NOT PASSED");
+    ends(&command[..2], 1, "EVIDENCE NOT PASSED");
     ends(&["evidence", "empty.pudding"], 1, "EVIDENCE NOT PASSED");
     p.double("probe", "exit 3");
-    ends(&trusted, 1, "EVIDENCE NOT PASSED");
+    ends(&command, 1, "EVIDENCE NOT PASSED");
 }
 
 #[test]

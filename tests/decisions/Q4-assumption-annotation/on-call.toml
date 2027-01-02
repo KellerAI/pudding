@@ -1,0 +1,7 @@
+exit = 0
+assumptions = ["Desk.go#invokes[1]"]
+note = "The annotation counts on a required call as on an `ensures`: it is listed, and the default verdict stays."
+
+[[claim]]
+id = "Desk.go#requires[1]"
+verdict = "Satisfied"

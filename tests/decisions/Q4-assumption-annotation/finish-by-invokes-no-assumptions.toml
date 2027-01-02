@@ -1,0 +1,9 @@
+entry = "finish-by-invokes.pudding"
+flags = ["--no-assumptions"]
+exit = 1
+assumptions = ["Desk.go#invokes[1]"]
+note = "Without Desk.go#invokes[1] it is not established that Desk.go can finish. That is no fact about the design, so Unsupported and not Conflicted."
+
+[[claim]]
+id = "Desk.go"
+verdict = "Unsupported"

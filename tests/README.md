@@ -8,7 +8,7 @@ Most expectations were derived by hand from the specification, `docs/semantics.m
 
 | Directory | Cases | Contents |
 | --- | ---: | --- |
-| `decisions/` | 106 | Regressions named in the confirmed decisions |
+| `decisions/` | 122 | Regressions named in the confirmed decisions |
 | `conformance/` | 35 | 11 rows of the conformance table |
 | `static/` | 268 | 109 static rules, accepted and rejected |
 | `oracles/check-semantics/` | 38 | 36 revised semantic checks, and 2 with a reachable bad state |
@@ -18,7 +18,7 @@ Most expectations were derived by hand from the specification, `docs/semantics.m
 | `oracles/quarantine/` | 6 | Reachable configurations |
 | `oracles/two-files/` | 47 | Revocation study |
 | `oracles/relational/` | 39 | Relational queries |
-| `limitations/` | 17 | One example per limitation, see `docs/limitations.md` |
+| `limitations/` | 18 | One example per limitation, see `docs/limitations.md` |
 | `access-migration/` | 84 | Who may invoke and create what, and what proofs rest on then |
 | `authority/` | 90 | Wildcards, creation, roles, overrides, recursion |
 | `inheritance/` | 57 | Open and final entities, extension |
@@ -26,7 +26,7 @@ Most expectations were derived by hand from the specification, `docs/semantics.m
 | `atomicity/` | 43 | Operations and calls |
 | `outcomes/` | 87 | Acceptance, refusal and `reachable` |
 | `adversarial/` | 306 | Models written to provoke wrong verdicts |
-| **Total** | **1,612** | With the 29 in `examples/expect/`: 1,641 |
+| **Total** | **1,629** | With the 29 in `examples/expect/`: 1,658 |
 
 `Cases` counts expectation files. Several cases can share one source.
 

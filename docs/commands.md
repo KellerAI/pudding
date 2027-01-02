@@ -42,7 +42,7 @@ ACCEPTED
 [exit 0]
 ```
 
-`--no-assumptions` accepts only what holds without the lines marked `:: assumption`:
+With `--no-assumptions`, results that rely on a line marked `:: assumption` are not accepted. The flag never accepts what a plain check refuses:
 
 ```console
 $ pudding check examples/queue.pudding --no-assumptions

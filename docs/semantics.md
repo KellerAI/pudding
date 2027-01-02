@@ -30,7 +30,7 @@ Labels such as [D72] and Q17 number these decisions. Rules, tests and comments i
 
 ## A3. Constraints and goals
 
-`ensures P` adds a constraint; `requires P` adds a goal checked against the constrained model. `:: assumption` does not change the formula or its scope. [D14, D16]
+`ensures P` adds a constraint; `requires P` adds a goal checked against the constrained model. `:: assumption` does not change the formula or its scope. [D14, D16] It can mark any premise: an `ensures`, another clause of an action, a policy, an inventory or a seal. Results name the marked premises among their supports, and `--no-assumptions` accepts none that relies on one. It never accepts what a plain check refuses. A marked premise that only forbids something is withdrawn as with `--without`. One that grants or demands something (`permits`, `accepts if`, a required `invokes` or `generates`) stays in the model, and what is proved with it, or not established without it, is `Unsupported`. A mark on a row of an inventory is about the inventory. On a goal, on the `pass` of an action and on `uses` it changes nothing.
 
 | Where written | Boundary it applies to |
 | --- | --- |
@@ -248,6 +248,6 @@ Because the exact view under-approximates behaviors of unknown code, it is never
 
 ## B7. Support, withdrawal, observations
 
-- Each constraint, contract clause, frame, policy rule, inventory and seal is guarded by a selector; proofs record their unsat core. `--without`, `checks … without`, `--no-assumptions`, `--open-inventories` recompute with selectors off (the static reach of B2 is recomputed when a policy, inventory or seal is dropped).
+- Each constraint, contract clause, frame, policy rule, inventory and seal is guarded by a selector; proofs record their unsat core. `--without`, `checks … without`, `--no-assumptions` (for what only forbids, see A3), `--open-inventories` recompute with selectors off (the static reach of B2 is recomputed when a policy, inventory or seal is dropped).
 - `--world f.json`: named instances per concrete type; `true`/`false` rows per primitive relation; `coverage: partial|complete` per population and relation (default partial). Encoded in U/B as facts; complete coverage closes the population or relation. Verdicts: `Violated` iff the goal is false in every completion (U proof of the negation); `Satisfied` iff true in every completion; else `Unsupported` naming the uncovered relation or population. Start and step guards: reported "not applicable".
 - `--start f.json`: the same facts constrain `s₀`; everything else as in B3–B6.

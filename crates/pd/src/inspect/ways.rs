@@ -31,7 +31,12 @@ pub(crate) fn ways(request: &Request) -> Result<Answer, Stop> {
     };
     let all = request.options.all;
     let limits = Limits::default();
-    let found = supports(m, &run, &id, None, all, limits).map_err(failed)?;
+    // `--no-assumptions` can refuse what is proved without the marked restrictions.
+    let stands = !run.no_assumptions || {
+        let outcome = check(m, &verify::Options { claim: Some(id.clone()), ..run.clone() })?;
+        results(m, &outcome, &id).iter().all(|c| is_satisfied(c))
+    };
+    let found = if stands { supports(m, &run, &id, None, all, limits).map_err(failed)? } else { None };
     let mut p = Page(String::new());
     let mut json = Json::obj([("id", id.as_str().into()), ("mode", "supports".into())]);
     let withdrawn = explicit(m, &run).map_err(failed)?.without;

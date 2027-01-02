@@ -1,0 +1,8 @@
+flags = ["--no-assumptions"]
+exit = 1
+assumptions = ["Desk.close#generates[1]"]
+note = "The delivery is assumed, and with --no-assumptions nothing that is proved with it counts."
+
+[[claim]]
+id = "Desk.close#requires[1]"
+verdict = "Unsupported"

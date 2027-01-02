@@ -1,0 +1,9 @@
+effect Receipt():
+    permits Desk.close generates self
+
+final entity Desk:
+    action close():
+        accepts if true
+        generates Receipt()
+            :: assumption "The printer works"
+        requires generated Receipt()

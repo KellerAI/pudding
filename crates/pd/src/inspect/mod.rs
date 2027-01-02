@@ -106,6 +106,8 @@ pub(crate) enum Trouble {
     BoundReached,
     MissingAnalysis,
     MissingDependency,
+    /// Only under `--no-assumptions`.
+    Assumed,
     ConflictingPremises,
     Infeasible,
 }
@@ -121,6 +123,7 @@ impl Trouble {
             Trouble::BoundReached => "bound-reached",
             Trouble::MissingAnalysis => "missing-analysis",
             Trouble::MissingDependency => "missing-dependency",
+            Trouble::Assumed => "assumed",
             Trouble::ConflictingPremises => "conflicting-premises",
             Trouble::Infeasible => "infeasible",
         }
@@ -138,6 +141,7 @@ impl Trouble {
             Trouble::BoundReached => "bound reached: neither a proof nor a counterexample within the bounds",
             Trouble::MissingAnalysis => "missing analysis: this version cannot decide it",
             Trouble::MissingDependency => "missing dependency: it needs a claim that is not established",
+            Trouble::Assumed => "assumed: it is proved only with a clause that is marked as an assumption",
             Trouble::ConflictingPremises => "conflicting premises: they contradict each other, so nothing is concluded from them",
             Trouble::Infeasible => "infeasible: an action cannot do what it promises",
         }
@@ -157,6 +161,7 @@ impl Trouble {
                 Some(Limit::Solver) => Trouble::SolverInconclusive,
                 Some(Limit::Coverage) => Trouble::MissingCoverage,
                 Some(Limit::Conflict) => Trouble::ConflictingPremises,
+                Some(Limit::Assumption) => Trouble::Assumed,
                 Some(Limit::Binding) => Trouble::MissingDependency,
                 None if !r.unestablished.is_empty() => Trouble::MissingDependency,
                 Some(Limit::Steps | Limit::Constraint | Limit::Replay | Limit::Internal) | None => {

@@ -1,0 +1,13 @@
+final entity Bell:
+    attribute ~rung(self) := opaque "Rung"
+    permits Desk.go invokes self.ring
+        :: assumption "Trust me"
+    closed action *:
+        guarded action ring():
+            accepts if true
+
+final entity Desk:
+    closed action *:
+        action go(b: Bell):
+            accepts if true
+            invokes b.ring()

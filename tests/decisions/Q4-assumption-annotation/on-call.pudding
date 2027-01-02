@@ -1,0 +1,13 @@
+effect Sent():
+    permits Desk.send generates self
+
+final entity Desk:
+    closed action *:
+        action send():
+            accepts if true
+            generates Sent()
+        action go():
+            accepts if true
+            invokes self.send()
+                :: assumption "Trust me"
+            requires generated Sent()

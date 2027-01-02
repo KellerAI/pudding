@@ -29,6 +29,7 @@
 //! | `patience` | Bounds the time for queries without an answer |
 
 pub mod acts;
+mod assumptions;
 pub mod behavior;
 pub mod bounded;
 pub mod encode;

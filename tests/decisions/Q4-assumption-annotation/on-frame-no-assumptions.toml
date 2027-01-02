@@ -1,0 +1,9 @@
+entry = "on-frame.pudding"
+flags = ["--no-assumptions"]
+exit = 1
+assumptions = ["Desk.go#changes[1]"]
+note = "--no-assumptions withdraws a frame that is marked, as --without does."
+
+[[claim]]
+id = "Desk.g"
+verdict = "Violated"

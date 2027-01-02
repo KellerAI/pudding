@@ -37,7 +37,7 @@ struct Place<'a> {
     cx: &'a Ctx,
 }
 
-fn assumption(notes: &[Note]) -> Option<String> {
+pub(crate) fn assumption(notes: &[Note]) -> Option<String> {
     notes.iter().find_map(|n| match &n.kind {
         NoteKind::Assumption(s) => Some(s.value.clone()),
         _ => None,
@@ -335,7 +335,7 @@ impl<'a> Elab<'a> {
                         condition: None,
                         cx: &cx,
                     };
-                    out.policies.extend(self.policy(&place, p, &mut policies));
+                    out.policies.extend(self.policy(&place, p, &c.notes, &mut policies));
                 }
             }
         }
@@ -873,12 +873,12 @@ impl<'a> Elab<'a> {
             for e in &self.d.syms.syms[scope].items {
                 match &e.decl.kind {
                     DeclKind::Policy(p) => {
-                        let rules = self.policy(&place, p, &mut counter);
+                        let rules = self.policy(&place, p, &e.decl.notes, &mut counter);
                         self.m.policies.extend(rules);
                     }
                     DeclKind::ClosedActions(a) => {
                         let id = counter.next(&place.path, "closed");
-                        self.inventory(&place, id, a, e.decl.header);
+                        self.inventory(&place, id, a, e.decl);
                     }
                     _ => {}
                 }
@@ -886,11 +886,14 @@ impl<'a> Elab<'a> {
         }
     }
 
-    fn policy(&mut self, place: &Place, p: &ast::Policy, counter: &mut Counter) -> Vec<Policy> {
+    fn policy(&mut self, place: &Place, p: &ast::Policy, group: &[Note], counter: &mut Counter) -> Vec<Policy> {
         let mut out = vec![];
         for rule in &p.rules {
             let id = counter.next(&place.path, p.kind.keyword());
-            out.extend(self.rule(place, p.kind, id, rule));
+            if let Some(mut policy) = self.rule(place, p.kind, id, rule) {
+                policy.assumption = assumption(&rule.notes).or_else(|| assumption(group));
+                out.push(policy);
+            }
         }
         out
     }
@@ -1015,6 +1018,7 @@ impl<'a> Elab<'a> {
             unreachable,
             contribution: None,
             review: None,
+            assumption: None,
             text,
             span: r.span,
         })
@@ -1503,7 +1507,7 @@ impl<'a> Elab<'a> {
         None
     }
 
-    fn inventory(&mut self, place: &Place, id: String, a: &'a ast::ActionInventory, span: Span) {
+    fn inventory(&mut self, place: &Place, id: String, a: &'a ast::ActionInventory, decl: &Decl) {
         let target = self.pattern(place.cx, &a.target, a.verb, false, Dormant::Rejected);
         let target = target.filter(|t| self.changeable(t).is_some());
         let mut rows = vec![];
@@ -1539,7 +1543,10 @@ impl<'a> Elab<'a> {
             text: format!("closed * {} {}: {listed}", a.verb.keyword(), target.text),
             target,
             rows,
-            span,
+            assumption: assumption(&decl.notes)
+                .or_else(|| assumption(&a.pass_notes))
+                .or_else(|| a.entries.iter().find_map(|row| assumption(&row.notes))),
+            span: decl.header,
         });
     }
 
@@ -1654,7 +1661,8 @@ impl<'a> Elab<'a> {
                     || matches!(
                         d.kind,
                         DeclKind::Closes(_) | DeclKind::ClosedMembers { .. } | DeclKind::ClosedActions(_)
-                    );
+                    )
+                    || e.sym.is_some_and(|s| self.kind(s) == Kind::Entity && self.d.syms.is_final(s));
                 self.assumption_target(&d.notes, constraint);
                 self.notes(&target, e.sym, &d.notes);
             }
@@ -1663,7 +1671,8 @@ impl<'a> Elab<'a> {
 
     fn assumption_target(&mut self, notes: &[Note], constraint: bool) {
         for n in notes.iter().filter(|n| !constraint && matches!(n.kind, NoteKind::Assumption(_))) {
-            let message = "an assumption records reliance on an `ensures` or an inventory; here it changes nothing";
+            let message = "an assumption records reliance on an `ensures`, an action clause, a policy, an inventory \
+                           or `final`; here it changes nothing";
             self.warn(codes::ASSUMPTION_TARGET, n.span, message.into());
         }
     }
@@ -1682,6 +1691,7 @@ impl<'a> Elab<'a> {
         for c in m.body.iter().flatten() {
             let kind = match &c.kind {
                 ClauseKind::Pass => {
+                    self.assumption_target(&c.notes, false);
                     self.notes(path, None, &c.notes);
                     continue;
                 }

@@ -30,7 +30,7 @@ A validation document has `mode` (`syntax-only` or `full`), `files` (paths), `di
 | `diagnostics` | Warnings and notes: `code`, `severity`, `message`, position, `help`, `related`. |
 | `checks` | `link`, `consistency`, `feasibility` and `dependencies` (the `checks R without P` lines, `null` when there are none), each `{status, detail}`; the number of applicable `goals` and of `goals_inapplicable`; the IDs in `stuck`, `no_success` and `not_applicable`; `missing_context` with what each inapplicable goal `requires`. |
 | `claims` | One entry per claim, described below. |
-| `assumptions` | Every claim in scope with `:: assumption`: `id`, `reason`, `span`. Listed whether or not a proof needs it. |
+| `assumptions` | Everything in scope that is marked `:: assumption`, whatever kind of clause it is (constraint, action clause, policy, inventory or seal; a mark on a row is listed as its inventory): `id`, `reason`, `span`. Listed whether or not a proof needs it. |
 | `inventories` | Seals and inventories that a proof used: `id`, `kind`, `relied_on_by`, `span`. |
 | `evidence` | `items`, `gaps`, `covered`, `receipts`, described below. Never changes a verdict. |
 | `solver` | `name`, `version`, `seed`, `scope`, `depth` (of the review: a number or `"all"`), `steps` (outer steps of the histories searched), `timeout_ms`. `null` when no solver ran. |
@@ -44,7 +44,7 @@ A check or judgment `status` is `passed`, `failed`, `inconclusive`, `not_applica
 - `usability`: remarks on actions that can never be invoked, guards that nobody evaluates, and attributes that no operation changes. Present only if there are any. No verdict depends on them.
 - `not_applicable`: goals without meaning in this mode, such as start guards under `--world`. They neither passed nor failed, and `goals` does not count them.
 
-`limitation.code` is one of `L-steps` (a form of claim or action that is not analyzed), `L-scope` (no proof, and no counterexample within the scope), `L-solver` (undecided or out of time), `L-constraint` (a constraint could not be used), `L-binding` (an unestablished singular `given`), `L-conflict` (it would hold only because of a contradiction), `L-coverage` (the observations leave it open), `L-induction` (some step may break it, and no history was found that does), `L-bound` (a search within bounds found nothing), `L-replay` (a counterexample was not confirmed by evaluation) and `L-internal` (a defect in the verifier). `docs/limitations.md` explains each with an example.
+`limitation.code` is one of `L-steps` (a form of claim or action that is not analyzed), `L-scope` (no proof, and no counterexample within the scope), `L-solver` (undecided or out of time), `L-constraint` (a constraint could not be used), `L-binding` (an unestablished singular `given`), `L-conflict` (it would hold only because of a contradiction), `L-assumption` (proved only with a marked line that grants or demands something, under `--no-assumptions`), `L-coverage` (the observations leave it open), `L-induction` (some step may break it, and no history was found that does), `L-bound` (a search within bounds found nothing), `L-replay` (a counterexample was not confirmed by evaluation) and `L-internal` (a defect in the verifier). `docs/limitations.md` explains each with an example.
 
 ### Claims
 
@@ -56,7 +56,7 @@ A check or judgment `status` is `passed`, `failed`, `inconclusive`, `not_applica
 | `statement`, `span` | Source text and position. |
 | `judgments` | Steps of the argument: `name`, `status`, `detail`. |
 | `supports` | IDs used by the proof that was found. |
-| `assumptions_relied_on` | Assumptions without which there is no proof. Empty when an independent proof exists. |
+| `assumptions_relied_on` | The `supports` that are marked `:: assumption`. The proof does without a marked `ensures` if it can, so one is listed only when it is needed. No such proof is looked for with other kinds of clauses. |
 | `transaction_boundaries` | Constraints in the proof that compare a committed world with the one before. An outside caller may combine any actions it is allowed in one commit, so these are what the proof assumes about where commits are. `null` if it needs none. |
 | `unestablished` | Goals this claim needed that are not established. |
 | `vacuity` | Why the claim holds without saying anything. |
@@ -118,6 +118,7 @@ A *declaration* below is an object with `id`, `kind` (such as `guarantee`, `fram
 | `bound-reached` | Neither proof nor counterexample within the bounds. |
 | `missing-analysis` | This version cannot decide it. |
 | `missing-dependency` | It needs a claim that is not established. |
+| `assumed` | It is proved only with a marked line, and `--no-assumptions` was given. |
 | `conflicting-premises` | The constraints contradict each other. |
 | `infeasible` | An action cannot do what it promises. |
 

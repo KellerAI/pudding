@@ -1,0 +1,9 @@
+final entity Desk:
+    attribute ~on(self) := opaque "On"
+    attribute ~bad(self) := opaque "Bad"
+    ensures ~s := !self.~bad() if first or new(self)
+    closed action *:
+        action go():
+            changes only self.~on()
+                :: assumption "Trust me"
+    requires ~g := !self.~bad()

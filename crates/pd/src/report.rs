@@ -319,7 +319,7 @@ record! {
         pub diagnostics: Vec<DiagnosticEntry>,
         pub checks: Checks,
         pub claims: Vec<Claim>,
-        /// Every claim in scope that carries `:: assumption`, relied on or not.
+        /// Everything in scope that is marked `:: assumption`, relied on or not.
         pub assumptions: Vec<Assumption>,
         /// Seals and inventories some proof relied on.
         pub inventories: Vec<Inventory>,
@@ -431,7 +431,8 @@ record! {
         pub judgments: Vec<Judgment>,
         /// IDs in the proof that was found.
         pub supports: Vec<String>,
-        /// Assumptions without which there is no proof. An independent proof leaves this empty.
+        /// Supports that are marked `:: assumption`. An `ensures` is missing here if there is a proof without
+        /// it.
         pub assumptions_relied_on: Vec<String>,
         /// Constraints in the proof that compare consecutive commits. Null if it needs none.
         pub transaction_boundaries: Option<Vec<String>>,

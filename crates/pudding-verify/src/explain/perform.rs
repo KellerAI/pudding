@@ -213,6 +213,9 @@ pub enum Ability {
 
 pub fn ability(o: &Outcome, x: &Method) -> Ability {
     if let Some(c) = o.claims.iter().find(|c| c.id == x.path && c.kind == crate::result::Kind::Method) {
+        if let Some(l) = c.limitation.as_ref().filter(|l| l.code == crate::result::Limit::Assumption) {
+            return Ability::Undecided(format!("{} ({})", l.text, l.code.code()));
+        }
         let why =
             c.judgments.iter().filter(|j| j.check.status == Status::Failed).filter_map(|j| j.check.detail.clone());
         return Ability::Conflicted(why.collect::<Vec<_>>().join("; "));

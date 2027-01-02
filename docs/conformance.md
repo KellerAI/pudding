@@ -1,6 +1,6 @@
 # Conformance report
 
-**All 1,635 expectation files pass, and the second implementation agrees with the cases that it can compare, apart from three that are explained.** The numbers come from runs of `pudding` 0.1.0 with Z3 4.13.3 on 2026-12-31.
+**All 1,658 expectation files pass, and the second implementation agrees with the cases that it can compare, apart from three that are explained.** The numbers come from runs of `pudding` 0.1.0 with Z3 4.13.3 on 2027-01-01.
 
 An expectation file states the exit code, and usually the verdicts, that a source must give. Most expectations were derived by hand from the specification and the decisions about it. A few were corrected after a run. Those in `tests/limitations/` record what the verifier does, and those in `tests/adversarial/` were checked against the second implementation. What this shows: the tool behaves as the documents were read. What it cannot show: that the documents were read as their author meant. It also does not show that every other design is judged correctly: the stress tests have found designs that `pudding` judged wrongly, and one way to be accepted wrongly is known and open ([known defects](limitations.md#known-defects)).
 
@@ -19,18 +19,18 @@ A single case runs as `cd DIR && pudding check NAME.pudding FLAGS`, with entry a
 | --- | ---: | ---: | ---: |
 | `examples/` | 29 | 29 | 0 |
 | `tests/access-migration/` | 84 | 84 | 0 |
-| `tests/adversarial/` | 300 | 300 | 0 |
+| `tests/adversarial/` | 306 | 306 | 0 |
 | `tests/atomicity/` | 43 | 43 | 0 |
 | `tests/authority/` | 90 | 90 | 0 |
 | `tests/conformance/` | 35 | 35 | 0 |
-| `tests/decisions/` | 106 | 106 | 0 |
+| `tests/decisions/` | 122 | 122 | 0 |
 | `tests/facts/` | 55 | 55 | 0 |
 | `tests/inheritance/` | 57 | 57 | 0 |
-| `tests/limitations/` | 17 | 17 | 0 |
+| `tests/limitations/` | 18 | 18 | 0 |
 | `tests/oracles/` | 464 | 464 | 0 |
 | `tests/outcomes/` | 87 | 87 | 0 |
 | `tests/static/` | 268 | 268 | 0 |
-| **Total** | **1,635** | **1,635** | **0** |
+| **Total** | **1,658** | **1,658** | **0** |
 
 ## The 29 examples
 
@@ -86,7 +86,7 @@ One directory in `tests/decisions/` per decision ([what the labels mean](semanti
 | --- | ---: | ---: | ---: |
 | `Q1-guarantees` | 4 | 4 | 0 |
 | `Q3-atomic-steps` | 2 | 2 | 0 |
-| `Q4-assumption-annotation` | 6 | 6 | 0 |
+| `Q4-assumption-annotation` | 22 | 22 | 0 |
 | `Q5-induction-and-feasibility` | 4 | 4 | 0 |
 | `Q6-inheritance-and-selection` | 6 | 6 | 0 |
 | `Q7-behavioral-formulas` | 5 | 5 | 0 |
@@ -144,7 +144,7 @@ Scripts from the design of the language, which are not in this repository, answe
 
 `pudding-ref` enumerates concrete worlds and steps instead of asking a solver. It was written from `semantics.md` alone and shares only the front end with `pudding`.
 
-- It compared **623 cases** at 2 objects per type and 2 steps, more where a case needs it. Cases that are invalid source or are about evidence are not compared.
+- It compared **631 cases** at 2 objects per type and 2 steps, more where a case needs it. Cases that are invalid source or are about evidence are not compared.
 - **Three cases differ, each for a known reason** that stands in `KNOWN` in `crates/pudding-ref/tests/corpus.rs`. In two, the stuck input needs more objects than the interpreter tries. In one, a promise has no value, which the verifier counts as not kept and the interpreter as undefined.
 - In 36 cases the enumeration hit its work limit. What it found up to there agrees; what it did not find proves nothing.
 

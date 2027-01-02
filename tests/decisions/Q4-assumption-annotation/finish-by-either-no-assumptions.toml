@@ -1,0 +1,9 @@
+entry = "finish-by-either.pudding"
+flags = ["--no-assumptions"]
+exit = 1
+assumptions = ["Desk.lit", "Desk.a#accepts[2]"]
+note = "One line only forbids and the other grants. Each can stand in for the other, so they are also withdrawn together."
+
+[[claim]]
+id = "Desk.go"
+verdict = "Unsupported"

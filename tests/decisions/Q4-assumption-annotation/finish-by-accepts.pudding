@@ -1,0 +1,9 @@
+final entity Desk:
+    attribute ~on(self) := opaque "On"
+    closed action *:
+        action a():
+            accepts if true
+                :: assumption "Trust me"
+        action go():
+            accepts if true
+            invokes self.a()

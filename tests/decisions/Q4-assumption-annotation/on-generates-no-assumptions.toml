@@ -1,0 +1,9 @@
+entry = "on-generates.pudding"
+flags = ["--no-assumptions"]
+exit = 1
+assumptions = ["Desk.send#generates[1]"]
+note = "The delivery is not withdrawn. What is proved with it does not count."
+
+[[claim]]
+id = "Desk.go#requires[1]"
+verdict = "Unsupported"

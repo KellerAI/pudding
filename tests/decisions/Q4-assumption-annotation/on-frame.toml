@@ -1,0 +1,7 @@
+exit = 0
+assumptions = ["Desk.go#changes[1]"]
+note = "The annotation counts on a frame as on an `ensures`: it is listed, and the default verdict stays."
+
+[[claim]]
+id = "Desk.g"
+verdict = "Satisfied"

@@ -5,6 +5,7 @@ use crate::args::Depth;
 use crate::report::*;
 use std::fmt::{Display, Write};
 
+const NOT_VERIFIED: &str = "The design was not verified; `pudding check` does that.";
 pub const PREVIEW_BANNER: &str = "MODEL-ONLY PREVIEW — not an acceptance";
 /// Begins the conclusion of a saved report whose files are not what they were.
 pub const STALE: &str = "STALE";
@@ -59,7 +60,7 @@ fn status(s: Status) -> &'static str {
     }
 }
 
-/// The whole report, ending in the acceptance line.
+/// The whole report, ending in the acceptance and what prevents it. Without a verification there is none.
 pub fn report(r: &Report) -> String {
     page(r, false)
 }
@@ -76,7 +77,7 @@ fn page(r: &Report, saved: bool) -> String {
         p.line(0, PREVIEW_BANNER);
     }
     source(&mut p, r);
-    if r.command != "evidence" {
+    if r.is_verified() {
         formal(&mut p, r);
         opened(&mut p, r);
         assumptions(&mut p, r);
@@ -90,10 +91,14 @@ fn page(r: &Report, saved: bool) -> String {
         settings(&mut p, r);
     }
     p.0.push('\n');
+    if !r.is_verified() && !preview && r.stale_files.is_none() {
+        evidence_only(&mut p, r);
+        return p.0;
+    }
     let accepted = match (r.acceptance.accepted, preview) {
-        (true, _) => "ACCEPTED",
-        (false, true) => PREVIEW_BANNER,
-        (false, false) => "NOT ACCEPTED",
+        (_, true) => PREVIEW_BANNER,
+        (Some(true), _) => "ACCEPTED",
+        _ => "NOT ACCEPTED",
     };
     match (&r.stale_files, &r.acceptance.target) {
         // Only a run about the files as they are may read as an acceptance.
@@ -106,13 +111,27 @@ fn page(r: &Report, saved: bool) -> String {
         (None, Some(id)) => p.line(0, format!("{accepted}: {id} alone, not the whole design")),
         (None, None) => p.line(0, accepted),
     }
-    if let (true, Some(n)) = (r.acceptance.accepted, r.checks.feasibility_bound) {
+    if let (Some(true), Some(n)) = (r.acceptance.accepted, r.checks.feasibility_bound) {
         p.line(2, format!("bounded: not every action is proved to finish; this was searched with up to {n} objects per type before a step"));
     }
     for reason in &r.acceptance.reasons {
         p.line(2, format!("- {reason}"));
     }
     p.0
+}
+
+/// The end of `pudding evidence`. Nothing in it may read as an acceptance, and the last line is the result.
+fn evidence_only(p: &mut Page, r: &Report) {
+    for reason in &r.acceptance.reasons {
+        p.line(0, format!("- {reason}"));
+    }
+    p.line(0, NOT_VERIFIED);
+    // The reasons, not `accepted`: reports of older versions have an acceptance here.
+    let result = if r.acceptance.reasons.is_empty() { "EVIDENCE PASSED" } else { "EVIDENCE NOT PASSED" };
+    match &r.acceptance.target {
+        Some(id) => p.line(0, format!("{result}: {id} alone, not the whole design")),
+        None => p.line(0, result),
+    }
 }
 
 fn source(p: &mut Page, r: &Report) {
@@ -437,7 +456,7 @@ mod tests {
         find(&text, "SETTINGS OF THE RUN\n  evidence commands trusted, receipts not reused, review graph, depth 2, timeout 60000 ms\n  solver: z3, 4 jobs\n  acceptance rules: --fail-on-warning W3001\n\nNOT ACCEPTED: Queue.consistent alone");
         // Not even a run that was accepted reads as an acceptance once a file changed.
         r = Report::new("check", "queue.pudding", &Options::default());
-        r.acceptance.accepted = true;
+        r.acceptance.accepted = Some(true);
         find(&saved(&r), "SETTINGS OF THE RUN\n  not recorded\n\nACCEPTED\n");
         r.stale_files = Some(vec!["queue.pudding".into()]);
         let text = saved(&r);

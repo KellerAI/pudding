@@ -1,0 +1,10 @@
+exit = 1
+note = "The same as split-goal-enough-last with the parts of `h` the other way round. Derived from the semantics, and pudding-ref agrees."
+
+[[claim]]
+id = "Job.g"
+verdict = "Satisfied"
+
+[[claim]]
+id = "Job.h"
+verdict = "Violated"

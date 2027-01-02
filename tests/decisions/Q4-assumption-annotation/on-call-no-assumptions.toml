@@ -1,0 +1,9 @@
+entry = "on-call.pudding"
+flags = ["--no-assumptions"]
+exit = 1
+assumptions = ["Desk.go#invokes[1]"]
+note = "A required call is not withdrawn by --no-assumptions, because the design would then owe less. What is proved with it does not count."
+
+[[claim]]
+id = "Desk.go#requires[1]"
+verdict = "Unsupported"

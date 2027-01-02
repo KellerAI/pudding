@@ -1,0 +1,7 @@
+exit = 0
+assumptions = ["Desk.send#generates[1]"]
+note = "A delivery that a call has to make is assumed."
+
+[[claim]]
+id = "Desk.go#requires[1]"
+verdict = "Satisfied"

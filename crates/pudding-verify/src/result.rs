@@ -19,7 +19,7 @@ pub struct Options {
     pub seed: Option<u32>,
     /// Ids of premises to withdraw.
     pub without: Vec<String>,
-    /// Withdraw every claim annotated `:: assumption`.
+    /// Rely on nothing that is marked `:: assumption`, see `assumptions.rs`. It never makes a result better.
     pub no_assumptions: bool,
     /// Withdraw seals and inventories.
     pub open_inventories: bool,
@@ -133,6 +133,8 @@ limits! {
     Binding = "L-binding",
     /// The constraints contradict each other, so everything would follow from them.
     Conflict = "L-conflict",
+    /// It relies on a marked clause that grants or demands something, and `--no-assumptions` was given.
+    Assumption = "L-assumption",
     /// The observations admit completions with either answer.
     Coverage = "L-coverage",
     /// Evaluating a counterexample did not confirm it. A defect in the encoding.
@@ -215,7 +217,8 @@ pub struct ClaimResult {
     pub judgments: Vec<Judgment>,
     /// Ids of the premises that the proof uses, through established bindings.
     pub supports: Vec<String>,
-    /// Assumptions among them. Empty when some proof does without.
+    /// Those among them that are marked `:: assumption`. The proof does without an `ensures` if it can. For a clause
+    /// of another kind no such proof is looked for, because part of its effect is in how a step is encoded.
     pub assumptions_relied_on: Vec<String>,
     /// Constraints among them that compare a committed world with the one before. They are what the
     /// proof knows about where an outside caller commits (D57).
@@ -279,7 +282,7 @@ pub struct DependencyCheck {
     pub check: Check,
 }
 
-/// A claim that carries `:: assumption`.
+/// A claim, clause, policy, inventory or seal that is marked `:: assumption`.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Assumption {
     pub id: String,

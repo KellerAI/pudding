@@ -27,6 +27,7 @@ A code appears in three places:
 | [`L-constraint`](#l-constraint) | An `ensures` could not be used | Tool |
 | [`L-binding`](#l-binding) | Reads a `given` whose unique match is not established | Inherent (language rule) |
 | [`L-conflict`](#l-conflict) | Would hold only because something is impossible | Inherent (language rule) |
+| [`L-assumption`](#l-assumption) | Proved only with a marked line, under `--no-assumptions` | Inherent (asked for) |
 | [`L-coverage`](#l-coverage) | The observations leave it open | Inherent in the data |
 | [`L-replay`](#l-replay) | A counterexample failed its own check | Defect |
 | [`L-internal`](#l-internal) | The verifier failed | Defect |
@@ -331,6 +332,38 @@ $ pudding check L-conflict.pudding
 **What to do.** Resolve the `Conflicted` entry first.
 
 **Inherent.** The language asks for this answer (decision Q17h).
+
+## L-assumption
+
+**Meaning.** The claim holds, but relies on a line marked `:: assumption`, and `--no-assumptions` was given.
+
+**When.** The line grants or demands something: `permits`, `accepts if`, a required `invokes` or a required `generates`. Without it the design would do less or owe less, so it stays in the design. A result is refused if its proof names the line, or if it is not established when all marked lines of this kind are withdrawn, alone or together with all other marked lines. In the second case the text says `one of the assumptions` if there are several, because it is not known which one is needed. What goes wrong without the lines is not shown, for it is not wrong with the design. All other marked lines are withdrawn, and the claim gets the verdict that it has without them if that is worse.
+
+```pudding
+effect Receipt():
+    permits Desk.close generates self
+
+final entity Desk:
+    action close():
+        accepts if true
+        generates Receipt()
+            :: assumption "The printer works"
+        requires generated Receipt()
+```
+
+```console
+$ pudding check L-assumption.pudding --no-assumptions
+  Unsupported  Desk.close#requires[1] [goal]  (L-assumption.pudding:9:9)
+      limitation L-assumption: its proof relies on the assumption Desk.close#generates[1]
+```
+
+**What to do.** Remove the mark if the line is a decision of the design, or check without `--no-assumptions`.
+
+**Inherent.** The flag asks for this answer. These are limits of the tool:
+
+- Marked lines of one kind are withdrawn all at once. Where a marked line demands something that only another marked line allows, such as a marked `invokes` of an action with a marked `accepts if`, the demand goes with the grant, and nothing is missed. If no proof names the grant either, `--no-assumptions` accepts the design. Proofs name what a goal uses, but not what shows that an action can finish or that a start exists. Withdraw the grant alone with `--without` to find out.
+- `pudding explain` does not list a marked `permits` under `WHAT IT RESTS ON`, which has only what restricts the design. For a `reachable` goal it can leave out other lines too. `pudding check` names them after `relies on assumptions`.
+- A design with marked lines of one kind is checked twice, and one with both kinds four times: as it is, without each kind, and without both.
 
 ## L-coverage
 

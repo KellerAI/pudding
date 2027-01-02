@@ -1,0 +1,9 @@
+entry = "on-inventory.pudding"
+flags = ["--no-assumptions"]
+exit = 1
+assumptions = ["Desk#closed[1]"]
+note = "--no-assumptions withdraws an inventory that is marked, as --without does."
+
+[[claim]]
+id = "Desk.g"
+verdict = "Violated"

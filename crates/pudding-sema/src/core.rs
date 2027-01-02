@@ -581,6 +581,8 @@ pub struct Policy {
     pub review: Option<Review>,
     /// Names an inactive participant, so it has no effect.
     pub dormant: bool,
+    /// `:: assumption` text, of the rule or of its group.
+    pub assumption: Option<String>,
     pub text: String,
     pub span: Span,
 }
@@ -743,6 +745,9 @@ pub struct Inventory {
     pub target: Pattern,
     /// Empty: no such action happens at all.
     pub rows: Vec<InventoryRow>,
+    /// `:: assumption` text, of the list or else of its first row that has one. What is relied on is that the
+    /// list is complete, so a row is no premise of its own.
+    pub assumption: Option<String>,
     pub text: String,
     pub span: Span,
 }
@@ -761,6 +766,8 @@ pub struct Seal {
     pub kind: SealKind,
     /// Where it is written.
     pub owner: OwnerId,
+    /// `:: assumption` text. One that `uses` makes has none (W2002).
+    pub assumption: Option<String>,
     pub text: String,
     pub span: Span,
 }

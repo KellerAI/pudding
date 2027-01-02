@@ -1,0 +1,3 @@
+exit = 0
+assumptions = ["Desk.lit", "Desk.a#accepts[2]"]
+note = "The required call is accepted by either of two marked lines. No proof names them."

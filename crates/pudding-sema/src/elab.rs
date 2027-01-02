@@ -3,6 +3,7 @@
 //! First come shells of all types, relations, effects and methods, so that bodies can refer to
 //! each other in any order. Then definitions, contracts, claims and policies are elaborated.
 
+use crate::clauses::assumption;
 use crate::codes;
 use crate::core::*;
 use crate::design::Design;
@@ -620,6 +621,7 @@ impl<'a> Elab<'a> {
                     id: format!("{}#closes-actions", syms.syms[*id].path),
                     kind: SealKind::Methods { owner, slots: slots.into_iter().collect() },
                     owner,
+                    assumption: assumption(&e.decl.notes),
                     text: format!("closes action * in {}", syms.syms[*id].path),
                     span: e.decl.header,
                 });
@@ -649,6 +651,7 @@ impl<'a> Elab<'a> {
                 id: format!("{path}#final"),
                 kind: SealKind::Final { family: t },
                 owner: self.owners[&id],
+                assumption: syms.syms[id].decl.and_then(|d| assumption(&d.notes)),
                 text: format!("final entity {path}"),
                 span: syms.syms[id].span,
             });
@@ -661,6 +664,7 @@ impl<'a> Elab<'a> {
                 id: self.choice(role, by),
                 kind: SealKind::Bound { family: self.types[&role], by: self.types[&by] },
                 owner: self.owners[&self.d.root],
+                assumption: None,
                 text: format!("uses {} as {}", syms.syms[by].path, syms.syms[role].path),
                 span: self.d.bindings.iter().find(|b| b.role == role).map_or(syms.syms[role].span, |b| b.span),
             });
@@ -674,6 +678,7 @@ impl<'a> Elab<'a> {
                 id: format!("{path}#closes-descendants"),
                 kind: SealKind::Descendants { family: t, concrete: self.m.entity(t).expect("entity").concrete.clone() },
                 owner: self.owners[scope],
+                assumption: assumption(&decl.notes),
                 text: format!("closes entity *({path})"),
                 span: decl.header,
             });

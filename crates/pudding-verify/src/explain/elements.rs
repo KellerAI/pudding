@@ -119,10 +119,16 @@ pub fn elements(m: &Model) -> Vec<Element> {
         k.emissions.iter().for_each(|c| add(&c.id, Sort::Delivery, &c.text, c.assumption.as_ref(), c.span));
         k.bounds.iter().for_each(|c| add(&c.id, Sort::Bound, &c.text, c.assumption.as_ref(), c.span));
         k.restrictions.iter().for_each(|c| add(&c.id, Sort::Bound, &c.text, c.assumption.as_ref(), c.span));
-        k.policies.iter().filter(|p| !p.dormant).for_each(|p| add(&p.id, policy(p), &p.text, None, p.span));
+        k.policies
+            .iter()
+            .filter(|p| !p.dormant)
+            .for_each(|p| add(&p.id, policy(p), &p.text, p.assumption.as_ref(), p.span));
     }
-    m.policies.iter().filter(|p| !p.dormant).for_each(|p| add(&p.id, policy(p), &p.text, None, p.span));
-    m.inventories.iter().for_each(|i| add(&i.id, Sort::Inventory, &i.text, None, i.span));
+    m.policies
+        .iter()
+        .filter(|p| !p.dormant)
+        .for_each(|p| add(&p.id, policy(p), &p.text, p.assumption.as_ref(), p.span));
+    m.inventories.iter().for_each(|i| add(&i.id, Sort::Inventory, &i.text, i.assumption.as_ref(), i.span));
     for r in &m.roles {
         let text = format!("uses {} as {}", r.implementation, r.role);
         add(&r.id, Sort::Binding, &text, None, r.span);
@@ -134,7 +140,7 @@ pub fn elements(m: &Model) -> Vec<Element> {
             SealKind::Final { .. } => Sort::Finality,
             SealKind::Bound { .. } => Sort::Binding,
         };
-        add(&s.id, sort, &s.text, None, s.span);
+        add(&s.id, sort, &s.text, s.assumption.as_ref(), s.span);
     }
     out
 }
@@ -144,7 +150,8 @@ pub fn element_id<'a>(m: &'a Model, premise: &'a str) -> &'a str {
     m.claims.iter().find(|c| c.id == premise).map_or(premise, |c| &c.declaration)
 }
 
-/// The same run with everything that is withdrawn named in `without`, by element.
+/// The same run with everything that is withdrawn named in `without`, by element. It does not know of marked
+/// clauses that stay and do not count, so it can prove what `--no-assumptions` refuses.
 pub fn explicit(m: &Model, options: &Options) -> Result<Options, VerifyError> {
     let off: BTreeSet<String> = withdrawn(m, options)?.iter().map(|id| element_id(m, id).to_string()).collect();
     Ok(Options {

@@ -1,0 +1,10 @@
+exit = 1
+note = "`set` and then `copy` make ~c true. Each part of `h` is a goal of its own in the induction: a proof that used the part about ~a may not stand on the part about ~b once the first is dropped. It was Satisfied. Derived from the semantics, and pudding-ref agrees."
+
+[[claim]]
+id = "Job.g"
+verdict = "Violated"
+
+[[claim]]
+id = "Job.h"
+verdict = "Violated"

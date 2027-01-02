@@ -69,7 +69,8 @@ pub(crate) fn why_not(request: &Request) -> Result<Answer, Stop> {
         }
     };
     // Everything withdrawn is named from here on, so that it can be restored one by one.
-    let run = explicit(m, &run_options(&d, request)?).map_err(failed)?;
+    let asked_for = run_options(&d, request)?;
+    let run = explicit(m, &asked_for).map_err(failed)?;
     let candidates = named(m, &run, &id, &request.options.candidates)?;
     let outcome = check(m, &run)?;
     let found = results(m, &outcome, &id);
@@ -77,6 +78,23 @@ pub(crate) fn why_not(request: &Request) -> Result<Answer, Stop> {
 
     let mut p = Page(String::new());
     let mut json = Json::obj([("id", id.as_str().into()), ("withdrawn", strings(&run.without))]);
+    // What `--no-assumptions` refuses though it holds without the marked restrictions. Nothing that could be
+    // restored would help.
+    let strict = if bad.is_none() && asked_for.no_assumptions { Some(check(m, &asked_for)?) } else { None };
+    let refused = strict.as_ref().and_then(|o| results(m, o, &id).into_iter().find(|c| !is_satisfied(c)));
+    if let Some(bad) = refused {
+        let claim = crate::verdicts::claim(m, &d.set, bad, "start");
+        title(&mut p, &claim);
+        json.set("claim", claim.to_json());
+        json.set("failure", failure(m, &mut p, bad));
+        let why = "--no-assumptions refuses it, and withdraws nothing whose return would help";
+        p.line(2, why);
+        json.set("note", why);
+        for key in ["relevant", "candidates", "trials", "suggestions"] {
+            json.set(key, Json::Array(vec![]));
+        }
+        return Ok(Answer { exit: Exit::Pass, text: p.0, result: json });
+    }
     let Some(bad) = bad else {
         let why = match (found.is_empty(), is_method) {
             (false, _) => format!("{id} is satisfied, so there is nothing to explain. See `pudding explain {id}`."),

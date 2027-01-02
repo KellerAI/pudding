@@ -4,6 +4,7 @@
 use pudding_cli::golden::TempDir;
 use pudding_cli::report::{EvidenceStatus, Report, Status, TargetKind, Verdict};
 use pudding_util::Json;
+use std::collections::BTreeSet;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -325,7 +326,7 @@ fn warnings_prevent_acceptance_only_if_asked() {
     let p = Project::new(&[("m.pudding", WARNED), ("bad.pudding", "entity Job:\n    assumes true\n")]);
     let (exit, plain) = p.report(&["check", "m.pudding"]);
     let codes: Vec<&str> = plain.diagnostics.iter().map(|d| d.code.as_str()).collect();
-    assert_eq!((exit, plain.acceptance.accepted, codes.clone()), (0, true, vec!["W2002", "W2001"]));
+    assert_eq!((exit, plain.acceptance.accepted, codes.clone()), (0, Some(true), vec!["W2002", "W2001"]));
 
     let run = |selected: &[&str]| {
         let flags = selected.iter().flat_map(|s| ["--fail-on-warning", s]);
@@ -342,7 +343,7 @@ fn warnings_prevent_acceptance_only_if_asked() {
     ] {
         let (exit, r) = run(selected);
         assert_eq!((exit, r.acceptance.reasons.len()), (i32::from(reasons > 0), reasons), "{selected:?}");
-        assert_eq!(r.acceptance.accepted, reasons == 0);
+        assert_eq!(r.acceptance.accepted, Some(reasons == 0));
         // Codes, severities and verdicts stay.
         assert_eq!((&r.diagnostics, &r.claims), (&plain.diagnostics, &plain.claims));
     }
@@ -485,7 +486,7 @@ fn a_preview_says_so_whatever_it_finds() {
     let p = Project::new(&[("m.pudding", LAMP)]);
     for (target, exit) in [("Lamp.shining", 1), ("Lamp.either", 0)] {
         let (got, r) = p.report(&["check", "m.pudding", target, "--offline"]);
-        assert_eq!((got, r.acceptance.mode.offline, r.acceptance.accepted), (exit, true, false), "{target}");
+        assert_eq!((got, r.acceptance.mode.offline, r.acceptance.accepted), (exit, true, Some(false)), "{target}");
         let (_, text, _) = p.pd(&["check", "m.pudding", target, "--offline"]);
         assert!(text.contains(pudding_cli::render::PREVIEW_BANNER), "{text}");
     }
@@ -505,7 +506,7 @@ fn a_preview_says_so_whatever_it_finds() {
 fn an_empty_design_is_not_accepted() {
     let rejected = |p: &Project, args: &[&str]| {
         let (exit, r) = p.report(args);
-        assert_eq!((exit, r.acceptance.accepted), (1, false), "{args:?}");
+        assert_eq!((exit, r.acceptance.accepted), (1, Some(false)), "{args:?}");
         assert_eq!(r.acceptance.reasons, ["the design is empty"], "{args:?}");
         let (_, text, _) = p.pd(args);
         assert!(text.contains("\nNOT ACCEPTED\n"), "{text}");
@@ -726,4 +727,301 @@ entity Lamp:
         assert_eq!((exit, r.evidence.items[0].status), (1, EvidenceStatus::Blocked));
         assert!(p.refused(&["check", "m.pudding", "--reuse-receipts", "--offline"]).contains("--offline"));
     }
+}
+
+// ---- `:: assumption` on every kind of clause ----
+
+/// `BODY` is the body of `Desk.go`. `Desk.send` and `Desk.go` can emit `Sent`.
+const SENDING: &str = "\
+effect Sent():
+    permits Desk.* generates self
+effect Other():
+    permits Desk.* generates self
+final entity Desk:
+    attribute ~on(self) := opaque \"On\"
+    closed action *:
+        action send():
+            accepts if true
+            generates Sent()
+        action go() returns Desk:
+            BODY
+";
+
+/// Every step keeps the goal because of `BODY`.
+const KEEPING: &str = "\
+final entity Desk:
+    attribute ~bad(self) := opaque \"Bad\"
+    ensures ~s := !self.~bad() if first or new(self)
+    requires ~g := !self.~bad()
+    BODY
+";
+
+/// A body, in which the marked clause has the mark below it, the ID of the clause, and whether the proof of
+/// the one goal rests on it.
+const MARKED: &[(&str, &str, &str, bool)] = &[
+    (SENDING, "ensures self.~on()\n    MARK\nrequires self.~on()", "Desk.go#ensures[1]", true),
+    (SENDING, "rejects if !self.~on()\n    MARK\nchanges nothing\nrequires self.~on()", "Desk.go#rejects[1]", true),
+    (SENDING, "accepts if true\n    MARK\nensures self.~on()\nrequires self.~on()", "Desk.go#accepts[1]", false),
+    (
+        SENDING,
+        "returns some d: Desk where d = self\n    MARK\nrequires result = self",
+        "Desk.go#returns[1]",
+        true,
+    ),
+    (SENDING, "changes nothing\n    MARK\nrequires self.~on() or !old(self.~on())", "Desk.go#changes[1]", true),
+    (SENDING, "invokes self.send()\n    MARK\nrequires generated Sent()", "Desk.go#invokes[1]", true),
+    (SENDING, "generates Sent()\n    MARK\nrequires generated Sent()", "Desk.go#generates[1]", true),
+    (SENDING, "generates only Other\n    MARK\nrequires !generated Sent()", "Desk.go#generates-only[1]", true),
+    (SENDING, "never generates Sent\n    MARK\nrequires !generated Sent()", "Desk.go#never-generates[1]", true),
+    (
+        SENDING,
+        "generates Sent only while false\n    MARK\nrequires !generated Sent()",
+        "Desk.go#generates-only-while[1]",
+        false,
+    ),
+    (SENDING, "invokes only self.go\n    MARK\nrequires true", "Desk.go#invokes-only[1]", false),
+    (SENDING, "never invokes self.send\n    MARK\nrequires true", "Desk.go#never-invokes[1]", false),
+    (SENDING, "invokes self.send only while false\n    MARK\nrequires true", "Desk.go#invokes-only-while[1]", false),
+    (SENDING, "blocks tree generates Sent\n    MARK\nrequires !generated Sent()", "Desk.go#blocks[1]", true),
+    (KEEPING, "closes action *\n    MARK", "Desk#closes-actions", true),
+    (KEEPING, "closed action *:\n    action go():\n        changes nothing\n    MARK", "Desk#closes-actions", true),
+    (KEEPING, "closed * changes Desk.~bad():\n    pass\n    MARK", "Desk#closed[1]", true),
+    (KEEPING, "closed * changes Desk.~bad():\n    pass\n        MARK", "Desk#closed[1]", true),
+    // On a row it is about the list, which is what the proof relies on.
+    (
+        KEEPING,
+        "closed * changes Desk.~bad():\n    self.go changes self.~bad()\n        MARK\naction go():\n    changes nothing",
+        "Desk#closed[1]",
+        true,
+    ),
+    (
+        KEEPING,
+        "blocks * invokes self.go\n    MARK\nclosed action *:\n    action go():\n        changes only self.~bad()",
+        "Desk#blocks[1]",
+        true,
+    ),
+    // The mark on a group is on each of its rules.
+    (
+        KEEPING,
+        "blocks:\n    * invokes self.go\n    MARK\nclosed action *:\n    action go():\n        changes only self.~bad()",
+        "Desk#blocks[1]",
+        true,
+    ),
+    (
+        KEEPING,
+        "blocks:\n    * invokes self.go\n        MARK\nclosed action *:\n    action go():\n        changes only self.~bad()",
+        "Desk#blocks[1]",
+        true,
+    ),
+    (
+        KEEPING,
+        "permits * invokes self.go\n    MARK\nclosed action *:\n    guarded action go():\n        changes nothing",
+        "Desk#permits[1]",
+        false,
+    ),
+    (
+        "abstract entity Desk:\n    attribute ~bad(self) := opaque \"Bad\"\nfinal entity Good(Desk):\n    \
+         ensures ~s := !self.~bad()\nrequires ~g := for all Desk(d): !d.~bad()\nBODY\n",
+        "closes entity *(Desk)\n    MARK",
+        "Desk#closes-descendants",
+        true,
+    ),
+    (
+        "final entity Desk:\n    requires ~g := !new(self) or first\nBODY\n",
+        "blocks * creates Desk\n    MARK",
+        "root#blocks[1]",
+        true,
+    ),
+    (REACHING, "permits * invokes self.go\n    MARK", "Desk#permits[1]", true),
+    (
+        "private model Bank:\n    final entity Desk:\n        attribute ~bad(self) := opaque \"Bad\"\n        ensures \
+         ~s := !self.~bad() if first or new(self)\n        requires ~g := !self.~bad()\n        BODY\n",
+        "MARK",
+        "Bank.Desk#final",
+        true,
+    ),
+    (
+        "final entity Desk:\n    attribute ~on(self) := opaque \"On\"\n    ensures ~s := !self.~on() if first or \
+         new(self)\n    closed action *:\n        action go():\n            BODY\nrequires g := reachable (for some \
+         Desk(d): d.~on())\n",
+        "accepts if true\n    MARK\nensures self.~on()",
+        "Desk.go#accepts[1]",
+        true,
+    ),
+];
+
+/// Everybody who is permitted to can turn it on.
+const REACHING: &str = "\
+final entity Desk:
+    attribute ~on(self) := opaque \"On\"
+    ensures ~s := !self.~on() if first or new(self)
+    closed action *:
+        guarded action go():
+            accepts if true
+            ensures self.~on()
+    BODY
+requires g := reachable (for some Desk(d): d.~on())
+";
+
+/// Marked clauses without which the design would do less wrong, or owe less.
+const REFUSED: &[(&str, &str, &str, bool)] = &[
+    (
+        KEEPING,
+        "permits * invokes self.go\n    MARK\nclosed action *:\n    guarded action go():\n        changes only self.~bad()",
+        "Desk#permits[1]",
+        false,
+    ),
+    (SENDING, "accepts if true\n    MARK\nensures self.~on()\nensures !self.~on()", "Desk.go#accepts[1]", false),
+    (SENDING, "accepts if true\nensures self.~on()\nensures !self.~on()\n    MARK", "Desk.go#ensures[2]", false),
+    (SENDING, "invokes self.send()\n    MARK\nrequires !generated Sent()", "Desk.go#invokes[1]", false),
+    (SENDING, "generates Sent()\n    MARK\nrequires !generated Sent()", "Desk.go#generates[1]", false),
+];
+
+/// `Desk.go` can finish only because of the marked clause, which no proof names.
+const FINISHING: &[(&str, &str, &str, bool)] = &[
+    (CALLING, "accepts if true\n    MARK", "Desk.a#accepts[1]", false),
+    (CALLING, "accepts if self.~on()\naccepts if !self.~on()\n    MARK", "Desk.a#accepts[2]", false),
+];
+
+const CALLING: &str = "\
+final entity Desk:
+    attribute ~on(self) := opaque \"On\"
+    closed action *:
+        action a():
+            BODY
+        action go():
+            accepts if true
+            invokes self.a()
+";
+
+/// The design with the body in it, and the mark in the body.
+fn with_mark(around: &str, body: &str) -> String {
+    let indent = " ".repeat(around.lines().find(|l| l.trim() == "BODY").unwrap().len() - "BODY".len());
+    let body = body.replace("MARK", ":: assumption \"Trust me\"").replace('\n', &format!("\n{indent}"));
+    around.replace("BODY", &body)
+}
+
+/// Without such a clause the design does less or owes less, so it is not withdrawn.
+fn grants_or_demands(id: &str) -> bool {
+    ["#permits[", "#accepts[", "#invokes[", "#generates["].iter().any(|kind| id.contains(kind))
+}
+
+/// A clause with the mark is a premise like an `ensures` with the mark: proofs that rest on it say so, and
+/// `--no-assumptions` does not accept them. It withdraws what only forbids something, as `--without` does.
+#[test]
+fn an_assumption_counts_on_every_kind_of_clause() {
+    let p = Project::new(&[]);
+    for (around, body, id, rests) in MARKED {
+        p.write("m.pudding", &with_mark(around, body));
+        let (exit, r) = p.report(&["check", "m.pudding"]);
+        let listed: Vec<&str> = r.assumptions.iter().map(|a| a.id.as_str()).collect();
+        assert_eq!(listed, [*id], "{body}");
+        assert_eq!(r.assumptions[0].reason, "Trust me");
+        assert!(r.diagnostics.iter().all(|d| d.code != "W2002"), "{body}");
+        for c in &r.claims {
+            assert_eq!(c.supports.iter().any(|s| s == id), c.assumptions_relied_on == [*id], "{}: {body}", c.id);
+        }
+        let relying: Vec<_> = r.claims.iter().filter(|c| !c.assumptions_relied_on.is_empty()).collect();
+        assert_eq!(!relying.is_empty(), *rests, "{body}");
+
+        let (strict, without) = (p.report(&["check", "m.pudding", "--no-assumptions"]), ["--without", id]);
+        if grants_or_demands(id) {
+            for c in strict.1.claims.iter().filter(|c| c.assumptions_relied_on == [*id]) {
+                assert_eq!(c.verdict, Some(Verdict::Unsupported), "{body}");
+                assert_eq!(c.limitation.as_ref().unwrap().code, "L-assumption");
+            }
+        } else {
+            let (other, withdrawn) = p.report(&[&["check", "m.pudding"][..], &without].concat());
+            assert_eq!(
+                (strict.0, &strict.1.claims, &strict.1.checks),
+                (other, &withdrawn.claims, &withdrawn.checks),
+                "{body}"
+            );
+        }
+        if *rests {
+            assert_eq!((exit, strict.0), (0, 1), "{body}");
+            let (_, text, _) = p.pd(&["check", "m.pudding"]);
+            assert!(text.contains(&format!("relies on assumptions: {id}\n")), "{text}");
+            let (_, why, _) = p.pd(&["explain", "m.pudding", &relying[0].id]);
+            // What only allows something is not among what it lists, and behind `reachable` it finds too little.
+            let omitted = id.contains("#permits[") || around.contains("reachable");
+            assert!(why.contains("ASSUMPTION: Trust me") || omitted, "{why}");
+        }
+    }
+}
+
+/// Whatever a plain check refuses, `--no-assumptions` refuses as well.
+#[test]
+fn no_assumptions_never_accepts_what_a_plain_check_refuses() {
+    let p = Project::new(&[]);
+    let refused = |r: &Report| {
+        let claims = r.claims.iter().filter(|c| !matches!(c.verdict, None | Some(Verdict::Satisfied)));
+        let c = &r.checks;
+        let checks = [("consistency", &c.consistency), ("feasibility", &c.feasibility)].into_iter();
+        let checks = checks.filter(|(_, c)| !matches!(c.status, Status::Passed | Status::NotApplicable));
+        claims.map(|c| c.id.clone()).chain(checks.map(|(name, _)| name.to_string())).collect::<BTreeSet<_>>()
+    };
+    for (around, body, id, _) in MARKED.iter().chain(REFUSED).chain(FINISHING) {
+        p.write("m.pudding", &with_mark(around, body));
+        let (exit, plain) = p.report(&["check", "m.pudding"]);
+        let (strict_exit, strict) = p.report(&["check", "m.pudding", "--no-assumptions"]);
+        assert!(refused(&strict).is_superset(&refused(&plain)), "{id}: {body}");
+        assert!(strict_exit != 0 || exit == 0, "{id}: {body}");
+        // What was only searched is not called proved.
+        let detail = strict.checks.feasibility.detail.as_deref().unwrap_or_default();
+        let searched = strict.checks.feasibility_bound.is_some();
+        assert_eq!(searched, detail.contains("a bounded search"), "{id}: {body}: {detail}");
+        let refuted = |r: &Report| {
+            let all = r.claims.iter().filter(|c| matches!(c.verdict, Some(Verdict::Violated | Verdict::Conflicted)));
+            all.map(|c| c.id.clone()).collect::<BTreeSet<_>>()
+        };
+        assert!(refuted(&strict).is_superset(&refuted(&plain)), "{id}: {body}");
+        // A design without the clause owes less, so what is wrong with it is not wrong with this one.
+        if grants_or_demands(id) {
+            assert_eq!(refuted(&strict), refuted(&plain), "{id}: {body}");
+        }
+    }
+    for (around, body, id, _) in REFUSED {
+        p.write("m.pudding", &with_mark(around, body));
+        assert_eq!(p.report(&["check", "m.pudding"]).0, 1, "{id}: {body}");
+    }
+    for (around, body, id, _) in FINISHING {
+        p.write("m.pudding", &with_mark(around, body));
+        assert_eq!(p.report(&["check", "m.pudding"]).0, 0, "{id}: {body}");
+        let (exit, strict) = p.report(&["check", "m.pudding", "--no-assumptions"]);
+        let go = strict.claims.iter().find(|c| c.id == "Desk.go").unwrap();
+        assert_eq!((exit, go.verdict), (1, Some(Verdict::Unsupported)), "{id}: {body}");
+        assert!(go.limitation.as_ref().unwrap().text.ends_with(id));
+    }
+}
+
+/// What is refused because of a clause that stays is not called proved by any other command.
+#[test]
+fn a_marked_demand_is_named_by_every_command() {
+    let p = Project::new(&[]);
+    p.write("m.pudding", &with_mark(SENDING, "generates Sent()\n    MARK\nrequires generated Sent()"));
+    for command in ["explain", "why-not"] {
+        let (_, text, _) = p.pd(&[command, "m.pudding", "Desk.go#requires[1]", "--no-assumptions"]);
+        assert!(text.contains("relies on the assumption Desk.go#generates[1]"), "{text}");
+    }
+    assert_eq!(p.pd(&["ways", "m.pudding", "Desk.go#requires[1]", "--supports", "--no-assumptions"]).0, 1);
+    assert_eq!(p.pd(&["ways", "m.pudding", "Desk.go#requires[1]", "--supports"]).0, 0);
+}
+
+/// Where the mark changes nothing there is a warning.
+#[test]
+fn an_assumption_that_changes_nothing_is_warned_about() {
+    let p = Project::new(&[]);
+    p.write("m.pudding", &with_mark(SENDING, "pass\n    MARK"));
+    let (_, r) = p.report(&["check", "m.pudding"]);
+    assert!(r.assumptions.is_empty());
+    assert!(r.diagnostics.iter().any(|d| d.code == "W2002"));
+}
+
+/// On a goal the mark changes nothing, as W2002 says, and keeps no command from running.
+#[test]
+fn an_assumption_on_a_goal_withdraws_nothing() {
+    let p = Project::new(&[("m.pudding", WARNED)]);
+    assert_eq!(p.pd(&["check", "m.pudding", "--no-assumptions"]).0, 0);
+    assert_eq!(p.pd(&["ways", "m.pudding", "Job.either", "--supports", "--no-assumptions"]).0, 0);
 }

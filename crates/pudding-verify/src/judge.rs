@@ -3,6 +3,7 @@
 //! The pipeline for a goal is `Start → Base → Preservation → Classify`. Everything that looks at
 //! one world is here. What needs steps goes through [`StepAnalysis`].
 
+use crate::assumptions;
 use crate::behavior::{as_formula, definitions, nature, successes, Film, Nature, Reel};
 use crate::encode::Blocked;
 use crate::engine::{blocked_text, describe, Engine, StartSearch, When};
@@ -264,6 +265,29 @@ fn verify_shielded(m: &Model, options: &Options, steps: &dyn StepAnalysis) -> Re
     }
 }
 
+/// The analysis that the options ask for. With `--no-assumptions` it is made for the design as it is,
+/// without the marked restrictions, without the marked grants and demands and without both, and
+/// [`assumptions::strict`] says what stands.
+fn verify_marked(m: &Model, options: &Options, steps: &dyn StepAnalysis) -> Result<Outcome, VerifyError> {
+    if !options.no_assumptions || assumptions::premises(m).is_empty() {
+        return verify_shielded(m, options, steps);
+    }
+    let as_it_is = Options { no_assumptions: false, ..options.clone() };
+    let plain = verify_shielded(m, &as_it_is, steps)?;
+    let restricted = !assumptions::restrictions(m).is_empty();
+    let unrestricted = restricted.then(|| verify_shielded(m, options, steps)).transpose()?;
+    let granted = assumptions::grants_and_demands(m);
+    let (mut ungranted, mut unmarked) = (None, None);
+    if !granted.is_empty() {
+        let without: Vec<String> = options.without.iter().cloned().chain(granted).collect();
+        ungranted = Some(verify_shielded(m, &Options { without: without.clone(), ..as_it_is }, steps)?);
+        if restricted {
+            unmarked = Some(verify_shielded(m, &Options { without, ..options.clone() }, steps)?);
+        }
+    }
+    Ok(assumptions::strict(m, assumptions::Analyses { plain, unrestricted, ungranted, unmarked }))
+}
+
 /// The outcome when nothing could be analyzed.
 fn nothing(m: &Model, options: &Options, limitation: &Limitation) -> Result<Outcome, VerifyError> {
     let wanted = |id: &str, declaration: &str| options.claim.as_ref().is_none_or(|c| c == id || c == declaration);
@@ -305,9 +329,9 @@ fn nothing(m: &Model, options: &Options, limitation: &Limitation) -> Result<Outc
 }
 
 pub fn verify_with(m: &Model, options: &Options, steps: &dyn StepAnalysis) -> Result<Outcome, VerifyError> {
-    let mut out = verify_shielded(m, options, steps)?;
+    let mut out = verify_marked(m, options, steps)?;
     if options.open_inventories && options.world.is_none() {
-        let closed = verify_shielded(m, &Options { open_inventories: false, ..options.clone() }, steps)?;
+        let closed = verify_marked(m, &Options { open_inventories: false, ..options.clone() }, steps)?;
         out.solver.checks += closed.solver.checks;
         for r in out.claims.iter_mut().filter(|r| matches!(r.kind, Kind::Goal | Kind::Given)) {
             if let Some(before) = closed.claims.iter().find(|c| c.id == r.id) {
@@ -497,17 +521,6 @@ fn verify_once(m: &Model, options: &Options, steps: &dyn StepAnalysis) -> Result
         });
     }
 
-    let assumptions = m.claims.iter().filter_map(|c| Some((c.id.clone(), c.assumption.clone()?, c.span)));
-    let clauses = m
-        .methods
-        .iter()
-        .flat_map(|m| m.contract.ensures.iter().filter_map(|c| Some((c.id.clone(), c.assumption.clone()?, c.span))));
-    let mut listed: Vec<Assumption> = vec![];
-    for (id, reason, span) in assumptions.chain(clauses) {
-        if listed.iter().all(|a| a.id != id) {
-            listed.push(Assumption { id, reason, span });
-        }
-    }
     crate::usable::label_gaps(m, &mut claims);
     let mut usability = feasibility.usability;
     usability.extend(crate::usable::unused(m, &Authority::with(m, run.engine.policies().for_proofs())));
@@ -524,7 +537,7 @@ fn verify_once(m: &Model, options: &Options, steps: &dyn StepAnalysis) -> Result
         claims,
         dependency_checks,
         not_applicable,
-        assumptions: listed,
+        assumptions: assumptions::listed(m),
         solver,
     })
 }
@@ -536,10 +549,7 @@ pub(crate) fn withdrawn(m: &Model, options: &Options) -> Result<BTreeSet<String>
         off.extend(premises(m, id)?);
     }
     if options.no_assumptions {
-        off.extend(m.claims.iter().filter(|c| c.assumption.is_some()).map(|c| c.id.clone()));
-        off.extend(
-            m.methods.iter().flat_map(|m| &m.contract.ensures).filter(|c| c.assumption.is_some()).map(|c| c.id.clone()),
-        );
+        off.extend(assumptions::restrictions(m).into_iter().map(String::from));
     }
     if options.open_inventories {
         off.extend(m.seals.iter().filter(|s| s.kind.is_inventory()).map(|s| s.id.clone()));
@@ -891,11 +901,7 @@ impl<'m, 's> Run<'m, 's> {
                 all.extend(dependencies);
             }
         }
-        let clauses = || m.methods.iter().flat_map(|x| &x.contract.ensures);
-        let assumed = |id: &String| {
-            m.claims.iter().any(|c| c.id == *id && c.assumption.is_some())
-                || clauses().any(|c| c.id == *id && c.assumption.is_some())
-        };
+        let assumed = assumptions::premises(m);
         // Which implementation a role has says what the text is about, whatever the solver made of it (D79).
         let mut relations = BTreeSet::new();
         formula.walk(&mut |e| {
@@ -917,7 +923,7 @@ impl<'m, 's> Run<'m, 's> {
         let texts = texts.chain([declaration]).chain(relations.iter().map(|r| m.relation(*r).path.as_str()));
         let chosen: Vec<String> = texts.filter_map(|id| m.readings.get(id)).flatten().cloned().collect();
         all.extend(chosen);
-        r.assumptions_relied_on = all.iter().filter(|id| assumed(id)).cloned().collect();
+        r.assumptions_relied_on = all.iter().filter(|id| assumed.contains(id.as_str())).cloned().collect();
         let commits = |id: &String| {
             use Timing::*;
             let compares = |c: &Claim| matches!(c.timing, Arrival | StartOrArrival | Step);

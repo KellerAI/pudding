@@ -1,0 +1,7 @@
+final entity Desk:
+    attribute ~bad(self) := opaque "Bad"
+    ensures ~s := !self.~bad() if first or new(self)
+    closed * changes Desk.~bad():
+        pass
+        :: assumption "nobody else writes it"
+    requires ~g := !self.~bad()

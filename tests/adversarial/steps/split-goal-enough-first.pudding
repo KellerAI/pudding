@@ -1,0 +1,19 @@
+final entity Job:
+    attribute ~a(self) := opaque "A"
+    attribute ~b(self) := opaque "B"
+    attribute ~c(self) := opaque "C"
+    attribute ~d(self) := opaque "D"
+
+    ensures ~start := (!self.~a() and !self.~b() and !self.~c() and !self.~d()) if (first or new(self))
+    requires ~g := !self.~c()
+    requires h := (always !self.~a()) and (always !self.~b())
+
+    closed action *:
+        action copy():
+            accepts if true
+            changes only self.~c()
+            ensures self.~c() = self.~a()
+        action set():
+            accepts if true
+            changes only self.~b()
+            ensures self.~b()

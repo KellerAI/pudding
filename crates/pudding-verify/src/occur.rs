@@ -9,7 +9,7 @@
 use crate::acts::*;
 use crate::behavior::{is_behavioral, method_domain, selected, some_success, Chosen};
 use crate::encode::*;
-use crate::induct::{Entries, Failure, Induction, Whole};
+use crate::induct::{Entries, Failure, Induction, Whole, UNREPEATED};
 use crate::layout::{Class, Layout, Openness};
 use crate::prover::Attempt;
 use crate::replay::{target_of, Confirmed};
@@ -536,7 +536,7 @@ impl<'m> Induction<'m> {
             match self.holds(c, i)? {
                 None => {
                     let proof = self.needed(None, &c.formula, |s| Ok(s.holds(c, i)?.is_none()))?;
-                    return Ok(Ok(proof));
+                    return Ok(proof.ok_or_else(Failure::unrepeated));
                 }
                 failed => why = why.or(failed),
             }
@@ -746,7 +746,7 @@ impl<'m> Induction<'m> {
             Ok(failed.is_none())
         };
         if holds(self)? {
-            return self.needed(None, p, holds).map(Some);
+            return self.needed(None, p, holds);
         }
         let willing = |x: &&'m Method| {
             let free = !x.contract.accepts.is_empty() && x.contract.calls.is_empty() && x.params.is_empty();
@@ -779,7 +779,7 @@ impl<'m> Induction<'m> {
                 Ok(sure)
             };
             if holds(self)? {
-                let proof = self.needed(None, p, holds)?;
+                let Some(proof) = self.needed(None, p, holds)? else { return Ok(None) };
                 let grants = self.granted(holds)?;
                 return Ok(Some(proof.and_on(grants)));
             }
@@ -875,7 +875,7 @@ impl<'m> Induction<'m> {
         if !holds(self)? {
             return Ok(Err(why.take()));
         }
-        let proof = self.needed(None, body, holds)?;
+        let Some(proof) = self.needed(None, body, holds)? else { return Ok(Err(UNREPEATED.into())) };
         let grants = self.granted(holds)?;
         Ok(Ok(proof.and_on(grants)))
     }

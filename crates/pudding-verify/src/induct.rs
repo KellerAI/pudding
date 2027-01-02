@@ -48,6 +48,25 @@ pub struct Subject<'m> {
     pub lemma: Option<Vec<String>>,
 }
 
+/// A name of its own for each goal. A claim that is taken apart gives several goals with one id, and a proof
+/// that used one of them says nothing about the others. The first has the id of the claim for its name.
+/// Ids have no spaces, so no name is the id of another claim.
+fn names(goals: &[Subject]) -> (Vec<String>, HashMap<String, usize>) {
+    let mut met: HashMap<&str, usize> = HashMap::new();
+    let mut name = |id| {
+        let n = met.entry(id).and_modify(|n| *n += 1).or_insert(1);
+        if *n == 1 {
+            id.to_string()
+        } else {
+            format!("{id} part {n}")
+        }
+    };
+    let names: Vec<String> = goals.iter().map(|g| name(&g.claim.id)).collect();
+    let places: HashMap<String, usize> = names.iter().cloned().enumerate().map(|(i, name)| (name, i)).collect();
+    assert_eq!(places.len(), names.len(), "each goal of an induction has a name of its own");
+    (names, places)
+}
+
 /// The entries for which a clause about a method was proved.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Entries {
@@ -98,6 +117,9 @@ struct Answer {
     result: Option<Val>,
 }
 
+/// A proof was found once, and not again when it was asked what it rests on. Then it does not count.
+pub(crate) const UNREPEATED: &str = "a proof was found and could not be repeated";
+
 /// Why a goal was dropped.
 #[derive(Clone, Debug)]
 pub struct Failure {
@@ -107,10 +129,28 @@ pub struct Failure {
     pub unknown: Option<String>,
 }
 
+impl Failure {
+    pub(crate) fn unrepeated() -> Failure {
+        Failure { action: "it was not shown a second time".into(), unknown: Some(UNREPEATED.into()) }
+    }
+}
+
+/// What was found out about an obligation before.
 #[derive(Clone, Debug)]
 enum Found {
+    /// This counts as long as all its premises are in force.
     Proved(Proof),
-    Failed(Option<String>),
+    Failed(Failed),
+}
+
+/// Nothing was proved from these premises. That says something only where there are no others.
+#[derive(Clone, Debug)]
+struct Failed {
+    unknown: Option<String>,
+    /// Goals in force.
+    active: BTreeSet<usize>,
+    /// Limits that were withdrawn, of those that are premises: see [`Induction::withdrawn_premises`].
+    off: BTreeSet<String>,
 }
 
 /// The result for one goal: what the proof that steps keep it rests on, or why there is none.
@@ -141,8 +181,8 @@ pub struct Induction<'m> {
     known: HashMap<RulesKey, Rules<'m>>,
     /// The part of the model to which a trial is confined.
     slice: Option<Slice>,
-    /// Results of [`Induction::never_succeeds`], for a method, a kind of entry and a number of lemmas.
-    never: HashMap<(MethodId, bool, usize), Option<Proof>>,
+    /// Results of [`Induction::never_succeeds`] within one search for a support.
+    never: HashMap<Never, Option<Proof>>,
     /// Trials so far, and attempts to prove something.
     work: usize,
     pub(crate) prover: Prover<'m>,
@@ -152,6 +192,9 @@ pub struct Induction<'m> {
     pub(crate) inside_givens: HashMap<GivenId, Binding>,
     pub(crate) constraints: Vec<&'m Claim>,
     pub(crate) goals: Vec<Subject<'m>>,
+    /// What premises call each goal, and the same the other way round. See [`names`].
+    names: Vec<String>,
+    places: HashMap<String, usize>,
     /// How many of the goals somebody asked for. The rest are constraints on committed worlds, which are
     /// tried as invariants inside steps.
     asked: usize,
@@ -164,7 +207,8 @@ pub struct Induction<'m> {
     pub(crate) active: BTreeSet<usize>,
     /// Of whom goals are required inside a step.
     whom: Whom,
-    /// Results by obligation. Its text determines the obligation, whatever policies led to it.
+    /// Results by obligation. Its text determines the obligation, whatever policies led to it: what has no premise
+    /// of its own has to be in the text, see [`Induction::terms_of`].
     cache: HashMap<(String, usize), Found>,
     pub(crate) used: BTreeMap<usize, Vec<Proof>>,
     counter: usize,
@@ -176,6 +220,19 @@ pub struct Induction<'m> {
     round: Option<Round>,
     /// What the contracts met so far in one invocation say about deliveries.
     told: Vec<Told>,
+}
+
+/// All that the answer of [`Induction::never_succeeds`] depends on, besides what stays as it is throughout a
+/// search for a support: the slice, the lemmas and the bindings.
+#[derive(PartialEq, Eq, Hash)]
+struct Never {
+    method: MethodId,
+    /// It is a step of its own.
+    outer: bool,
+    active: BTreeSet<usize>,
+    whom: Whom,
+    rules: RulesKey,
+    off: BTreeSet<String>,
 }
 
 /// All that a search for the support of some goals has to look at.
@@ -207,7 +264,7 @@ enum Deed {
 
 /// Of whom a goal is required at an instant inside a step. Each is a different invariant, and any of
 /// them will do.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 enum Whom {
     /// Objects that existed at the entry, wherever the goal speaks for all objects.
     Old,
@@ -434,6 +491,7 @@ impl<'m> Induction<'m> {
             }
         }
         let options = options.for_proofs();
+        let (names, places) = names(&goals);
         let (auth, facts) = shared.rules(m, &options);
         Ok(Induction {
             m,
@@ -457,6 +515,8 @@ impl<'m> Induction<'m> {
             readers: Readers::new(&reads),
             reads,
             goals,
+            names,
+            places,
             asked,
             active: BTreeSet::new(),
             whom: Whom::Old,
@@ -524,7 +584,14 @@ impl<'m> Induction<'m> {
         if !self.m.method(id).contract.calls.is_empty() {
             return Ok(None);
         }
-        let key = (id, outer, self.goals.iter().filter(|g| g.lemma.is_some()).count());
+        let key = Never {
+            method: id,
+            outer,
+            active: self.active.clone(),
+            whom: self.whom,
+            rules: (self.options.open_inventories, self.options.without.clone()),
+            off: self.prover.off.clone(),
+        };
         if let Some(known) = self.never.get(&key) {
             return Ok(known.clone());
         }
@@ -640,8 +707,10 @@ impl<'m> Induction<'m> {
                 drop(phase);
                 profile::add("candidates dropped", failed.len());
                 let news: Vec<usize> = kept.iter().copied().filter(|i| self.goals[*i].lemma.is_none()).collect();
+                // The proofs of all that was kept, from the last round.
+                let proofs = std::mem::take(&mut self.used);
                 for i in &news {
-                    out[*i] = Some(Ok(self.support(*i, &kept)?));
+                    out[*i] = Some(self.support(*i, &proofs)?.ok_or_else(Failure::unrepeated));
                 }
                 for i in &news {
                     if let Some(Ok(p)) = &out[*i] {
@@ -860,6 +929,7 @@ impl<'m> Induction<'m> {
                     && s.invocation(id, goal, entries, &above)?.is_none())
             })?;
             self.givens = established;
+            let Some(p) = p else { return Ok(Err(Failure::unrepeated())) };
             let entries = if full && entries == Entries::Committed { Entries::Reached } else { entries };
             return Ok(Ok((p, entries)));
         }
@@ -1001,6 +1071,8 @@ impl<'m> Induction<'m> {
     /// somebody.
     pub(crate) fn reached(&mut self, above: &BTreeSet<Actor>) -> Result<(), Trouble> {
         let mut set: Vec<usize> = (0..self.goals.len()).filter(|i| !self.two_state(*i)).collect();
+        // Bindings may have been read otherwise before.
+        self.cache.clear();
         loop {
             self.used.clear();
             self.active = set.iter().copied().collect();
@@ -1128,7 +1200,8 @@ impl<'m> Induction<'m> {
             return Ok(Err(why));
         }
         let (base, formula) = (self.goals[i].base.clone(), &self.goals[i].claim.formula);
-        Ok(Ok(self.needed(base, formula, |s| Ok(s.keeps_pair(a, i)?.is_none() && s.refused(i)?.is_none()))?))
+        let found = self.needed(base, formula, |s| Ok(s.keeps_pair(a, i)?.is_none() && s.refused(i)?.is_none()))?;
+        Ok(found.ok_or_else(Failure::unrepeated))
     }
 
     /// Every step by `a` meets the goal about its two ends: by all that it may change, or because the goal
@@ -1222,25 +1295,26 @@ impl<'m> Induction<'m> {
 
     // ---- Support ----
 
-    /// What the proof for goal `i` rests on.
-    fn support(&mut self, i: usize, kept: &[usize]) -> Result<Proof, Trouble> {
+    /// What the proof for goal `i` rests on, which is one of these.
+    fn support(&mut self, i: usize, proofs: &BTreeMap<usize, Vec<Proof>>) -> Result<Option<Proof>, Trouble> {
         let _phase = profile::span("support");
         // Goals used, directly or through others. They keep themselves.
-        self.breaks(kept)?;
+        self.used.clone_from(proofs);
         let group: Vec<usize> = self.rests_on(i).into_iter().collect();
         let (base, formula) = (self.goals[i].base.clone(), &self.goals[i].claim.formula);
         self.slice = self.slice(&group);
         self.known.clear();
+        self.never.clear();
         let out = self.needed(base, formula, |s| Ok(s.breaks(&group)?.is_empty()));
         self.slice = None;
         self.known.clear();
+        self.never.clear();
         self.reauthorize();
         out
     }
 
     fn invariant(&self, premise: &str) -> Option<usize> {
-        let id = premise.strip_prefix("inv:")?;
-        self.goals.iter().position(|g| g.claim.id == id)
+        self.places.get(premise.strip_prefix("inv:")?).copied()
     }
 
     /// Withdraw policies, seals and frames as long as `holds` still succeeds; the rest is needed.
@@ -1249,12 +1323,16 @@ impl<'m> Induction<'m> {
     /// Most of them have nothing to do with the goal, so they are withdrawn together, and in halves
     /// where that fails. The result is that of going through them one by one, because a proof that
     /// does without some of them also does without fewer.
+    ///
+    /// The proof is made once more at the end, from nothing that was found before, and only that one counts. A
+    /// solver that runs out of time may fail then although it did not before. All bounds are listed in that case
+    /// if it succeeds with them, and otherwise there is no proof.
     pub(crate) fn needed(
         &mut self,
         base: Option<Proof>,
         formula: &Expr,
         mut holds: impl FnMut(&mut Self) -> Result<bool, Trouble>,
-    ) -> Result<Proof, Trouble> {
+    ) -> Result<Option<Proof>, Trouble> {
         let (options, off) = (self.options.clone(), self.prover.off.clone());
         let mut needed = vec![];
         let (began, limit) = (self.work, self.work + SUPPORT_WORK);
@@ -1306,30 +1384,42 @@ impl<'m> Induction<'m> {
         }
         profile::add("support: work for one proof", self.work - began);
         self.reauthorize();
-        let fine = skipped || {
+        let before = std::mem::take(&mut self.cache);
+        let mut fine = {
             let _phase = profile::span("proof without them");
             holds(self)?
         };
+        if !fine {
+            (self.options, self.prover.off) = (options.clone(), off.clone());
+            self.reauthorize();
+            needed = bounding(self.m).into_iter().filter(|id| !off.contains(id)).collect();
+            self.cache.clear();
+            fine = holds(self)?;
+        }
         let mut used: Vec<Proof> = self.used.values().flatten().cloned().collect();
         used.extend(base);
         (self.options, self.prover.off) = (options, off);
         self.reauthorize();
-        let lemmas: HashMap<String, Vec<String>> =
-            self.goals.iter().filter_map(|g| Some((format!("lem:{}", g.claim.id), g.lemma.clone()?))).collect();
+        self.cache = before;
+        let lemma = |p: &str| self.goals[*self.places.get(p.strip_prefix("lem:")?)?].lemma.clone();
         let rests = |p: &str| -> Vec<String> {
             if let Some(k) = self.invariant(p) {
+                debug_assert!(
+                    self.goals[k].lemma.is_some() || self.active.contains(&k) || self.used.contains_key(&k),
+                    "what the proof of {p} rests on is among what was used"
+                );
                 let base = || self.goals[k].base.iter().flat_map(|b| b.premises().to_vec()).collect();
                 return self.goals[k].lemma.clone().unwrap_or_else(base);
             }
-            lemmas.get(p).map_or_else(|| vec![p.to_string()], Vec::clone)
+            lemma(p).unwrap_or_else(|| vec![p.to_string()])
         };
-        let mut proof = Proof::joint(used).expect("a base, or a proof about refused steps").resting_on(&rests);
+        let Some(proof) = Proof::joint(used).filter(|_| fine) else { return Ok(None) };
+        let mut proof = proof.resting_on(&rests);
         proof = proof.and_on(needed);
         proof = proof.and_on(
             crate::judge::givens_of(self.m, formula).into_iter().map(|g| format!("{}#given", self.m.given(g).path)),
         );
-        debug_assert!(fine, "a proof that held a moment ago");
-        Ok(proof)
+        Ok(Some(proof))
     }
 
     /// The permissions without which something that `holds` does not. Unlike what limits actors, they
@@ -1347,12 +1437,14 @@ impl<'m> Induction<'m> {
             self.options.without.insert(id.clone());
             self.prover.off.insert(id.clone());
             self.reauthorize();
+            self.cache.clear();
             if !holds(self)? {
                 out.push(id);
             }
             (self.options, self.prover.off) = (options.clone(), off.clone());
         }
         self.reauthorize();
+        self.cache.clear();
         Ok(out)
     }
 
@@ -1406,8 +1498,8 @@ impl<'m> Induction<'m> {
                     profile::add("goal and action: known", 1);
                     self.used.entry(*i).or_default().push(p.clone())
                 }
-                Some(Found::Failed(unknown)) => {
-                    drop(fails.insert(*i, Failure { action: action.into(), unknown: unknown.clone() }))
+                Some(Found::Failed(f)) if self.active.is_subset(&f.active) && f.off.is_subset(&self.prover.off) => {
+                    drop(fails.insert(*i, Failure { action: action.into(), unknown: f.unknown.clone() }))
                 }
                 _ => open.entry(focus).or_insert_with(|| (key, vec![])).1.push(*i),
             }
@@ -1434,10 +1526,13 @@ impl<'m> Induction<'m> {
     ) -> Result<(), Trouble> {
         self.prover.session.push()?;
         let scene = build(self)?;
+        let failed = |s: &Self, unknown| {
+            Found::Failed(Failed { unknown, active: s.active.clone(), off: s.withdrawn_premises() })
+        };
         for i in goals.iter().copied() {
             let goal = scene.and_then(|s| self.goal(i, s));
             let found = match goal {
-                None => Found::Failed(Some("it cannot be expressed".into())),
+                None => failed(self, Some("it cannot be expressed".into())),
                 Some(goal) => {
                     let assumed = self.assumed();
                     self.work += 1;
@@ -1451,23 +1546,32 @@ impl<'m> Induction<'m> {
                     );
                     match self.prover.entails(&[], &goal, &|id| assumed.contains(id))? {
                         Attempt::Proved(p) => Found::Proved(p),
-                        Attempt::Refuted => Found::Failed(None),
+                        Attempt::Refuted => failed(self, None),
                         Attempt::Unknown(why) => {
                             self.work += UNANSWERED;
-                            Found::Failed(Some(why))
+                            failed(self, Some(why))
                         }
                     }
                 }
             };
             match &found {
                 Found::Proved(p) => self.used.entry(i).or_default().push(p.clone()),
-                Found::Failed(unknown) => {
-                    drop(fails.insert(i, Failure { action: action.into(), unknown: unknown.clone() }))
+                Found::Failed(f) => {
+                    drop(fails.insert(i, Failure { action: action.into(), unknown: f.unknown.clone() }))
                 }
             }
             self.cache.insert((key.to_string(), i), found);
         }
         self.prover.session.pop()
+    }
+
+    /// Most limits only shape an obligation, and then its text tells them. Seals of families and `only while` are
+    /// also premises of their own, and the text does not say whether they are there.
+    fn withdrawn_premises(&self) -> BTreeSet<String> {
+        let restrictions = self.m.methods.iter().flat_map(|x| &x.contract.restrictions).map(|c| &c.id);
+        let of_actions = |s: &&Seal| matches!(s.kind, SealKind::Methods { .. });
+        let all = self.m.seals.iter().filter(|s| !of_actions(s)).map(|s| &s.id).chain(restrictions);
+        all.filter(|id| self.prover.off.contains(*id)).cloned().collect()
     }
 
     fn in_force(&self, premise: &str) -> bool {
@@ -1608,8 +1712,8 @@ impl<'m> Induction<'m> {
             let c = self.goals[i].claim;
             let id = match &self.goals[i].lemma {
                 _ if self.two_state(i) || !self.is_relevant(c) => continue,
-                Some(_) => format!("lem:{}", c.id),
-                None if candidates && self.active.contains(&i) => format!("inv:{}", c.id),
+                Some(_) => format!("lem:{}", self.names[i]),
+                None if candidates && self.active.contains(&i) => format!("inv:{}", self.names[i]),
                 None => continue,
             };
             let t = Translator::new(&self.prover.enc).claim(c, &Env::new(w, Past::None, &self.givens)).ok();
@@ -1626,7 +1730,8 @@ impl<'m> Induction<'m> {
                 continue;
             }
             let t = self.settled(c, e, u);
-            self.premise(&format!("inv:{}", c.id), t)?;
+            let id = format!("inv:{}", self.names[i]);
+            self.premise(&id, t)?;
         }
         Ok(())
     }
@@ -1684,31 +1789,32 @@ impl<'m> Induction<'m> {
         Ok(v)
     }
 
-    /// What rules about newcomers (`creates self` in a state) say of all that `a` and those beneath it
-    /// introduced between `u` and `v`. The rules look at the first facts. So this is known only where the
-    /// facts that they read cannot have changed since, neither at the newcomer nor elsewhere.
-    fn births(&mut self, a: Actor, u: World, v: World, change: &Change) -> Result<(), Trouble> {
-        let asked = |x: &Policy| {
-            matches!(x.scope, PolicyScope::State(_))
-                && x.verb == Verb::Creates
-                && matches!(x.target.pattern.kind, PatternKind::Receiver(_))
-        };
-        if matches!(change.born, Born::Nobody) || !self.m.policies.iter().any(asked) {
-            return Ok(());
-        }
+    /// Whom `a` and those beneath it may introduce, and when.
+    fn introductions(&self, a: Actor) -> BTreeMap<TypeId, Vec<Decision>> {
         let (mut makers, mut open) = (BTreeSet::from([a]), vec![a]);
         while let Some(x) = open.pop() {
             open.extend(self.callees(x).iter().filter(|y| makers.insert(**y)).copied().collect::<Vec<_>>());
         }
-        let layout = crate::layout::Layout::new(self.m);
-        let mut by_type: BTreeMap<TypeId, Vec<Decision>> = BTreeMap::new();
+        let mut out: BTreeMap<TypeId, Vec<Decision>> = BTreeMap::new();
         for x in makers {
             for d in remember(&self.facts.creates, x, || self.auth.creates(x)).iter() {
                 if let PlaceKind::New(t) = d.place.kind {
-                    by_type.entry(t).or_default().push(d.decision.clone());
+                    out.entry(t).or_default().push(d.decision.clone());
                 }
             }
         }
+        out
+    }
+
+    /// What rules about newcomers (`creates self` in a state) say of all that `a` and those beneath it
+    /// introduced between `u` and `v`. The rules look at the first facts. So this is known only where the
+    /// facts that they read cannot have changed since, neither at the newcomer nor elsewhere.
+    fn births(&mut self, a: Actor, u: World, v: World, change: &Change) -> Result<(), Trouble> {
+        if matches!(change.born, Born::Nobody) || !self.m.policies.iter().any(is_about_newcomers) {
+            return Ok(());
+        }
+        let layout = crate::layout::Layout::new(self.m);
+        let by_type = self.introductions(a);
         let settled = |e: &Expr| {
             let (mut relations, mut types) = (BTreeSet::new(), BTreeSet::new());
             dependencies(self.m, e, &mut relations, &mut types);
@@ -2192,6 +2298,50 @@ impl<'m> Induction<'m> {
         places.iter().map(|p| p.text(self.m)).collect::<Vec<_>>().join(", ")
     }
 
+    /// What the policies say of a whole invocation, besides what it may change, and has no premise of its own:
+    /// whether it may change what the model does not mention, rules about newcomers and permissions for required
+    /// calls. See [`Induction::change`], [`Induction::births`] and [`Induction::call`].
+    fn terms_of(&self, a: Actor, places: &[authority::Place]) -> String {
+        let method = if let Actor::Method(id) = a { Some(self.m.method(id)) } else { None };
+        let mut out = String::new();
+        if method.is_some_and(|x| self.auth.frame(x.id).is_some_and(|f| f.is_empty())) {
+            out += " still";
+        }
+        let born = places.iter().any(|p| matches!(p.kind, PlaceKind::New(_)));
+        if born && self.m.policies.iter().any(is_about_newcomers) {
+            for (t, all) in self.introductions(a) {
+                let rules = all.iter().map(|d| d.text(self.m)).collect::<Vec<_>>().join(" or ");
+                out += &format!(" new {} if {rules}", self.m.ty(t).path);
+            }
+        }
+        if let Some(x) = method {
+            self.calls_text(x, CALL_DEPTH, &mut out);
+        }
+        out
+    }
+
+    /// Everything that [`Induction::call`] asks the policies about the required calls of `x`.
+    fn calls_text(&self, x: &Method, depth: usize, out: &mut String) {
+        if depth == 0 {
+            return;
+        }
+        for c in &x.contract.calls {
+            for call in [Some(&c.body.primary), c.body.backup.as_ref()].into_iter().flatten() {
+                for id in self.auth.dispatch(call) {
+                    let (by, a) = (Actor::Method(x.id), Actor::Method(id));
+                    let may = self.auth.possible(by, Verb::Invokes, Target::Method(id)).text(self.m);
+                    let (path, places) = (self.auth.actor_path(a), self.places_text(&self.places(a)));
+                    *out += &format!(" [{} calls {path}: {places} if {may}", c.id);
+                    for (c, d) in self.auth.restrictions(x.id, by, Verb::Invokes, Target::Method(id)) {
+                        *out += &format!(" only {} for {}", c.id, d.text(self.m));
+                    }
+                    self.calls_text(self.m.method(id), depth - 1, out);
+                    out.push(']');
+                }
+            }
+        }
+    }
+
     // ---- Kinds of obligations ----
 
     /// (i) The contract of a method keeps `J` from any instant.
@@ -2216,12 +2366,13 @@ impl<'m> Induction<'m> {
         let a = Actor::Method(id);
         let places = self.places(a);
         let change = Effectives::of(&places);
+        let terms = self.terms_of(a, &places);
         let goals = &self.affected(goals, &change);
         if goals.is_empty() {
             return Ok(Fails::new());
         }
         if self.is_stranger(a, &places) {
-            let key = format!("contract of a stranger: {} whom={:?}", self.places_text(&places), self.whom);
+            let key = format!("contract of a stranger: {}{terms} whom={:?}", self.places_text(&places), self.whom);
             let path = self.auth.actor_path(a);
             let fails = self.oblige(&key, &path, Actor::External, goals, Some(&change), &mut |s| {
                 let (e, u) = s.instant()?;
@@ -2229,7 +2380,8 @@ impl<'m> Induction<'m> {
             })?;
             return self.unless_never(a, false, fails);
         }
-        let key = format!("contract {}: {} whom={:?}", self.auth.actor_path(a), self.places_text(&places), self.whom);
+        let (path, text) = (self.auth.actor_path(a), self.places_text(&places));
+        let key = format!("contract {path}: {text}{terms} whom={:?}", self.whom);
         self.oblige(&key, &self.auth.actor_path(a), a, goals, Some(&change), &mut |s| {
             let (e, u) = s.instant()?;
             Ok(s.run_whole(a, u)?.map(|r| Scene { e, v: r.exit, outer: false }))
@@ -2241,12 +2393,13 @@ impl<'m> Induction<'m> {
         let _phase = profile::span("whole step");
         let places = self.places(a);
         let change = Effectives::of(&places);
+        let terms = self.terms_of(a, &places);
         let some = if pairs { goals.to_vec() } else { self.affected(goals, &change) };
         if some.is_empty() {
             return Ok(Fails::new());
         }
         if self.is_stranger(a, &places) {
-            let key = format!("step by a stranger: {}", self.places_text(&places));
+            let key = format!("step by a stranger: {}{terms}", self.places_text(&places));
             let text = format!("one step by {}", self.auth.actor_path(a));
             let fails = self.oblige(&key, &text, Actor::External, &some, (!pairs).then_some(&change), &mut |s| {
                 let e = s.commit_world()?;
@@ -2257,7 +2410,7 @@ impl<'m> Induction<'m> {
             })?;
             return self.unless_never(a, true, fails);
         }
-        let (goals, key) = (&some, format!("step {}: {}", self.auth.actor_path(a), self.places_text(&places)));
+        let (goals, key) = (&some, format!("step {}: {}{terms}", self.auth.actor_path(a), self.places_text(&places)));
         let text = format!("one step by {}", self.auth.actor_path(a));
         self.oblige(&key, &text, a, goals, (!pairs).then_some(&change), &mut |s| {
             let e = s.commit_world()?;
@@ -2438,6 +2591,13 @@ impl<'m> Induction<'m> {
     }
 }
 
+/// A rule in a state about who creates somebody in it: it speaks of the first facts of newcomers.
+fn is_about_newcomers(x: &Policy) -> bool {
+    matches!(x.scope, PolicyScope::State(_))
+        && x.verb == Verb::Creates
+        && matches!(x.target.pattern.kind, PatternKind::Receiver(_))
+}
+
 /// Actors whose invocation or action can be a step of a history or, directly below the outside caller, a
 /// part of one: what an external actor may invoke, and external actors themselves.
 pub fn outer_actors(auth: &Authority) -> Vec<Actor> {
@@ -2464,4 +2624,40 @@ pub(crate) fn bounding(m: &Model) -> Vec<String> {
     let mut seen = BTreeSet::new();
     out.retain(|id| seen.insert(id.clone()));
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parts_of_one_claim_have_names_of_their_own() {
+        let claim = |id: &str| Claim {
+            id: id.into(),
+            declaration: id.into(),
+            kind: ClaimKind::Requires,
+            owner: OwnerId(0),
+            scope: ClaimScope::File,
+            binders: vec![],
+            covers: Covers::default(),
+            formula: Expr {
+                kind: ExprKind::Bool(true),
+                ty: Ty::Bool,
+                flags: Flags::default(),
+                span: Default::default(),
+            },
+            timing: Timing::World,
+            mutable: true,
+            assumption: None,
+            text: String::new(),
+            span: Default::default(),
+        };
+        let all = ["Job.h", "Job.g", "Job.h", "Job.h"].map(claim);
+        let goals: Vec<Subject> = all.iter().map(|claim| Subject { claim, base: None, lemma: None }).collect();
+        let (names, places) = names(&goals);
+        assert_eq!(names, ["Job.h", "Job.g", "Job.h part 2", "Job.h part 3"]);
+        for (i, name) in names.iter().enumerate() {
+            assert_eq!(places[name], i);
+        }
+    }
 }

@@ -621,3 +621,86 @@ entity Clerk:
     let o = run(&model(text), Options::default());
     assert!(!conflicted(&o, "Clerk.go"), "whatever flip does comes out right");
 }
+
+/// Two parts of one claim, each a goal of its own in the induction. What the second rests on is not lost.
+#[test]
+fn a_goal_rests_on_what_the_part_that_it_used_rests_on() {
+    for parts in ["(always !self.~b()) and (always !self.~a())", "(always !self.~a()) and (always !self.~b())"] {
+        let o = check(&format!(
+            "
+final entity Job:
+    attribute ~a(self) := opaque \"A\"
+    attribute ~b(self) := opaque \"B\"
+    attribute ~c(self) := opaque \"C\"
+    ensures ~start := (!self.~a() and !self.~b() and !self.~c()) if (first or new(self))
+    requires ~g := !self.~c()
+    requires h := {parts}
+
+    closed action *:
+        action copy():
+            accepts if true
+            changes only self.~c()
+            ensures self.~c() = self.~a()
+        action clear():
+            accepts if true
+            changes only self.~a()
+            ensures !self.~a()
+"
+        ));
+        let expected = [
+            "Job#closes-actions",
+            "Job.clear#changes[1]",
+            "Job.clear#ensures[1]",
+            "Job.copy#changes[1]",
+            "Job.copy#ensures[1]",
+            "Job.start",
+        ];
+        assert_eq!(claim(&o, "Job.g").supports, expected, "{parts}");
+        assert_eq!(verdict(&o, "Job.h"), "Satisfied", "{parts}");
+    }
+}
+
+/// A policy may be part of what an obligation says and not show in its text. Without the policy the proof has to
+/// be made again.
+#[test]
+fn a_policy_about_a_required_call_is_a_support() {
+    let text = "
+final entity Gate:
+    attribute ~used(self) := opaque \"Used\"
+    attribute ~seen(self) := opaque \"Seen\"
+    state Shut(self):
+        blocks * invokes self.open
+    ensures ~start := !self.~used() if (first or new(self))
+    requires ~through := !self.Shut() if self.~used()
+
+    closed action *:
+        action open():
+            accepts if true
+            changes only self.~seen()
+        action enter():
+            changes only self.~used()
+            invokes self.open()
+";
+    let (id, policy) = ("Gate.through", "Gate.Shut#blocks[1]");
+    let o = check(text);
+    assert_eq!(verdict(&o, id), "Satisfied");
+    assert!(claim(&o, id).supports.contains(&policy.to_string()), "{:?}", claim(&o, id).supports);
+    let o = run(&model(text), Options { without: vec![policy.into()], ..Options::default() });
+    assert_eq!(verdict(&o, id), "Violated");
+}
+
+#[test]
+fn a_policy_about_newcomers_is_a_support() {
+    let model = "
+entity Key:
+    state ~Lost(self):
+        blocks * creates self
+    requires ~healthy := !self.~Lost() if new(self)
+    closes action *
+
+closes entity *(Key)
+";
+    let o = check(model);
+    assert_eq!(verdict(&o, "Key.healthy"), "Satisfied");
+    assert_eq!(claim(&o, "Key.healthy").supports, ["Key#closes-actions", "Key.Lost#blocks[1]"]);
+}

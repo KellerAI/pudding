@@ -25,8 +25,8 @@ Most expectations were derived by hand from the specification, `docs/semantics.m
 | `facts/` | 55 | Facts, change inventories, the environment |
 | `atomicity/` | 43 | Operations and calls |
 | `outcomes/` | 87 | Acceptance, refusal and `reachable` |
-| `adversarial/` | 300 | Models written to provoke wrong verdicts |
-| **Total** | **1,606** | With the 29 in `examples/expect/`: 1,635 |
+| `adversarial/` | 306 | Models written to provoke wrong verdicts |
+| **Total** | **1,612** | With the 29 in `examples/expect/`: 1,641 |
 
 `Cases` counts expectation files. Several cases can share one source.
 

@@ -1,0 +1,10 @@
+exit = 1
+note = "As split-goal-lost-last, with three parts, of which the one in the middle is lost. It was Satisfied. Derived from the semantics, and pudding-ref agrees."
+
+[[claim]]
+id = "Job.g"
+verdict = "Violated"
+
+[[claim]]
+id = "Job.h"
+verdict = "Violated"

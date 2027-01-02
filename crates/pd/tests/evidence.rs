@@ -2,7 +2,7 @@
 #![cfg(unix)]
 
 use pudding_cli::golden::{load, Harness, Level, Outcome, TempDir};
-use pudding_cli::report::{EvidenceStatus, ReceiptStatus, Report};
+use pudding_cli::report::{EvidenceStatus, Phase, ReceiptStatus, Report};
 use pudding_util::{sha256, Json};
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
@@ -92,7 +92,7 @@ fn evidence_reasons(r: &Report) -> Vec<&String> {
 
 /// Accepted, with nothing left to say.
 fn accepted(exit: i32, r: &Report) {
-    assert_eq!((exit, r.acceptance.accepted), (0, true), "{:?}", r.acceptance.reasons);
+    assert_eq!((exit, r.acceptance.accepted), (0, Some(true)), "{:?}", r.acceptance.reasons);
 }
 
 fn formal(r: &Report) -> impl PartialEq + std::fmt::Debug {
@@ -107,7 +107,7 @@ fn examples_with_and_without_doubles() {
         assert_eq!(statuses(&with), vec![EvidenceStatus::Passed; count], "{name}");
         accepted(exit, &with);
         let (exit, alone) = p.report(&["evidence", "m.pudding", "--trust-evidence"]);
-        assert_eq!((exit, alone.acceptance.accepted), (0, true), "{name}: {:?}", alone.acceptance.reasons);
+        assert_eq!((exit, alone.acceptance.accepted), (0, None), "{name}: {:?}", alone.acceptance.reasons);
 
         let (exit, without) = Project::example(name).report(&["check", "m.pudding", "--trust-evidence"]);
         let missing = statuses(&without).iter().filter(|s| **s == EvidenceStatus::Unavailable).count();
@@ -124,7 +124,7 @@ fn a_bad_check_alone_prevents_acceptance() {
     let trusted = ["check", "m.pudding", "--trust-evidence"];
     p.double("probe", "printf '%s\\n' \"$@\" > args");
     let (exit, good) = p.report(&trusted);
-    assert_eq!((exit, good.acceptance.accepted), (0, true), "{:?}", good.acceptance.reasons);
+    assert_eq!((exit, good.acceptance.accepted), (0, Some(true)), "{:?}", good.acceptance.reasons);
     assert_eq!(fs::read_to_string(p.src().join("args")).unwrap(), "a b\n$HOME\n");
 
     let cases = [
@@ -194,7 +194,7 @@ fn a_forged_receipt_does_not_replace_a_run() {
 
     let (exit, r) = p.report(&REUSE);
     assert_eq!((exit, statuses(&r), runs(&p)), (1, vec![EvidenceStatus::Failed], 2));
-    assert!(!r.acceptance.accepted && r.evidence.items[0].reused.is_none());
+    assert!(r.acceptance.accepted == Some(false) && r.evidence.items[0].reused.is_none());
 }
 
 /// A receipt that comes with a project tells of a run that somebody else made, or did not make.
@@ -218,7 +218,7 @@ fn offline_is_a_preview() {
         // Trust in the environment does not matter.
         let (exit, out, _) = p.run(&[command, "m.pudding", "--offline", "--json"], Some("1"));
         let r = Report::from_json(&Json::parse(&out).unwrap()).unwrap();
-        assert_eq!((exit, r.acceptance.accepted), (0, false), "{command}");
+        assert_eq!((exit, r.acceptance.accepted), (0, (command == "check").then_some(false)), "{command}");
         assert_eq!(statuses(&r), [EvidenceStatus::SkippedOffline]);
         assert_eq!(r.acceptance.reasons, ["evidence was not run (--offline)"]);
         let (_, text, _) = p.pd(&[command, "m.pudding", "--offline"]);
@@ -231,6 +231,45 @@ fn offline_is_a_preview() {
     for other in ["--require-evidence", "--trust-evidence"] {
         assert_eq!(p.pd(&["check", "m.pudding", "--offline", other]).0, 3);
     }
+}
+
+/// `pudding evidence` verifies nothing, so it says nothing about the design, whatever became of the evidence.
+#[test]
+fn evidence_alone_accepts_no_design() {
+    // `pudding check` refuses this one: its goal is violated.
+    let broken = PLAIN.replace("requires ~derived := self.~a()", "requires ~derived := !self.~a()");
+    let p = Project::new(&[("m.pudding", &broken), ("empty.pudding", "")]);
+    p.double("probe", "exit 0");
+    let (exit, full) = p.report(&["check", "m.pudding", "--trust-evidence"]);
+    assert_eq!((exit, full.acceptance.accepted), (1, Some(false)));
+    assert_eq!(full.phases.unwrap(), [Phase::Link, Phase::Verification, Phase::Evidence]);
+
+    let trusted = ["evidence", "m.pudding", "--trust-evidence"];
+    let note = "The design was not verified; `pudding check` does that.";
+    let ends = |args: &[&str], wanted: i32, result: &str| {
+        let (exit, text, _) = p.pd(args);
+        assert!(exit == wanted && text.ends_with(&format!("\n{note}\n{result}\n")), "{args:?}: {exit}\n{text}");
+        assert!(!text.contains("ACCEPTED"), "{text}");
+        let (exit, out, _) = p.pd(&[args, &["--json", "--output", "saved.json"]].concat());
+        let json = Json::parse(&out).unwrap();
+        // The key stays, without a value.
+        assert!(json.get("acceptance").and_then(|a| a.get("accepted")).is_some_and(Json::is_null), "{out}");
+        let r = Report::from_json(&json).unwrap();
+        assert_eq!((exit, r.phases.unwrap()), (wanted, vec![Phase::Link, Phase::Evidence]));
+        // Nor does the saved report read as an acceptance.
+        let (_, saved, _) = p.pd(&["report", "saved.json"]);
+        assert!(saved.ends_with(&format!("\n{note}\n{result}\n")) && !saved.contains("ACCEPTED"), "{saved}");
+    };
+    ends(&trusted, 0, "EVIDENCE PASSED");
+    ends(
+        &["evidence", "m.pudding", "Q.base", "--trust-evidence"],
+        0,
+        "EVIDENCE PASSED: Q.base alone, not the whole design",
+    );
+    ends(&trusted[..2], 1, "EVIDENCE NOT PASSED");
+    ends(&["evidence", "empty.pudding"], 1, "EVIDENCE NOT PASSED");
+    p.double("probe", "exit 3");
+    ends(&trusted, 1, "EVIDENCE NOT PASSED");
 }
 
 #[test]

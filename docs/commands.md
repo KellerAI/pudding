@@ -259,6 +259,8 @@ direct acts (what policy admits, not what happens):
 
 Pudding runs the programs that a design names only if you give `--trust-evidence`. Read the design first. Every check runs each time. With `pudding check --trust-evidence --reuse-receipts`, the receipt of a run that you made yourself can take the place of a new one, as long as the claim, the checker, its inputs and the settings are the same and the checker declared its inputs complete.
 
+`pudding evidence` runs only these checks. It does not verify the design, so it never says that a design is accepted. It ends in `EVIDENCE PASSED` (exit 0) or `EVIDENCE NOT PASSED` (exit 1), and `accepted` is `null` in its JSON.
+
 ```console
 $ pudding evidence examples/evidence.pudding
 …
@@ -269,12 +271,13 @@ $ pudding evidence examples/evidence.pudding
       :: evidence citation("catalog.py", 42, "job_id", "catalog")
       the text is present
 …
-NOT ACCEPTED
-  - evidence for Catalog is blocked
-  - evidence for Catalog.listed is blocked
-  - evidence for Catalog.lookup#ensures[1] is blocked
-  - evidence for Catalog.lookup is blocked
-  - evidence for Catalog#closes-actions is blocked
+- evidence for Catalog is blocked
+- evidence for Catalog.listed is blocked
+- evidence for Catalog.lookup#ensures[1] is blocked
+- evidence for Catalog.lookup is blocked
+- evidence for Catalog#closes-actions is blocked
+The design was not verified; `pudding check` does that.
+EVIDENCE NOT PASSED
 [exit 1]
 $ pudding receipts examples/evidence.pudding
 receipts for the whole file

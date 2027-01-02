@@ -325,7 +325,7 @@ fn warnings_prevent_acceptance_only_if_asked() {
     let p = Project::new(&[("m.pudding", WARNED), ("bad.pudding", "entity Job:\n    assumes true\n")]);
     let (exit, plain) = p.report(&["check", "m.pudding"]);
     let codes: Vec<&str> = plain.diagnostics.iter().map(|d| d.code.as_str()).collect();
-    assert_eq!((exit, plain.acceptance.accepted, codes.clone()), (0, true, vec!["W2002", "W2001"]));
+    assert_eq!((exit, plain.acceptance.accepted, codes.clone()), (0, Some(true), vec!["W2002", "W2001"]));
 
     let run = |selected: &[&str]| {
         let flags = selected.iter().flat_map(|s| ["--fail-on-warning", s]);
@@ -342,7 +342,7 @@ fn warnings_prevent_acceptance_only_if_asked() {
     ] {
         let (exit, r) = run(selected);
         assert_eq!((exit, r.acceptance.reasons.len()), (i32::from(reasons > 0), reasons), "{selected:?}");
-        assert_eq!(r.acceptance.accepted, reasons == 0);
+        assert_eq!(r.acceptance.accepted, Some(reasons == 0));
         // Codes, severities and verdicts stay.
         assert_eq!((&r.diagnostics, &r.claims), (&plain.diagnostics, &plain.claims));
     }
@@ -485,7 +485,7 @@ fn a_preview_says_so_whatever_it_finds() {
     let p = Project::new(&[("m.pudding", LAMP)]);
     for (target, exit) in [("Lamp.shining", 1), ("Lamp.either", 0)] {
         let (got, r) = p.report(&["check", "m.pudding", target, "--offline"]);
-        assert_eq!((got, r.acceptance.mode.offline, r.acceptance.accepted), (exit, true, false), "{target}");
+        assert_eq!((got, r.acceptance.mode.offline, r.acceptance.accepted), (exit, true, Some(false)), "{target}");
         let (_, text, _) = p.pd(&["check", "m.pudding", target, "--offline"]);
         assert!(text.contains(pudding_cli::render::PREVIEW_BANNER), "{text}");
     }
@@ -505,7 +505,7 @@ fn a_preview_says_so_whatever_it_finds() {
 fn an_empty_design_is_not_accepted() {
     let rejected = |p: &Project, args: &[&str]| {
         let (exit, r) = p.report(args);
-        assert_eq!((exit, r.acceptance.accepted), (1, false), "{args:?}");
+        assert_eq!((exit, r.acceptance.accepted), (1, Some(false)), "{args:?}");
         assert_eq!(r.acceptance.reasons, ["the design is empty"], "{args:?}");
         let (_, text, _) = p.pd(args);
         assert!(text.contains("\nNOT ACCEPTED\n"), "{text}");

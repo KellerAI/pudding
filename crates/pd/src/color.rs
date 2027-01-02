@@ -151,6 +151,8 @@ fn result_line(line: &str) -> String {
         for (word, code) in [
             ("ACCEPTED", STRONG_GREEN),
             ("NOT ACCEPTED", STRONG_RED),
+            ("EVIDENCE PASSED", STRONG_GREEN),
+            ("EVIDENCE NOT PASSED", STRONG_RED),
             (PREVIEW_BANNER, STRONG_YELLOW),
             (STALE, STRONG_YELLOW),
         ] {
@@ -269,6 +271,8 @@ mod tests {
         let cases = [
             ("ACCEPTED", "<1;32>ACCEPTED<0>"),
             ("NOT ACCEPTED: A.b alone", "<1;31>NOT ACCEPTED<0>: A.b alone"),
+            ("EVIDENCE PASSED", "<1;32>EVIDENCE PASSED<0>"),
+            ("EVIDENCE NOT PASSED: A.b alone", "<1;31>EVIDENCE NOT PASSED<0>: A.b alone"),
             ("STALE: not a result", "<1;33>STALE<0>: not a result"),
             ("FORMAL RESULT", "<1>FORMAL RESULT<0>"),
             ("owners:", "<1>owners:<0>"),

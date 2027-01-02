@@ -263,6 +263,15 @@ names! {
         NotProved = "not-proved",
     }
 
+    /// What a run did. Whoever reads `acceptance` can see here what it covers.
+    pub enum Phase {
+        /// Names, types and permissions.
+        Link = "link",
+        /// Consistency, feasibility and goals.
+        Verification = "verification",
+        Evidence = "evidence",
+    }
+
     pub enum ReceiptStatus { Matched = "matched", Missing = "missing", Stale = "stale", }
 }
 
@@ -299,6 +308,8 @@ record! {
         pub version: u32,
         /// `check` or `evidence`.
         pub command: String,
+        /// What ran. Absent in reports of older versions.
+        pub phases: Option<Vec<Phase>>,
         pub source: SourceSection,
         /// Absent in reports of older versions.
         pub settings: Option<Settings>,
@@ -571,12 +582,13 @@ record! {
     }
 
     pub struct Acceptance {
-        /// Of the target alone, if there is one.
-        pub accepted: bool,
+        /// Of the target alone, if there is one. Null if the design was not verified, as with `pudding evidence`.
+        pub accepted: Option<bool>,
         /// The target that acceptance is limited to. Null if it is about the whole design.
         pub target: Option<String>,
         pub mode: Mode,
-        /// Everything that prevents acceptance. Empty exactly when accepted.
+        /// Everything that prevents acceptance, or for `pudding evidence` what its evidence lacks. Empty exactly
+        /// when there is nothing of the kind.
         pub reasons: Vec<String>,
     }
 
@@ -638,6 +650,7 @@ impl Report {
         Report {
             version: VERSION,
             command: command.into(),
+            phases: None,
             settings: None,
             stale_files: None,
             source: SourceSection {
@@ -674,7 +687,7 @@ impl Report {
             inventories: Vec::new(),
             evidence: EvidenceSection { items: Vec::new(), gaps: Vec::new(), covered: None, receipts: Vec::new() },
             solver: None,
-            acceptance: Acceptance { accepted: false, target: None, mode: options.into(), reasons: Vec::new() },
+            acceptance: Acceptance { accepted: Some(false), target: None, mode: options.into(), reasons: Vec::new() },
             exit: Exit::Fail,
         }
     }
@@ -700,11 +713,18 @@ impl Report {
         self.stale_files = (!stale.is_empty()).then_some(stale);
     }
 
+    /// Whether the design was verified. `pudding evidence` runs the evidence alone and says nothing about the design.
+    pub fn is_verified(&self) -> bool {
+        self.command != "evidence"
+    }
+
     /// Count the goals and derive acceptance and the exit code from everything else. An empty design is
     /// never accepted.
     ///
     /// `pudding check --offline` is never accepted, yet exits 0 when the formal result passes: the
     /// preview that was asked for succeeded.
+    ///
+    /// `pudding evidence` neither accepts nor refuses a design. Its exit code is about the evidence.
     pub fn conclude(&mut self) {
         let goal = |c: &&Claim| matches!(c.kind, ClaimKind::Goal | ClaimKind::Given);
         self.checks.goals = self.claims.iter().filter(goal).count() as u32;
@@ -714,11 +734,13 @@ impl Report {
         if self.source.empty == Some(true) {
             formal.push("the design is empty".to_string());
         }
-        // `pudding evidence` checks no model, so its formal checks do not count.
-        if self.command != "evidence" {
+        let verified = self.is_verified();
+        if verified {
             self.formal_reasons(&mut formal);
         }
         let mode = &self.acceptance.mode;
+        let ran = [(Phase::Link, true), (Phase::Verification, verified), (Phase::Evidence, !mode.offline)];
+        self.phases = Some(ran.into_iter().filter(|(_, ran)| *ran).map(|(phase, _)| phase).collect());
         let mut evidence = Vec::new();
         if mode.offline {
             evidence.push("evidence was not run (--offline)".to_string());
@@ -737,7 +759,7 @@ impl Report {
         let failed = !formal.is_empty() || !mode.offline && !evidence.is_empty();
         self.exit = if failed { Exit::Fail } else { Exit::Pass };
         formal.extend(evidence);
-        self.acceptance.accepted = formal.is_empty();
+        self.acceptance.accepted = verified.then_some(formal.is_empty());
         self.acceptance.reasons = formal;
     }
 
@@ -987,7 +1009,7 @@ pub(crate) mod tests {
     fn nothing_run_is_not_accepted() {
         let mut r = Report::new("check", "a.pudding", &Options::default());
         r.conclude();
-        assert_eq!((r.acceptance.accepted, r.exit, r.acceptance.reasons.len()), (false, Exit::Fail, 3));
+        assert_eq!((r.acceptance.accepted, r.exit, r.acceptance.reasons.len()), (Some(false), Exit::Fail, 3));
     }
 
     #[test]
@@ -996,12 +1018,12 @@ pub(crate) mod tests {
             let mut r = passing();
             change(&mut r);
             r.conclude();
-            assert_eq!(r.acceptance.accepted, r.acceptance.reasons.is_empty());
+            assert_eq!(r.acceptance.accepted, r.is_verified().then_some(r.acceptance.reasons.is_empty()));
             (r.acceptance.accepted, r.exit)
         };
         let item = |status| EvidenceItem { status, ..full().evidence.items[0].clone() };
         let gap = |required| Gap { id: "A".into(), required, detail: None };
-        let (yes, no) = ((true, Exit::Pass), (false, Exit::Fail));
+        let (yes, no) = ((Some(true), Exit::Pass), (Some(false), Exit::Fail));
 
         assert_eq!(run(&|_| ()), yes);
         assert_eq!(run(&|r| r.checks.consistency.status = Status::Inconclusive), no);
@@ -1062,7 +1084,7 @@ pub(crate) mod tests {
                 r.acceptance.mode.offline = true;
                 r.evidence.items.push(item(EvidenceStatus::SkippedOffline));
             }),
-            (false, Exit::Pass)
+            (Some(false), Exit::Pass)
         );
         assert_eq!(
             run(&|r| {
@@ -1078,6 +1100,17 @@ pub(crate) mod tests {
             }),
             no
         );
+    }
+
+    #[test]
+    fn evidence_alone_neither_accepts_nor_refuses() {
+        let mut r = Report::new("evidence", "queue.pudding", &Options::default());
+        r.conclude();
+        assert_eq!((r.acceptance.accepted, r.exit), (None, Exit::Pass));
+        r.evidence.items.push(EvidenceItem { status: EvidenceStatus::Failed, ..full().evidence.items[0].clone() });
+        r.conclude();
+        assert_eq!((r.acceptance.accepted, r.exit, r.acceptance.reasons.len()), (None, Exit::Fail, 1));
+        assert_eq!(r.phases, Some(vec![Phase::Link, Phase::Evidence]));
     }
 
     #[test]

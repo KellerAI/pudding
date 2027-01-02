@@ -83,7 +83,7 @@ const COMMANDS: &[CommandSpec] = &[
         command: Evidence,
         name: "evidence",
         operands: "[ENTRY] [ID]",
-        summary: "Run the authorized evidence checks alone.",
+        summary: "Run the authorized evidence checks alone, without verifying the design.",
     },
     CommandSpec {
         command: Report,

@@ -146,7 +146,7 @@ pudding scope docs/examples/agent-files.pudding
 pudding witness snapshot examples/intent.pudding Job.oneOwner
 ```
 
-**`evidence`** runs the checks that link a design to code. The helper programs of this example are not in the repository, so it reports them as blocked.
+**`evidence`** runs the checks that link a design to code. It does not verify the design and ends in `EVIDENCE PASSED` or `EVIDENCE NOT PASSED`. The helper programs of this example are not in the repository, so it reports them as blocked.
 
 ```sh
 pudding evidence examples/evidence.pudding

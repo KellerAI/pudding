@@ -23,6 +23,7 @@ A validation document has `mode` (`syntax-only` or `full`), `files` (paths), `di
 
 | Member | Contents |
 | --- | --- |
+| `phases` | What the run did: `link`, `verification` (consistency, feasibility and goals), `evidence`. `pudding check` runs all three and `--offline` leaves out `evidence`; `pudding evidence` leaves out `verification`. `null` in reports of older versions. |
 | `source` | `entry`, the design in `root` (the model of `--model`, `null` for the whole entry file), the target in `claim` with its `target_kind` (`model`, `entity`, `action`, `claim`, or `null` for another declaration), `empty` (nothing is declared that could be checked), `files` with `sha256`, role `selections` (`role`, `realization`), `observations` (file and digest for `--world` or `--start`) with `observation_mode` (`world` or `start`), `without`, `open_inventories`. |
 | `settings` | What else the run was asked to do: `trust_evidence` (with `--trust-evidence`; nothing else grants trust), `reuse_receipts`, `review`, `depth`, `evidence_timeout_ms`, `jobs` (`null` if not given) and `z3` (the solver as it was named, `null` when none was needed). `null` in reports of older versions. |
 | `stale_files` | Set by `pudding report`: the sources and observations that changed since the run or cannot be read. `null` if there are none. A report does not say where it ran, so relative paths are looked up from the working directory of `pudding report`. The rest of the document stays as it was saved, `acceptance` and `exit` included, so a script that reads a saved report must look here first. |
@@ -33,7 +34,7 @@ A validation document has `mode` (`syntax-only` or `full`), `files` (paths), `di
 | `inventories` | Seals and inventories that a proof used: `id`, `kind`, `relied_on_by`, `span`. |
 | `evidence` | `items`, `gaps`, `covered`, `receipts`, described below. Never changes a verdict. |
 | `solver` | `name`, `version`, `seed`, `scope`, `depth` (of the review: a number or `"all"`), `steps` (outer steps of the histories searched), `timeout_ms`. `null` when no solver ran. |
-| `acceptance` | `accepted`, `target`, `mode` (`no_assumptions`, `require_evidence`, `offline`, `fail_on_warning`), `reasons`. **If `target` is not `null`, `accepted` is about that target alone.** |
+| `acceptance` | `accepted`, `target`, `mode` (`no_assumptions`, `require_evidence`, `offline`, `fail_on_warning`), `reasons`. **If `target` is not `null`, `accepted` is about that target alone.** `accepted` is `null` if the design was not verified, as with `pudding evidence`. |
 | `exit` | The exit code of the run. |
 
 A check or judgment `status` is `passed`, `failed`, `inconclusive`, `not_applicable` or `not_run`. Neither `inconclusive` nor `not_run` counts as passed.
@@ -93,7 +94,7 @@ An accepted run exits 0 and any other exits 1, with one exception. `--offline` i
 
 An empty design is never accepted and exits 1, with `--offline` too. `reasons` then has `the design is empty`.
 
-`pudding evidence` has `command` set to `evidence`. It checks no model, so its `checks` do not affect acceptance, and no claim inherits coverage from a proof. With `--offline` it lists what would run.
+`pudding evidence` has `command` set to `evidence`. It verifies no design, so `accepted` is `null` and `phases` has no `verification`. `reasons` lists what its evidence lacks. It exits 0 if the evidence passed and 1 if not. No claim inherits coverage from a proof. The text ends in `EVIDENCE PASSED` or `EVIDENCE NOT PASSED`. With `--offline` it lists what would run.
 
 `pudding report` exits 0 if it can read the document, whatever the saved run found and whether or not files changed since; `exit` in the document has the exit code of that run.
 
